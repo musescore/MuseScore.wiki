@@ -6,7 +6,7 @@ There is a list of `shortcuts`, `actions` are created from them (`QActions`), th
 [[mue_interaction_workflow_mu3.png|alt=mue_interaction_workflow_mu3]]
 
 In MuseScore 4, the main window ([AppShell](AppShell.md)) defines only the UI structure of the application and does not contain any action handlers.
-Another feature, in MuseSCore 4 there may be a model object (notation/libmscore), but the notation (score) view may not be loaded, for example, if we are working in the sequencer mode now, so the notation (score) cannot process actions, or several handlers of the same action may appear in different places, which leads to complexity and code duplication.
+Another feature, in MuseScore 4 there may be a model object (notation/libmscore), but the notation (score) view may not be loaded, for example, if we are working in the sequencer mode now, so the notation (score) cannot process actions, or several handlers of the same action may appear in different places, which leads to complexity and code duplication.
 For these reasons, in MuseScore 4, another workflow interaction
 
 [[mue_interaction_workflow_mu4.png|alt=mue_interaction_workflow_mu4]]
