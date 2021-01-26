@@ -3,13 +3,13 @@
 In MuseScore 3, most of the interactions between the user and the model are done through commands.
 There is a list of `shortcuts`, `actions` are created from them (`QActions`), the action contains a command, when the action is triggered, the command pass to the main window (`MuseScore`), some commands are processed here, then pass to the current view (`ScoreView`), some commands are processed into the view, then pass to the model (`libmscore`), and there the rest of the teams are being processed.
 
-![mue_interaction_workflow_mu3.png](mue_interaction_workflow_mu3.png)
+[[mue_interaction_workflow_mu3.png|alt=mue_interaction_workflow_mu3]]
 
 In MuseScore 4, the main window ([AppShell](AppShell.md)) defines only the UI structure of the application and does not contain any action handlers.
 Another feature, in MuseSCore 4 there may be a model object (notation/libmscore), but the notation (score) view may not be loaded, for example, if we are working in the sequencer mode now, so the notation (score) cannot process actions, or several handlers of the same action may appear in different places, which leads to complexity and code duplication.
 For these reasons, in MuseScore 4, another workflow interaction
 
-![mue_interaction_workflow_mu4.png](mue_interaction_workflow_mu4.png)
+[[mue_interaction_workflow_mu4.png|alt=mue_interaction_workflow_mu4]]
 
 This architecture is very similar to [Flux architecture](https://facebook.github.io/flux/docs/in-depth-overview)
 

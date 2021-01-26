@@ -1,4 +1,4 @@
-# Development
+# Welcome to the MuseScore Project
 
 This is the place for code documentation - code style, architecture, patterns, etc.
 
