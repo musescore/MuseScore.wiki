@@ -194,7 +194,7 @@ ClassName::ClassName(int arg)
 * Avoid short or meaningless names (e.g. "a", "rbarr", "nughdeget")
 * Single character variable names are only okay for counters and temporaries, where the purpose of the variable is obvious
 * Wait when declaring a variable until it is needed
-* For pointers or references, no space between the '*' or '&' and type(__different from Qt__)
+* For pointers or references, no space between the '*' or '&' and type (__different from Qt__)
 * Always initialize the variable with the initial value.
 * Use `nullptr`, rather than `0`, to initialize pointers.
 
