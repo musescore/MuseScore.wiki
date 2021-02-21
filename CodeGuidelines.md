@@ -1,6 +1,6 @@
 # Code guidelines
 
-To keep the source consistent, readable, modifiable and easy to merge, we use a fairly rigid coding style. All patches will be expected to conform to the style and enforced by a [CI job](https://github.com/musescore/MuseScore/blob/master/.github/workflows/ci_codestyle.yml) checking against [it](https://github.com/musescore/MuseScore/blob/master/tools/codestyle/uncrustify_musescore.cfg).
+To keep the source consistent, readable, modifiable and easy to merge, we use a fairly rigid coding style. All patches will be expected to conform to the style and enforced by a [CI job](https://github.com/musescore/MuseScore/blob/master/.github/workflows/ci_codestyle.yml) checking against [it](https://github.com/musescore/MuseScore/blob/master/tools/codestyle/uncrustify_musescore.cfg). The coding style described here is valid for the master branch (and all branches derived from that), for the 3.x branch (and prior to that) the [old coding style](https://musescore.org/en/handbook/developers-handbook/finding-your-way-around/musescore-coding-rules) is used.
 
 MuseScore code style and conventions are based on the [Qt code style](https://wiki.qt.io/Qt_Coding_Style) and [conventions](https://wiki.qt.io/Coding_Conventions), but there are some differences.
 
