@@ -3,6 +3,10 @@
 - [[CodeStructure]]
 - [[DocsGuidelines]]
 
+Compilation
+- [[Compile on the command line]]
+- TODO: Compile in Qt Creator
+
 Architecture general
   - [[Architecture overview]]
   - [[AppShell]]
