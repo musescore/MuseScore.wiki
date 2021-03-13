@@ -4,9 +4,9 @@
 - [[DocsGuidelines]]
 
 Compilation
+- [[Setup Developer Environment]]
 - [[Compile on the command line]]
 - TODO: Compile in Qt Creator
-- TODO: Compile in Visual Studio
 
 Architecture general
   - [[Architecture overview]]
