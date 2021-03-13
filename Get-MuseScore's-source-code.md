@@ -8,7 +8,7 @@
 You must have Git installed on your computer (see [[Setup Developer Environment]]).
 
 ## Fork MuseScore's repository (optional)
-[Fork MuseScore's repository (optional)]: #Fork-MuseScores-repository
+[Fork MuseScore's repository (optional)]: #Fork-MuseScores-repository-optional
 
 __You can skip this step if you *never plan to edit* MuseScore's source code (you just want to compile it).__
 
@@ -42,8 +42,9 @@ Replace `[USERNAME]` with your GitHub username in the `git clone` command. If yo
 __Important information for [multi-boot] users:__ Git uses low-level system calls to increase filesystem performance. Always store Git repositories on a filesystem that is native to your operating system (NTFS for Windows, APFS for macOS, BTRFS or EXT4 for Linux). Do not attempt to use a single repository instance with multiple operating systems as doing so decreases Git performance and may lead to data corruptions. You have been warned!
 
 ## Running subsequent commands
+[Running subsequent commands]: #Running-subsequent-commands
 
-All commands on subsequent pages of the compilation guide start from inside your local copy of MuseScore's repository. Use the following command to get there:
+Commands on subsequent pages of the compilation guide start from inside your local copy of MuseScore's repository. Use the following command to get there:
 
 ```Bash
 cd ~/src/MuseScore
