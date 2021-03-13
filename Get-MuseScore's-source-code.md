@@ -1,0 +1,52 @@
+
+## Summary
+
+1. [Fork MuseScore's repository (optional)]
+2. [Clone your personal fork]
+3. [Running subsequent commands]
+
+You must have Git installed on your computer (see [[Setup Developer Environment]]).
+
+## Fork MuseScore's repository (optional)
+[Fork MuseScore's repository (optional)]: #Fork-MuseScores-repository
+
+__You can skip this step if you *never plan to edit* MuseScore's source code (you just want to compile it).__
+
+A fork is an online copy of a repository which can be different to the original (unlike a mirror which is the same as the original). You must make a fork if you want to edit the code, even if you plan to contribute your changes back to the official repository.
+
+1. [Sign-in](https://github.com/login) to GitHub ([create a free account](https://github.com/join) if necessary).
+2. Visit the official repository's page: https://github.com/musescore/MuseScore
+3. Click the "Fork" button in the top right to create your personal fork.
+
+Your fork exists at `https://github.com/[USERNAME]/MuseScore` where `[USERNAME]` is your GitHub username (e.g. [shoogle](https://github.com/shoogle)'s fork is [here](https://github.com/shoogle/MuseScore)).
+
+## Clone your personal fork
+[Clone your personal fork]: #Clone-your-personal-fork
+
+Download the code to create create a local (offline) copy of the repository.
+
+```Bash
+cd ~                # change (go) to your home directory
+mkdir src           # create new directory for source repos
+cd src              # change to the new directory
+git clone https://github.com/[USERNAME]/MuseScore # add username to this command (see below)
+cd MuseScore        # change to the MuseScore directory
+```
+
+Replace `[USERNAME]` with your GitHub username in the `git clone` command. If you skipped the [Fork step][Fork MuseScore's repository (optional)] then you should use `musescore` as the username.
+
+*Tip: If you did make a fork, consider using its SSH URL `git@github.com:[USERNAME]/MuseScore.git` instead of the HTTPS URL with the `git clone` command. This requires [additional setup](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh), but it means that you don't have to enter your password every time you push code changes to GitHub.*
+
+[multi-boot]: https://en.wikipedia.org/wiki/Multi-booting
+
+__Important information for [multi-boot] users:__ Git uses low-level system calls to increase filesystem performance. Always store Git repositories on a filesystem that is native to your operating system (NTFS for Windows, APFS for macOS, BTRFS or EXT4 for Linux). Do not attempt to use a single repository instance with multiple operating systems as doing so decreases Git performance and may lead to data corruptions. You have been warned!
+
+## Running subsequent commands
+
+All commands on subsequent pages of the compilation guide start from inside your local copy of MuseScore's repository. Use the following command to get there:
+
+```Bash
+cd ~/src/MuseScore
+```
+
+You'll need to do this every time you open a new terminal window or use the `cd` command to move away from MuseScore's directory.
