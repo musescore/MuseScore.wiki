@@ -109,11 +109,31 @@ which bash | sudo tee -a /etc/shells # allow Bash to run as login shell
 chsh -s "$(which bash)" # optional: use Bash as your default login shell
 ```
 
-Shell scripts often require a recent version of Bash, such as version 4 or even version 5, in order to function properly.
+Shell scripts often require a recent version of Bash, such as version 4 or even version 5, in order to function properly. If you need to write a script that does this, make sure it checks the Bash version before it does anything else.
+
+```Bash
+#!/usr/bin/env bash
+
+min_bash_version=5
+if [[ "${BASH_VERSION%%.*}" -lt "${min_bash_version}" ]]; then
+    cat >&2 <<EOF
+$0: Error: Bash version is too old. You have version ${BASH_VERSION}.
+Please upgrade to at least version ${min_bash_version}.
+EOF
+    exit 1
+fi
+# Commands from this point on can safely use modern Bash syntax
+```
+
+While macOS does have the familiar Unix tools (`ls`, `find`, `grep`, `sed`, etc.), it provides the BSD variants of these tools rather than the GNU variant used by Linux and Git Bash. The BSD and GNU variants are quite similar, but the syntax and feature set does vary slightly between them. When searching for command line snippets online (e.g. on Stack Overflow), make sure you look for snippets explicitly labelled "macOS" or "BSD", because if it doesn't say anything then it usually means the GNU variant. It is possible to install the GNU tools on macOS (e.g. via Homebrew) but most people don't bother so you probably shouldn't either. Installing the GNU variants of command line utilities makes it harder for you to run shell scripts and command snippets written by other macOS users, and it also makes it harder for them to run scripts written by you.
+
+[ripgrep]: https://github.com/BurntSushi/ripgrep#installation
+
+As a general rule, never install a different version of a built-in tool. If the built-in tool isn't good enough then use a different tool that does the same thing, even if you have to install the new tool. For example, if the built-in BSD `grep` isn't good enough for you then you should install [ripgrep] (`rg`) and use that instead. Don't install GNU `grep` or even a newer version of BSD `grep` if you can avoid it. Upgrading Bash is an exception to this rule because the version provided by Apple so ancient it's practically useless, and because it is easy to check the version in shell scripts. Also, Bash comes with a set of built-in functions so upgrading that one program gets you lots of extra tools "for free", which help you to write scripts that avoid external binaries altogether, increasing portability across platforms.
 
 __Windows__
 
-Now that you have [installed Git][Install CMake and Git], you also have access to Git Bash. This is a full Bash shell plus a core set of familiar Unix tools (like `ls`, `find`, `grep` and `sed`) all compiled to work natively on Windows. You can access Git Bash from the Start Menu, and optionally use it for all subsequent commands instead of PowerShell or CMD.
+Now that you have [installed Git][Install CMake and Git], you also have access to Git Bash. This is a full Bash shell plus a core set of familiar Unix tools (`ls`, `find`, `grep`, `sed`, etc.) all compiled to work natively on Windows. You can access Git Bash from the Start Menu, and optionally use it for all subsequent commands instead of PowerShell or CMD.
 
 [Windows Terminal]: https://github.com/Microsoft/Terminal#installing-and-running-windows-terminal
 [MinTTY]: http://mintty.github.io/
