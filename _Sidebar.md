@@ -4,7 +4,7 @@
 - [[DocsGuidelines]]
 
 Compilation
-- [[Setup Developer Environment]]
+- [[Set up Developer Environment]]
 - [[Get MuseScore's source code]]
 - [[Compile on the command line]]
 - TODO: Compile in Qt Creator
