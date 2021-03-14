@@ -32,7 +32,7 @@ __Linux__
 Congratulations, you already have a package manager! Use the following command to find out what it is called:
 
 ```Bash
-which apt dnf pacman emerge zypper yum | xargs -n1 basename
+which apt yum dnf pacman emerge zypper | xargs -n1 basename
 ```
 
 __macOS__
@@ -95,7 +95,7 @@ Shell scripts often require a recent version of Bash, such as version 4 or even 
 
 __Windows__
 
-Now that you have [installed Git][Install CMake and Git], you also have access to Git Bash. This is a full Bash shell plus a core set of familiar Unix tools (like `ls`, `find`, grep` and `sed`) all compiled to work natively on Windows. You can access Git Bash from the Start Menu, and optionally use it for all subsequent commands instead of PowerShell or CMD.
+Now that you have [installed Git][Install CMake and Git], you also have access to Git Bash. This is a full Bash shell plus a core set of familiar Unix tools (like `ls`, `find`, `grep` and `sed`) all compiled to work natively on Windows. You can access Git Bash from the Start Menu, and optionally use it for all subsequent commands instead of PowerShell or CMD.
 
 [Windows Terminal]: https://github.com/Microsoft/Terminal#installing-and-running-windows-terminal
 [MinTTY]: http://mintty.github.io/
@@ -111,7 +111,7 @@ Unfortunately, Git Bash comes with a terminal emulator called [MinTTY] which is 
             "commandline": "\"%UserProfile%\\scoop\\apps\\git\\current\\usr\\bin\\bash.exe\" -i -l",
             "icon": "%UserProfile%\\scoop\\apps\\git\\current\\usr\\share\\git\\git.ico",
             "startingDirectory": "%USERPROFILE%"
-        }, // <-- Pay attention to commas in JSON files. They are needed before "{" but never before "}".
+        }, // <-- Pay attention to commas in JSON files. They are needed between "}" and "{", but never before "}".
 ```
 
 Modify the `commandline` and `icon` parameters as appropriate depending on where Git Bash is installed on your machine.
