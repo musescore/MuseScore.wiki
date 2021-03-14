@@ -3,7 +3,7 @@
 1. [Running the commands in this guide]
 2. [Install a package manager]
 3. [Install CMake and Git]
-4. [Setup advanced developer environment (optional)]
+4. [Set up advanced developer environment (optional)]
 
 ## Running the commands in this guide
 [Running the commands in this guide]: #Running-the-commands-in-this-guide
@@ -92,8 +92,8 @@ sudo dnf install cmake git
 sudo pacmac -S cmake git
 ```
 
-## Setup advanced developer environment (optional)
-[Setup advanced developer environment (optional)]: #Setup-advanced-developer-environment-optional
+## Set up advanced developer environment (optional)
+[Set up advanced developer environment (optional)]: #Set-up-advanced-developer-environment-optional
 
 __Linux__
 
