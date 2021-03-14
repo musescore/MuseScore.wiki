@@ -1,167 +1,110 @@
-New contributors are encouraged to compile on the command line before they attempt to setup an IDE.
+## Summary
 
-## Running the commands in this guide
+1. [Running CMake manually (not recommended)]
+2. [Using build.cmake (recommended)]
+    1. [Locating Qt]
+    2. [Passing options to CMake]
+3. [What to do if the build fails]
+4. [Editing the code]
+5. [Finding your way around the code]
+6. [Keeping the code up-to-date]
 
-__Windows__
+You must have Qt installed and a copy of MuseScore's repository on your machine (see [[Get MuseScore's source code]]).
 
-[Windows Terminal]: https://github.com/Microsoft/Terminal#installing-and-running-windows-terminal
+*Tip: New contributors are encouraged to compile on the command line before they attempt to setup an IDE.*
 
-Use PowerShell in Windows 10. Please __do not__ use CMD (Command Prompt), WSL (Windows Subsystem for Linux), or Windows versions prior to 10.
-
-*Tip: Once Git is installed, advanced users may want to switch to Git Bash for subsequent commands (preferably in [Windows Terminal] - setup required).*
-
-
-__macOS__
-
-Use the built-in Terminal application with the built-in shell (Bash 3 or Zsh) on an Intel Mac (not Apple Silicon - yet!).
-
-*Tip: Once Homebrew or MacPorts is installed, advanced users may want to install the latest version of Bash and switch to it for subsequent commands. Shell scripts in the repository often require a recent Bash version, such as version 4 or even version 5. For licensing reasons, macOS only provides version 3 by default.*
-
-__Linux__
-
-You can use your distribution's built-in terminal with the built-in shell, but we recommend Bash for the sake of compatibility.
-
-## Install a package manager
-
-Package managers enable you to install programs quickly via the command line rather than having to visit each program's website to download it or find it in an app store.
-
-Please choose and install __one__ of the following package manager programs according to the instructions on its website:
-
-__Windows__
-
-You __must__ use a PowerShell Admin prompt to install the package manager (open the Start menu, search for "PowerShell", right-click > "Run as Administrator").
-
-[Chocolatey]: https://chocolatey.org/install#individual
-[Scoop]: https://scoop.sh/#installs-in-seconds
-
-- [Chocolatey] (`choco`) - __recommended for most users__
-- [Scoop] (`scoop`) - recommended for users who lack administrator privileges (but you'll need an admin to install it for you)
-
-*Tip: Once the package manager is installed you can use it from any shell, but we recommend PowerShell or Git Bash.*
-
-If you picked Chocolatey, it is recommended that you install [gsudo](https://github.com/gerardog/gsudo#installation) to enable the `choco` command to be used from a non-Admin prompt:
-
-```PowerShell
-# Once from an Admin prompt:
-choco install gsudo
-
-# In future, from non-Admin prompts:
-sudo choco install [program]  # spawns UAC dialog to request permission
-```
-
-If you picked Scoop then you can use a non-Admin prompt by default, but you may still want to install gsudo for use with other commands that require administrator privileges. Install it with `scoop install gsudo`.
-
-__macOS__
-
-[Homebrew]: https://brew.sh/#install
-[MacPorts]: https://www.macports.org/install.php
-
-- [Homebrew] (`brew`) - __recommended for most users__
-- [MacPorts] (`port`)
-
-__Linux__
-
-Use your distribution's built-in package manager (`apt`, `dnf`, `pacman`, etc.). Use the following command to find out which one is available on your machine:
-
-```Bash
-which apt dnf pacman emerge zypper yum
-```
-
-This will print the full path to any command that is available (e.g. `/usr/bin/apt`) but you only need the final component (in this case `apt`).
-
-## Install CMake and Git
-
-Use the command(s) corresponding to your chosen package manager:
-
-```Bash
-# Chocolatey (Admin prompt or sudo required)
-choco install cmake --installargs ADD_CMAKE_TO_PATH=System
-choco install git
-
-# others
-scoop install cmake git
-brew install cmake git
-sudo port install cmake git
-sudo apt install cmake git
-sudo dnf install cmake git
-sudo pacmac -S cmake git
-```
-
-## Get MuseScore's source code
-
-### Fork MuseScore's repository
-
-[Fork]: #Fork-MuseScores-repository
-
-Create an online copy of the repository (skip this step if you never plan to edit MuseScore's source code, just compile it).
-
-1. [Sign-in](https://github.com/login) to GitHub ([create a free account](https://github.com/join) if necessary).
-2. Visit the official repository's page: https://github.com/musescore/MuseScore
-3. Click the "Fork" button in the top right to create your personal fork.
-
-Your fork exists at `https://github.com/[USERNAME]/MuseScore` where `[USERNAME]` is your GitHub username (e.g. [shoogle](https://github.com/shoogle)'s fork is [here](https://github.com/shoogle/MuseScore)).
-
-### Clone your personal fork
-
-Download the code to create create an local (offline) copy of the repository.
-
-```Bash
-cd ~                # change (go) to your home directory
-mkdir src           # create new directory for source repos
-cd src              # change to the new directory
-git clone https://github.com/[USERNAME]/MuseScore
-cd MuseScore        # change to the MuseScore directory
-```
-
-Replace `[USERNAME]` with your GitHub username in the `git clone` command. If you skipped the [Fork step][Fork] then you should use `musescore` as the username.
-
-*Tip: If you did make a fork, consider using its SSH URL `git@github.com:[USERNAME]/MuseScore.git` instead of the HTTPS URL with the `git clone` command. This requires [additional setup](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh), but it means that you don't have to enter your password every time you push code changes to GitHub.*
-
-[multi-boot]: https://en.wikipedia.org/wiki/Multi-booting
-
-*__Important information for [multi-boot] users:__ Git uses low-level system calls to increase filesystem performance. Always store Git repositories on a filesystem that is native to your operating system (NTFS for Windows, APFS for macOS, BTRFS or EXT4 for Linux). Do not attempt to use a single repository instance with multiple operating systems as doing so decreases Git performance and may lead to data corruptions. You have been warned!*
-
-### Running subsequent commands
-
-All subsequent commands must be run from inside your local copy of MuseScore's repository. If you use the `cd` (change directory) command or close the terminal window then you'll need to use the following command to return to the repository folder:
-
-```Bash
-cd ~/src/MuseScore
-```
-
-## Attempt to compile
-
-### Running CMake manually (not recommended)
+## Running CMake manually (not recommended)
+[Running CMake manually (not recommended)]: #Running-CMake-manually-not-recommended
 
 You could compile MuseScore like any other CMake program:
 
 ```Bash
-# Don't do this unless you know what you're doing
+# Not recommended. Only do this if you know what you're doing.
 cmake -S . -B my_build_dir [options]  # configure (first build only)
 cmake --build my_build_dir            # build (every build)
 cmake --install my_build_dir          # install (every successful build)
 ```
 
-However, we don't recommend this to most people because it requires a certain amount of setup to get working, and if you ever need to reconfigure then you'll have to try and remember all the options you used last time. Instead, we provide the script [`build.cmake`] to do this for you.
+We don't recommend this because it requires effort to get working, and you have to remember all the options you passed to CMake in case you need to configure again at a later date. Instead, we provide the script [`build.cmake`] to do all of this for you.
 
-*__Important information for [multi-boot] users:__ CMake and the native build tool process lots of files in a short amount of time. For best performance, always keep your source and build directories on a filesystem that is native to your operating system (NTFS for Windows, APFS for macOS, BTRFS or EXT4 for Linux). Additionally, the build tool uses filesystem metadata to track which files have been changed since the last build and recompile only those changed files (an "incremental build"). This ability can also be affected by use of non-native filesystem, leading to massively increased build times. These problems are in addition to the problems mentioned above with Git performance and data corruptions. You have been warned!*
+[multi-boot]: https://en.wikipedia.org/wiki/Multi-booting
 
-### Using build.cmake (recommended)
+__Important information for [multi-boot] users:__ CMake and the native build tool process lots of files in a short amount of time. For best performance, always keep your source and build directories on a filesystem that is native to your operating system (NTFS for Windows, APFS for macOS, BTRFS or EXT4 for Linux). Failing to do this can lead to massively increased build times as well as other problems.
+
+## Using build.cmake (recommended)
+[Using build.cmake (recommended)]: #Using-buildcmake-recommended
 
 [`build.cmake`]: https://github.com/musescore/MuseScore/blob/master/build.cmake
 
-We provide a script [`build.cmake`] to do the compilation for you. Call it with the following command on any platform:
+We provide a script [`build.cmake`] to do the compilation for you. Call it like this on any platform:
 
 ```Bash
-# Recommended way to compile
+# Recommended way to compile on any platform
 cmake -P build.cmake  # configure, build, and install MuseScore 
 ```
 
-*Tip: Users of Unix-like systems (Linux, macOS, and Windows via Git Bash) can replace `cmake -P build.cmake` with `./build.cmake` in this command and in all other commands in which it appears.*
+Users of Unix-like systems (including Linux, macOS, and Git Bash on Windows) can use an even simpler form:
 
-Try running the `build.cmake` script. __The build will fail__ because Qt and other dependencies are not installed, but the error messages that appear in the terminal will tell you how to install them.
+```Bash
+# Recommended way to compile on Unix-like platforms
+./build.cmake  # configure, build, and install MuseScore 
+```
+
+Try running the `build.cmake` script. __The build will fail__, but don't worry; we'll try to fix this now.
+
+### Locating Qt
+[Locating Qt]: #Locating-Qt
+
+__Skip this step if you are compiling within Qt Creator via a Custom Process Step; Qt Creator sets the `QTDIR` environment variable for you.__
+
+If you get an error about Qt not being found then you need to tell `build.cmake` where to find it. To do this, create a text file `build_overrides.cmake` in the root of the repository and use it to set the environment variable `QTDIR` to wherever Qt is located.
+
+__Linux__
+
+```CMake
+# build_overrides.cmake
+set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/gcc_64") # or wherever Qt is located
+```
+
+__macOS__
+
+```CMake
+# build_overrides.cmake
+set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/clang_64") # or wherever Qt is located
+```
+
+__Windows__
+
+```CMake
+# build_overrides.cmake
+set(ENV{QTDIR} "C:/Qt/5.15.2/mingw_64") # or wherever Qt is located
+```
+
+*Tip: Advanced users can add conditional logic to `build_overrides.cmake` to load different versions of Qt depending on various factors, such as whether a certain option was passed to the `build.cmake` script on the command line. Study [`build.cmake`] to see how this kind of thing is done.*
+
+### Passing options to CMake
+[Passing options to CMake]: #Passing-options-to-CMake
+
+Any options passed to `build.cmake` on the command line will be forwarded to CMake during the [configure step][Running CMake manually (not recommended)]:
+
+```Bash
+# Not recommended
+cmake -P build.cmake -G Ninja  # build with Ninja 
+```
+
+But this still involves remembering options to pass them again next time. Instead, use `build_overrides.cmake` to store the options you require.
+
+```CMake
+# build_overrides.cmake
+list(APPEND CONFIGURE_ARGS -G Ninja) # build with Ninja
+```
+
+Now you don't need to specify options to `build.cmake`.
+
+*Tip: Advanced users can add conditional logic to `build_overrides.cmake` to set different CMake options depending on the value of an environment variable, or which version of Qt is being used. Study [`build.cmake`] to see how this kind of thing is done.*
 
 ## What to do if the build fails
+[What to do if the build fails]: #What-to-do-if-the-build-fails
 
 If the build fails during the __configure step__, it's probably because a dependency is missing or because you provided the wrong options to CMake. Follow the instructions in the error messages to fix the problem, then try running the `build.cmake` script again.
 
@@ -179,10 +122,12 @@ In general, if the build fails then you should find clues in the terminal output
 *Tip: Advanced users can also take a look at MuseScore's CI scripts and try to use the same process on their machine, but be careful! The CI scripts are intended to run inside a virtual machine that gets wiped after every build. Some of the steps may not be safe to try on a local machine.*
 
 ## Editing the code
+[Editing the code]: #Editing-the-code
 
 Use a plain text editor or setup an IDE.
 
 ## Finding your way around the code
+[Finding your way around the code]: #Finding-your-way-around-the-code
 
 [ripgrep]: https://github.com/BurntSushi/ripgrep#installation
 [.gitignore]: https://github.com/musescore/MuseScore/blob/master/.gitignore
@@ -204,6 +149,7 @@ This performs a search for the exact string "Play Panel" in all files in the rep
 Install ripgrep using the [command for your preferred package manager][ripgrep].
 
 ## Keeping the code up-to-date
+[Keeping the code up-to-date]: #Keeping-the-code-up-to-date
 
 [Git Workflow]: https://musescore.org/en/node/17565
 
