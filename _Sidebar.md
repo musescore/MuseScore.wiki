@@ -4,10 +4,11 @@
 - [[DocsGuidelines]]
 
 Compilation
-- [[Set up developer environment]]
-- [[Get MuseScore's source code]]
-- [[Compile on the command line]]
-- TODO: Compile in Qt Creator
+1. [[Set up developer environment]]
+2. [[Install Qt and Qt Creator]]
+3. [[Get MuseScore's source code]]
+4. [[Compile on the command line]]
+5. TODO: Compile in Qt Creator
 
 Architecture general
   - [[Architecture overview]]
