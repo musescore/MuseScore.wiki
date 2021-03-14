@@ -2,7 +2,7 @@
 ## Summary
 
 1. [Fork MuseScore's repository (optional)]
-2. [Clone your personal fork]
+2. [Clone the repository]
 3. [Running subsequent commands]
 
 You must have Git installed on your computer (see [[Setup Developer Environment]]).
@@ -12,7 +12,7 @@ You must have Git installed on your computer (see [[Setup Developer Environment]
 
 __You can skip this step if you *never plan to edit* MuseScore's source code (you just want to compile it).__
 
-A fork is an online copy of a repository which can be different to the original (unlike a mirror which is the same as the original). You must make a fork if you want to edit the code, even if you plan to contribute your changes back to the official repository.
+A fork is an online (remote) copy of a repository which can be different to the original (unlike a mirror which is the same as the original). You must make a fork if you want to edit the code, even if you plan to contribute your changes back to the official repository.
 
 1. [Sign-in](https://github.com/login) to GitHub ([create a free account](https://github.com/join) if necessary).
 2. Visit the official repository's page: https://github.com/musescore/MuseScore
@@ -20,17 +20,25 @@ A fork is an online copy of a repository which can be different to the original 
 
 Your fork exists at `https://github.com/[USERNAME]/MuseScore` where `[USERNAME]` is your GitHub username (e.g. [shoogle](https://github.com/shoogle)'s fork is [here](https://github.com/shoogle/MuseScore)).
 
-## Clone your personal fork
-[Clone your personal fork]: #Clone-your-personal-fork
+## Clone the repository
+[Clone the repository]: #Clone-the-repository
 
-Download the code to create create a local (offline) copy of the repository.
+A clone is an offline (local) copy of a repository. If you made a fork then you should clone that, otherwise clone the official repository.
 
 ```Bash
+# Everybody should run these commands:
 cd ~                # change (go) to your home directory
 mkdir src           # create new directory for source repos
 cd src              # change to the new directory
 git clone https://github.com/[USERNAME]/MuseScore # add username to this command (see below)
 cd MuseScore        # change to the MuseScore directory
+
+# Run these only if you made a fork:
+git remote add upstream https://github.com/musescore/MuseScore.git
+git remote set-url upstream --push disabled # prevent accidental push to official repo (team members only)
+
+# Run this only if you didn't make a fork:
+git remote set-url origin --push disabled # prevent accidental push to official repo (team members only)
 ```
 
 Replace `[USERNAME]` with your GitHub username in the `git clone` command. If you skipped the [Fork step][Fork MuseScore's repository (optional)] then you should use `musescore` as the username.
@@ -47,7 +55,7 @@ __Important information for [multi-boot] users:__ Git uses low-level system call
 Commands on subsequent pages of the compilation guide start from inside your local copy of MuseScore's repository. Use the following command to get there:
 
 ```Bash
-cd ~/src/MuseScore
+cd ~/src/MuseScore  # or wherever you cloned the repo
 ```
 
 You'll need to do this every time you open a new terminal window or use the `cd` command to move away from MuseScore's directory.
