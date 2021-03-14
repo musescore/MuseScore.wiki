@@ -99,6 +99,19 @@ __This section is not required to compile and run MuseScore.__
 
 However, it may be required if you want to run scripts in the repository that are supplementary to the build, such as scripts to generate assets, templates, translations, or other resources. It will also give you a *much nicer* experience on the command line!
 
+On all platforms, if you need to install a Python program or module (e.g. `requests`), use your regular package manager to install Python's own package manager `pip`, then use `pip` to install the program/module. Don't use your regular package manager to install the program/module because it may not give you the latest version, and this method of installation won't be tested as thoroughly as via `pip`.
+
+```Bash
+# Don't do this:
+sudo apt install python3-requests  # installs outdated version
+
+# Do this instead:
+sudo apt install python3-pip
+pip3 install requests  # notice no 'sudo' and pip name ends with '3' to distinguish from the Python 2 version
+```
+
+Do the same in other languages that have package managers, such as Rust (`cargo`), Node (`npm`), and Ruby (`gem`).
+
 __Linux__
 
 Congratulations, you already have an advanced developer environment!
