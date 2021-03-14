@@ -55,6 +55,24 @@ Please install __one__ of these package managers:
 - [Chocolatey] (`choco`) - __recommended for most users__
 - [Scoop] (`scoop`) - recommended for users who lack administrator privileges (but you'll need an admin to install it for you)
 
+[gsudo]: https://github.com/gerardog/gsudo#installation
+
+If you picked Chocolatey, it is recommended that you install [gsudo] (`sudo`) to enable the `choco` command to be used from within non-Admin prompts:
+
+```PowerShell
+# Once from an Administrator prompt:
+choco install gsudo
+
+# In future, from non-Admin prompts:
+sudo choco install [program]  # spawns UAC dialog to request permission
+```
+
+Scoop can be used from non-Admin prompts by default, but you might want to install gsudo anyway for use with other commands that require administrator privileges.
+
+```PowerShell
+scoop install gsudo
+```
+
 ## Install CMake and Git
 [Install CMake and Git]: #Install-CMake-and-Git
 
@@ -115,19 +133,3 @@ Unfortunately, Git Bash comes with a terminal emulator called [MinTTY] which is 
 ```
 
 Modify the `commandline` and `icon` parameters as appropriate depending on where Git Bash is installed on your machine.
-
-If you use Chocolatey, it is recommended that you install [gsudo](https://github.com/gerardog/gsudo#installation) to enable the `choco` command to be used from within non-Admin prompts for PowerShell, CMD, and Git Bash:
-
-```PowerShell
-# Once from an Admin prompt:
-choco install gsudo
-
-# In future, from non-Admin prompts:
-sudo choco install [program]  # spawns UAC dialog to request permission
-```
-
-Scoop can be used from non-Admin prompts by default, but you might want to install gsudo anyway for use with other commands that require administrator privileges.
-
-```PowerShell
-scoop install gsudo
-```
