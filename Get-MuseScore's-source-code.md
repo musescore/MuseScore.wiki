@@ -5,7 +5,7 @@
 2. [Clone the repository]
 3. [Running subsequent commands]
 
-You must have Git installed on your computer (see [[Setup Developer Environment]]).
+You must have Git installed on your computer (see [[Set up Developer Environment]]).
 
 ## Fork MuseScore's repository (optional)
 [Fork MuseScore's repository (optional)]: #Fork-MuseScores-repository-optional
