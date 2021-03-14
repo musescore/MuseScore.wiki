@@ -95,6 +95,10 @@ sudo pacmac -S cmake git
 ## Set up advanced developer environment (optional)
 [Set up advanced developer environment (optional)]: #Set-up-advanced-developer-environment-optional
 
+__This section is not required to compile and run MuseScore.__
+
+However, it may be required if you want to run scripts in the repository that are supplementary to the build, such as scripts to generate assets, templates, translations, or other resources. It will also give you a *much nicer* experience on the command line!
+
 __Linux__
 
 Congratulations, you already have an advanced developer environment!
@@ -129,7 +133,7 @@ While macOS does have the familiar Unix tools (`ls`, `find`, `grep`, `sed`, etc.
 
 [ripgrep]: https://github.com/BurntSushi/ripgrep#installation
 
-As a general rule, never install a different version of a built-in tool. If the built-in tool isn't good enough then use a different tool that does the same thing, even if you have to install the new tool. For example, if the built-in BSD `grep` isn't good enough for you then you should install [ripgrep] (`rg`) and use that instead. Don't install GNU `grep` or even a newer version of BSD `grep` if you can avoid it. Upgrading Bash is an exception to this rule because the version provided by Apple so ancient it's practically useless, and because it is easy to check the version in shell scripts. Also, Bash comes with a set of built-in functions so upgrading that one program gets you lots of extra tools "for free", which help you to write scripts that avoid external binaries altogether, increasing portability across platforms.
+As a general rule, never install a different version of a built-in tool. If the built-in tool isn't good enough then use a different tool that does the same thing, even if you have to install the new tool. For example, if the built-in BSD `grep` isn't good enough for you then you should install [ripgrep] (`rg`) and use that instead. Don't install GNU `grep` or even a newer version of BSD `grep` if you can avoid it. Upgrading Bash is an exception to this rule because the version provided by Apple is so ancient it's practically useless, and because it is easy to check the version in shell scripts. Also, Bash comes with a set of built-in functions so upgrading that one program gets you lots of extra tools "for free", which help you to write scripts that avoid external binaries altogether, thereby increasing performance and portability across platforms.
 
 __Windows__
 
