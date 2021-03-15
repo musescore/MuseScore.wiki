@@ -1,10 +1,11 @@
 ## Summary
 
-- [Via the online installer (recommended)]
-- [Via a package manager (not recommended)]
+- [Installing via the online installer (recommended)]
+- [Installing Via a package manager (not recommended)]
+- [Fixing the "Qt not found" CMake error]
 
-## Via the online installer (recommended)
-[Via the online installer (recommended)]: #Via-the-online-installer-recommended
+## Installing via the online installer (recommended)
+[Installing via the online installer (recommended)]: #Installing-via-the-online-installer-recommended
 
 __This method requires creating an account with Qt. Use the other method if this bothers you.__
 
@@ -120,9 +121,17 @@ The tool should show up in a search for "Maintenance Tool" on Linux or macOS. On
 - Start menu just for you: `%APPDATA%\Microsoft\Windows\Start Menu\Programs`
 
 
-## Via a package manager (not recommended)
-[Via a package manager (not recommended)]: #Via-a-package-manager-not-recommended
+## Installing via a package manager (not recommended)
+[Installing via a package manager (not recommended)]: #Installing-via-a-package-manager-not-recommended
 
 Using a package manager may seem quicker and easier than using the online installer, but most package managers don't allow you to pick the version of the things you install, so it's pot-luck whether it gives you the right one.
 
 TODO: Add commands for each package manager. Also give the `info` command for each package manager so that users can see which version would be installed before actually installing it.
+
+## Fixing the "Qt not found" CMake error
+[Fixing the "Qt not found" CMake error]: #Fixing-the-Qt-not-found-CMake-error
+
+If Qt is installed but you get "Qt not found" errors during the build then make sure that you have added Qt's `bin` directory to your `PATH` environment variable. If you are compiling with the [`build.cmake`] script then please read the subsection [Locating Qt].
+
+[`build.cmake`]: https://github.com/musescore/MuseScore/wiki/Compile-on-the-command-line#using-buildcmake-recommended
+[Locating Qt]: https://github.com/musescore/MuseScore/wiki/Compile-on-the-command-line#locating-qt
