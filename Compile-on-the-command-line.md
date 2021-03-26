@@ -55,7 +55,7 @@ Try running the `build.cmake` script. __The build will fail__, but don't worry; 
 ### Locating Qt
 [Locating Qt]: #Locating-Qt
 
-__Skip this step if you are compiling within Qt Creator via a Custom Process Step; Qt Creator sets the `QTDIR` environment variable for you.__
+__Skip this step if you are compiling within Qt Creator via a Custom Process Step. Qt Creator sets the `QTDIR` environment variable for you. It also adds the MinGW binary directory to `PATH` if you are using that compiler.__
 
 If you get an error about Qt not being found then you need to tell `build.cmake` where to find it. To do this, create a text file `build_overrides.cmake` in the root of the repository and use it to set the environment variable `QTDIR` to wherever Qt is located.
 
