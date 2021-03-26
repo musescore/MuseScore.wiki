@@ -59,6 +59,8 @@ __Skip this step if you are compiling within Qt Creator via a Custom Process Ste
 
 If you get an error about Qt not being found then you need to tell `build.cmake` where to find it. To do this, create a text file `build_overrides.cmake` in the root of the repository and use it to set the environment variable `QTDIR` to wherever Qt is located.
 
+*Tip: Advanced users can add conditional logic to `build_overrides.cmake` to load different versions of Qt depending on various factors, such as whether a certain option was passed to the `build.cmake` script on the command line. Study [`build.cmake`] to see how this kind of thing is done.*
+
 __Linux__
 
 ```CMake
@@ -73,14 +75,26 @@ __macOS__
 set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/clang_64") # or wherever Qt is located
 ```
 
-__Windows__
+__Windows - MSVC__
 
 ```CMake
 # build_overrides.cmake
-set(ENV{QTDIR} "C:/Qt/5.15.2/mingw_64") # or wherever Qt is located
+set(ENV{QTDIR} "C:/Qt/5.15.2/msvc2019_64") # or wherever Qt is located
 ```
 
-*Tip: Advanced users can add conditional logic to `build_overrides.cmake` to load different versions of Qt depending on various factors, such as whether a certain option was passed to the `build.cmake` script on the command line. Study [`build.cmake`] to see how this kind of thing is done.*
+We use forward slashes (`/`) in the path because backward slash (`\`) is an escape character in CMake. You can use it if you double it though (`\\`).
+
+__Windows - MinGW__
+
+You must add MinGW's binary directory to your PATH environment variable. Doing this via Windows Settings can cause conflicts with other compiler toolchains, so we recommend adding it to `build_overrides.cmake` instead.
+
+```CMake
+# build_overrides.cmake
+set(ENV{QTDIR} "C:/Qt/5.15.2/mingw81_64") # or wherever Qt is located
+set(ENV{PATH} "C:/Qt/Tools/mingw810_64/bin;$ENV{PATH}") # or wherever MinGW's binary directory is located
+```
+
+We use forward slashes (`/`) in the path because backward slash (`\`) is an escape character in CMake. You can use it if you double it though (`\\`).
 
 ### Passing options to CMake
 [Passing options to CMake]: #Passing-options-to-CMake
