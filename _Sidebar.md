@@ -8,7 +8,7 @@ Compilation
 2. [[Install Qt and Qt Creator]]
 3. [[Get MuseScore's source code]]
 4. [[Compile on the command line]]
-5. TODO: Compile in Qt Creator
+5. [[Compile in Qt Creator]]
 
 Architecture general
   - [[Architecture overview]]
