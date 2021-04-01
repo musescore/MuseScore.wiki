@@ -17,11 +17,13 @@ Architecture general
     - [[Dependency injection]]
   - [[Interact workflow]]
     - [[Actions]]
+    - [[UI-Actions]]
+    - [[Shortcuts]]
+    - [[MIDI-Remote-Control]]
   - [[Channels and Notifications]]
   - [[Settings and Configuration]]
   - [[Error handling]]
   - [[Launcher and Interactive]]
-  - [[Shortcuts]]
 
 Audio
   - [[Audio overview]]
