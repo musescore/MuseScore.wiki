@@ -1,6 +1,7 @@
 - [[Home]]
 - [[CodeGuidelines]]
 - [[CodeStructure]]
+- [[Contributing.md]]
 - [[DocsGuidelines]]
 
 Compilation
