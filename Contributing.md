@@ -1,4 +1,4 @@
-Welcome. We're really glad you're here! [MuseScore](https://musescore.org/) is exceptional software (yes, we're biased) created, updated and used by many.
+Welcome. We're really glad you're here! [MuseScore](https://musescore.org/) is exceptional software (yes, we're biased), created, updated and used by many.
 
 It has thorough, organized documentation that contains all the resources you’ll need to help keep MuseScore great. Here are a few highlights: 
 
