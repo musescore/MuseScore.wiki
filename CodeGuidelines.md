@@ -36,10 +36,8 @@ MuseScore code style and conventions are based on the [Qt code style](https://wi
  }
 
  // Correct
- namespace mu {
- namespace cool {
+ namespace mu::cool {
      ...
- }
  }
 ```
 
