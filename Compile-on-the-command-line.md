@@ -5,6 +5,10 @@
     1. [Locating Qt]
     2. [Passing options to CMake]
 3. [What to do if the build fails]
+    - [The configure step fails]
+    - [The build step fails]
+    - [The install step fails]
+    - [Failures in general]
 4. [Editing the code]
 5. [Finding your way around the code]
 6. [Keeping the code up-to-date]
@@ -120,13 +124,27 @@ Now you don't need to specify options to `build.cmake`.
 ## What to do if the build fails
 [What to do if the build fails]: #What-to-do-if-the-build-fails
 
-If the build fails during the __configure step__, it's probably because a dependency is missing or because you provided the wrong options to CMake. Follow the instructions in the error messages to fix the problem, then try running the `build.cmake` script again.
+At what stage does the build fail?
+
+### The configure step fails
+[The configure step fails]: #The-configure-step-fails
+
+If the build fails during the __configure step__ (initial CMake run), it's probably because a dependency is missing or because you provided the wrong options to CMake. Follow the instructions in the error messages to fix the problem, then try running the `build.cmake` script again.
+
+### The build step fails
+[The build step fails]: #The-build-step-fails
 
 If it fails during the __build step__ (compilation) it could be due to mistakes in the code (unlikely if you haven't changed anything) or because library header files were not found. If it fails at the very end of the build step (linking) then it's probably because a library object file was not found. Fix the code, or install the library, and try again.
+
+### The install step fails
+[The install step fails]: #The-install-step-fails
 
 [CMAKE_INSTALL_PREFIX]: https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html
 
 If it fails during the __install step__ then it could be because you don't have permission to install to the location in question. CMake installs files to a [system-wide location][CMAKE_INSTALL_PREFIX] by default, but our `build.cmake` script overrides this to install within the build directory, so permissions shouldn't be a problem.
+
+### Failures in general
+[Failures in general]: #Failures-in-general
 
 [Technology Preview Forum]: https://musescore.org/en/forum/687
 [MuseScore's Discord Server]: https://musescore.org/en/node/271551
