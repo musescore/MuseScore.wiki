@@ -9,7 +9,9 @@
 
 __This method requires creating an account with Qt. Use the other method if this bothers you.__
 
-The advantage of having a Qt Account is that you can use it to report bugs in Qt and leave comments on their tracker. The disadvantage is that you get occasional marketing emails and newsletters, but you can unsubscribe via the link at the bottom of each email.
+The advantage of having a Qt Account is that you can use it to report bugs in Qt and leave comments on [their tracker][Qt Bug Reports]. The disadvantage is that you get occasional marketing emails and newsletters, but you can unsubscribe via the link at the bottom of each email.
+
+[Qt Bug Reports]: https://bugreports.qt.io/secure/BrowseProjects.jspa?sortColumn=projectCategoryId&sortOrder=ascending
 
 ### Download the online installer
 
