@@ -170,22 +170,12 @@ Shell scripts often require a recent version of Bash, such as version 4 or even 
 ```Bash
 #!/usr/bin/env bash
 
-min_bash_version=5
-if [[ "${BASH_VERSION%%.*}" -lt "${min_bash_version}" ]]; then
-    cat >&2 <<EOF
-$0: Error: Bash version is too old. You have version ${BASH_VERSION}.
-Please upgrade to at least version ${min_bash_version}.
-EOF
-    exit 1
-fi
+((${BASH_VERSION%%.*} >= 4)) || { echo >&2 "$0: Error: Please upgrade Bash."; exit 1; }
+
 # Commands from this point on can safely use modern Bash syntax
 ```
 
-While macOS does have the familiar Unix tools (`ls`, `find`, `grep`, `sed`, etc.), it provides the BSD variants of these tools rather than the GNU variant used by Linux and Git Bash. The BSD and GNU variants are quite similar, but the syntax and feature set does vary slightly between them. When searching for command line snippets online (e.g. on Stack Overflow), make sure you look for snippets explicitly labelled "macOS" or "BSD", because if it doesn't say anything then it usually means the GNU variant. It is possible to install the GNU tools on macOS (e.g. via Homebrew) but most people don't bother so you probably shouldn't either. Installing the GNU variants of command line utilities makes it harder for you to run shell scripts and command snippets written by other macOS users, and it also makes it harder for other macOS users to run scripts written by you.
-
-[ripgrep]: https://github.com/BurntSushi/ripgrep#installation
-
-As a general rule, never install a different version of a built-in tool. If the built-in tool isn't good enough then use a different tool that does the same thing, even if you have to install the new tool. For example, if the built-in BSD `grep` isn't good enough for you then you should install [ripgrep] (`rg`) and use that instead. Don't install GNU `grep` or even a newer version of BSD `grep` if you can avoid it. Upgrading Bash is an exception to this rule because the version provided by Apple is so ancient it's practically useless, and because it is easy to check the version in shell scripts. Also, Bash comes with a set of built-in functions so upgrading that one program gets you lots of extra tools "for free", which help you to write scripts that avoid external binaries altogether, thereby increasing performance and portability across platforms.
+As well as an outdated Bash, macOS also uses the BSD variants of the standard Unix tools (`ls`, `find`, `grep`, `sed`, etc.) rather than the more popular GNU variants used by Linux and Git Bash. The BSD and GNU variants are very similar, but syntax and features do vary slightly between them, so you should bear this in mind if you need to write shell scripts that are portable across platforms. It is possible to install the GNU variants of Unix tools on macOS but it is probably best to not do this because you'll end up writing shell scripts that won't work properly without them.
 
 __Windows__
 
