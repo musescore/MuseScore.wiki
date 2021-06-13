@@ -76,7 +76,16 @@ scoop install gsudo
 ## Install CMake and Git
 [Install CMake and Git]: #Install-CMake-and-Git
 
-Use the command(s) corresponding to your package manager:
+Use the command(s) corresponding to your package manager.
+
+__macOS__
+
+```Bash
+brew install cmake git
+sudo port install cmake git
+```
+
+__Windows__
 
 ```Bash
 # Chocolatey (Admin prompt or sudo required)
@@ -85,12 +94,42 @@ choco install git
 
 # others
 scoop install cmake git
-brew install cmake git
-sudo port install cmake git
+```
+
+__Linux__
+
+```Bash
 sudo apt install cmake git
 sudo dnf install cmake git
 sudo pacmac -S cmake git
 ```
+
+Older distributions may not provide a recent enough version of CMake. Check near the top of MuseScore's CMakeLists.txt for the [minimum required version](https://github.com/musescore/MuseScore/blob/master/CMakeLists.txt#L21), then run:
+
+```Bash
+cmake --version
+```
+
+If your distribution's version of CMake is too old, try installing it via Python's package manager `pip` instead. Make sure you remove the distribution version first.
+
+```
+# Remove outdated distribution CMake
+sudo apt remove --purge cmake
+sudo dnf erase cmake
+
+# Install pip for your distribution
+sudo apt install python3-pip
+sudo dnf install python3-pip
+
+# Install latest CMake from pip
+pip3 install wheel setuptools # need these first to install binary packages like CMake
+pip3 install cmake
+```
+
+The [CMake PyPI package] (the one installed via `pip`) is an official method of installing CMake as documented on the [CMake downloads page]. However, distribution maintainers may be forced to use their distribution's CMake when building a MuseScore package, so the existence of the PyPI CMake is not a valid reason to update our minimum required version prematurely (but there may be other reasons for doing so that are valid).
+
+[CMake PyPI package]: https://pypi.org/project/cmake/
+[CMake downloads page]: https://cmake.org/download/
 
 ## Set up advanced developer environment (optional)
 [Set up advanced developer environment (optional)]: #Set-up-advanced-developer-environment-optional
