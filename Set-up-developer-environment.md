@@ -10,11 +10,11 @@
 
 We recommend building on the Intel/AMD 64-bit (`x86_64`) architecture.
 
+ARM architectures (including Apple Silicon) should work but Qt does not provide binaries for them so you'll need to compile Qt yourself or install it from a third party (e.g. your Linux distribution).
+
 __Linux and macOS__
 
 Use your terminal of choice. The built-in Terminal application is fine.
-
-*Linux on ARM should work but is not supported; same goes for macOS on Apple Silicon. Qt doesn't provide binaries for those architectures so you'll need to compile it yourself or install it from a third party (e.g. your Linux distribution).*
 
 __Windows__
 
