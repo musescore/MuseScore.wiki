@@ -11,6 +11,9 @@ Compilation
 4. [[Compile on the command line]]
 5. [[Compile in Qt Creator]]
 
+Beyond compiling
+- [[Finding your way around the code]]
+
 Architecture general
   - [[Architecture overview]]
   - [[AppShell]]
