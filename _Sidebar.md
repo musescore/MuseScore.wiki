@@ -12,7 +12,8 @@ Compilation
 5. [[Compile in Qt Creator]]
 
 Beyond compiling
-- [[Finding your way around the code]]
+- [[Find your way around the code]]
+- [[Understand CMake and the build system]]
 
 Architecture general
   - [[Architecture overview]]
