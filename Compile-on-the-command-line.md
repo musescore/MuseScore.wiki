@@ -9,9 +9,6 @@
     - [The build step fails]
     - [The install step fails]
     - [Failures in general]
-4. [Editing the code]
-5. [Finding your way around the code]
-6. [Keeping the code up-to-date]
 
 You must have Qt installed and a copy of MuseScore's repository on your machine (see [[Get MuseScore's source code]]).
 
@@ -152,37 +149,3 @@ If it fails during the __install step__ then it could be because you don't have 
 In general, if the build fails then you should find clues in the terminal output. Paste the error messages into a search engine to see if other people have had the same problem. If all else fails then you should create a post in the [Technology Preview Forum] to ask for help. Upload your build log as a `.txt` file attachment to the post. Paste a link to your post in [MuseScore's Discord Server] so we can find it quickly and provide help if we can.
 
 *Tip: Advanced users can also take a look at MuseScore's CI scripts and try to use the same process on their machine, but be careful! The CI scripts are intended to run inside a virtual machine that gets wiped after every build. Some of the steps may not be safe to try on a local machine.*
-
-## Editing the code
-[Editing the code]: #Editing-the-code
-
-Use a plain text editor or setup an IDE.
-
-## Finding your way around the code
-[Finding your way around the code]: #Finding-your-way-around-the-code
-
-[ripgrep]: https://github.com/BurntSushi/ripgrep#installation
-[.gitignore]: https://github.com/musescore/MuseScore/blob/master/.gitignore
-
-The command line program [ripgrep] (`rg`) enables you to search for strings and regular expressions in lots of files very quickly (like `grep` but faster). By default, ripgrep ignores binary files and files that are [ignored by Git][.gitignore], such as those in the `builds` directory created by `build.cmake`. Here's an example of how to use ripgrep:
-
-```Bash
-rg -F "Play Panel"
-```
-
-This performs a search for the exact string "Play Panel" in all files in the repository and prints the filenames and matching lines. Useful options:
-
-- Add `-i` to make the search case-insensitive.
-- Omit `-F` to search for a regular expression instead of a fixed string.
-- Add `src` to the end of the command to restrict the search to the [src] directory instead of the whole repository.
-
-[src]: https://github.com/musescore/MuseScore/tree/master/src
-
-Install ripgrep using the [command for your preferred package manager][ripgrep].
-
-## Keeping the code up-to-date
-[Keeping the code up-to-date]: #Keeping-the-code-up-to-date
-
-[Git Workflow]: https://musescore.org/en/node/17565
-
-Follow the steps in [Git Workflow] to set MuseScore's official repository as the `upstream` remote and periodically pull in the latest changes.
