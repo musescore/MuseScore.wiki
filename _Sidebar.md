@@ -14,6 +14,7 @@ Compilation
 Beyond compiling
 - [[Find your way around the code]]
 - [[Understand CMake and the build system]]
+- [[Submit a Pull Request]]
 
 Architecture general
   - [[Architecture overview]]
