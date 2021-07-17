@@ -4,10 +4,13 @@
 2. [Using build.cmake (recommended)]
     1. [Locating Qt]
     2. [Passing options to CMake]
-3. [What to do if the build fails]
+3. [Running the compiled program]
+    - [Running with factory settings]
+4. [What to do if the build fails]
     - [The configure step fails]
     - [The build step fails]
     - [The install step fails]
+    - [MuseScore fails to run]
     - [Failures in general]
 
 You must have Qt installed and a copy of MuseScore's repository on your machine (see [[Get MuseScore's source code]]).
@@ -118,6 +121,59 @@ Now you don't need to specify options to `build.cmake`.
 
 *Tip: Advanced users can add conditional logic to `build_overrides.cmake` to set different CMake options depending on the value of an environment variable, or which version of Qt is being used. Study [`build.cmake`] to see how this kind of thing is done.*
 
+## Running the compiled program
+[Running the compiled program]: #Running-the-compiled-program
+
+The compiled executable is located at:
+
+- __Linux:__ `${CMAKE_INSTALL_PREFIX}/bin/mscore`
+- __macOS:__ `${CMAKE_INSTALL_PREFIX}/mscore.app/Contents/MacOS/mscore`
+- __Windows:__ `${CMAKE_INSTALL_PREFIX}/bin/MuseScore4.exe`
+
+You can run it from that location, or if you compiled using the `build.cmake` script then you can run it with this command:
+
+```
+cmake -P build.cmake run
+```
+
+Also, on Unix-like systems:
+
+```
+./build.cmake run
+```
+
+You can specify additional arguments before or after `run`:
+
+- Arguments __before__ `run` are used internally by the `build.cmake` script.
+    - These should match options used when you compiled (e.g. `-G Ninja`) in case they are needed to form the path to the installed binary.
+- Arguments __after__ `run` are passed to MuseScore on the command line.
+    - E.g. `-F` to run with factory settings.
+
+```Bash
+# Example workflow
+cmake -P build.cmake -G Ninja         # configure, build and install with Ninja build system
+cmake -P build.cmake -G Ninja run -F  # run the previously compiled program with factory settings
+```
+
+## Running with factory settings
+[Running with factory settings]: #Running-with-factory-settings
+
+It is recommended that you always run development builds with the `-F` option to use factory settings. This applies to [nightly builds] as well as development builds compiled on your local machine or on [GitHub Actions].
+
+[nightly builds]: https://ftp.osuosl.org/pub/musescore-nightlies/
+[GitHub Actions]: https://github.com/musescore/MuseScore/actions
+
+Running with `-F` prevents strange effects that can occur when default values for preferences are changed in the code by you or another developer. If you don't use `-F` and the strange effect occurs, there's a good chance that you will mistake it for an error in the code and then waste lots of time trying to fix it.
+
+If you compiled using the `build.cmake` script, add the following line to `build_overrides.cmake` to always run with the `-F` option:
+
+```CMake
+# build_overrides.cmake
+list(APPEND RUN_ARGS -F) # run with factory settings
+```
+
+You can remove the line temporarily (or comment it out) when you need to check that the value for a particular preference does indeed persist between runs.
+
 ## What to do if the build fails
 [What to do if the build fails]: #What-to-do-if-the-build-fails
 
@@ -139,6 +195,14 @@ If it fails during the __build step__ (compilation) it could be due to mistakes 
 [CMAKE_INSTALL_PREFIX]: https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html
 
 If it fails during the __install step__ then it could be because you don't have permission to install to the location in question. CMake installs files to a [system-wide location][CMAKE_INSTALL_PREFIX] by default, but our `build.cmake` script overrides this to install within the build directory, so permissions shouldn't be a problem.
+
+### MuseScore fails to run
+[MuseScore fails to run]: #MuseScore-fails-to-run
+
+If you managed to compile the program but it won't launch, or if it launches but strange things happen, try [running with factory settings]. If the error still occurs, make sure:
+
+- All necessary shared libraries are installed and in the right location.
+- Qt Plugins are installed and in the right location.
 
 ### Failures in general
 [Failures in general]: #Failures-in-general
