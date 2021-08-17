@@ -75,7 +75,7 @@ Use the default installation folder (unless you have a reason not to), but make 
 
 4. From this release, select only *two* things:
     1. The main __prebuilt component__ for your compiler (more details [below][Choosing the prebuilt component]).
-    2. __Qt WebEngine__
+    2. __Qt Network Authorization__ (and also __Qt WebEngine__ if building on the 3.x branch)
 
 5. At the bottom of the tree view, expand __Developer and Designer Tools__.
 
