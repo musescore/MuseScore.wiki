@@ -1,8 +1,9 @@
 ## Summary
 
 - [Installing via the online installer (recommended)]
-- [Installing Via a package manager (not recommended)]
+- [Installing via a package manager (not recommended)]
 - [Fixing the "Qt not found" CMake error]
+- [Workaround for Qt Creator scaling issue on Linux]
 
 ## Installing via the online installer (recommended)
 [Installing via the online installer (recommended)]: #Installing-via-the-online-installer-recommended
@@ -137,3 +138,22 @@ If Qt is installed but you get "Qt not found" errors during the build then make 
 
 [`build.cmake`]: https://github.com/musescore/MuseScore/wiki/Compile-on-the-command-line#using-buildcmake-recommended
 [Locating Qt]: https://github.com/musescore/MuseScore/wiki/Compile-on-the-command-line#locating-qt
+
+## Workaround for Qt Creator scaling issue on Linux
+[Workaround for Qt Creator scaling issue on Linux]: #Workaround-for-Qt-Creator-scaling-issue-on-Linux
+
+If you use the Qt Creator IDE on an HDPI display, you may notice that icons are very small or the interface is the incorrect scale. To fix this,open the file `~/.local/share/applications/org.qt-project.qtcreator.desktop` in a text editor and look for the line starting `Exec`. It will look something like this:
+
+```INI
+Exec="/full/path/to/qtcreator" %F
+```
+
+Edit that line and also add a `TryExec` as follows, keeping the path the same as before:
+
+```INI
+TryExec=/full/path/to/qtcreator
+Exec=env QT_AUTO_SCREEN_SCALE_FACTOR=1 "/full/path/to/qtcreator" %F
+```
+Careful! You can use quotation marks (`"`) on the `Exec` line but not the `TryExec` line.
+
+Save the `.desktop` file and try opening Qt Creator again.
