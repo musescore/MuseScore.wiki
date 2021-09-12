@@ -10,6 +10,7 @@ Compilation
 3. [[Get MuseScore's source code]]
 4. [[Compile on the command line]]
 5. [[Compile in Qt Creator]]
+6. [[Compiling on Macs with Apple Silicon]]
 
 Beyond compiling
 - [[Find your way around the code]]
