@@ -5,8 +5,8 @@
 
 MuseScore uses CMake to generate a build system for whatever native build tool is supported on your platform. The main build tools used by MuseScore are.
 
-- __Windows:__ Visual Studio or MinGW
-- __macOS:__ XCode or Unix Makefiles
+- __Windows:__ Visual Studio, MinGW or Ninja
+- __macOS:__ Xcode, Ninja or Unix Makefiles
 - __Linux:__ Unix Makefiles or Ninja
 
 You can type `cmake -help` to see the full list of [CMake build system generators][CMake Generators] available on your platform, but note that MuseScore only supports the ones listed above.
