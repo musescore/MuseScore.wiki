@@ -10,7 +10,9 @@
 
 We recommend building on the Intel/AMD 64-bit (`x86_64`) architecture.
 
-ARM architectures (including Apple Silicon) should work but Qt does not provide binaries for them so you'll need to compile Qt yourself or install it from a third party (e.g. your Linux distribution).
+ARM architectures should work but Qt does not provide binaries for them so you'll need to compile Qt yourself or install it from a third party (e.g. your Linux distribution).
+
+For information about compiling on Macs with Apple Silicon, please see [[Compiling on Macs with Apple Silicon]].
 
 __Linux and macOS__
 
