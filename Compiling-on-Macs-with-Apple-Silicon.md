@@ -19,7 +19,7 @@ Follow the instructions that appear after running this command.
     ```
 
 ### Packages
-Install Qt in the same way as described here: https://github.com/musescore/MuseScore/wiki/Install-Qt-and-Qt-Creator.
+Install Qt in the same way as described here: [[Install Qt-and Qt Creator]].
 
 MuseScore depends on a package called `SndFile`. Because you are building MuseScore in x86_64 mode, you need to install this package in that mode too, otherwise, it will cause linker errors. You can use `arch -x86_64 command` to run `command` in x86_64 mode. This should ask you to install Rosetta 2 if you haven't done that yet. 
 
@@ -42,7 +42,7 @@ Now that we have these things installed, we can start building MuseScore.
 PATH_TO_QT=~/Qt/5.15.2/clang_64/bin # This is the default location, but it might be different for you
 PATH=$PATH_TO_QT:/usr/local/bin:$PATH ./build.cmake
 ```
-Note that the body of this command is just `./build.cmake`. For information about this script, see https://github.com/musescore/MuseScore/wiki/Compile-on-the-command-line.
+Note that the body of this command is just `./build.cmake`. For information about this script, see [[Compile on the command line]].
 
 The rest of the command makes sure that the $PATH variable is set correctly. When cmake searches for a package, it will look in the directories mentioned in $PATH one by one. 
 So when it looks for Qt, it will first look in the first directory, where it will immediately find Qt, because the first directory was the Qt directory. 
@@ -55,4 +55,4 @@ set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/clang_64") # or wherever Qt is located; not
 set(ENV{PATH} "/usr/local/bin:$ENV{PATH}")
 ```
 ## Qt Creator
-After performing these steps, you should also be able to compile MuseScore in Qt Creator, following these instructions: https://github.com/musescore/MuseScore/wiki/Compile-in-Qt-Creator
+After performing these steps, you should also be able to compile MuseScore in Qt Creator, following these instructions: [[Compile in Qt Creator]].
