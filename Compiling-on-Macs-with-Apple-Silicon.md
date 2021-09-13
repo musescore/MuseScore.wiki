@@ -19,7 +19,7 @@ Follow the instructions that appear after running this command.
     ```
 
 ### Packages
-Install Qt in the same way as described here: [[Install Qt-and Qt Creator]].
+Install Qt in the same way as described here: [[Install Qt and Qt Creator]].
 
 MuseScore depends on a package called `SndFile`. Because you are building MuseScore in x86_64 mode, you need to install this package in that mode too, otherwise, it will cause linker errors. You can use `arch -x86_64 command` to run `command` in x86_64 mode. This should ask you to install Rosetta 2 if you haven't done that yet. 
 
