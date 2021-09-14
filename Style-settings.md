@@ -1,5 +1,3 @@
-# Style settings
-
 Engraving style settings determine how the music is displayed (e.g., page height, bar width, 8va line style, etc.).
 
 ## Using settings
