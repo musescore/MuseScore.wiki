@@ -3,6 +3,7 @@ Here is a list of settings that are being added or changed for 4.0–this is goi
 ## Added Settings
 Setting | XML Name | Default | Notes |
 --- | --- | --- | ---
+| | systemTrailerRightMargin | 1sp | The distance between the system trailer and the right side of the stave
 
 
 ## Changed Settings
