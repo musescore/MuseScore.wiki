@@ -1,9 +1,9 @@
 Here is a list of settings that are being added or changed for 4.0–this is going to be useful for the eventuality of having to convert from 3.6 scores to 4.0 ones.
 
 ## Added Settings
-Setting | XML Name | Default | Notes |
---- | --- | --- | ---
-| | systemTrailerRightMargin | 1sp | The distance between the system trailer and the right side of the stave
+Setting | XML Name | Default | Notes | Reference PR 
+--- | --- | --- | --- | ---
+| | systemTrailerRightMargin | 1sp | The distance between the system trailer and <br>the right side of the stave | [#9158](https://github.com/musescore/MuseScore/pull/9158) 
 
 
 ## Changed Settings
