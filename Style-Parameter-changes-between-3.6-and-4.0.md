@@ -18,5 +18,5 @@ Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.52sp |
 
 ## TODO
 Settings that probably should be added based on new layout work that is being done
-* Distance from right of system to courtesy key/timesig (https://github.com/musescore/MuseScore/issues/8944)
-* Distance from right barline of system for continued slurs/ties/lines (https://github.com/musescore/MuseScore/pull/8953)
+* Distance from right of system to courtesy key/timesig (#8944)
+* Distance from right barline of system for continued slurs/ties/lines (#8953)
