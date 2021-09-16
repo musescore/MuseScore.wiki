@@ -10,9 +10,9 @@ The proposed 4.0 defaults are based on maintaining the current look and feel whe
 
 Setting | XML Name | 3.6 Default | 4.0 Default | Notes | Reference PR
 --- | --- | --- | --- | --- | ---
-Thick barline distance | endBarDistance | 0.70sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
-Double barline distance | doubleBarDistance | 0.55sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
-Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.52sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
+Thick barline distance | endBarDistance | 0.70sp | 0.37sp (1/2)| [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
+Double barline distance | doubleBarDistance | 0.55sp | 0.37sp (3/4)| [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
+Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.52sp (3/4)| [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 
 <sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values should be reduced somewhat.</sup>
 
