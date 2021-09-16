@@ -1,0 +1,22 @@
+Here is a list of settings that are being added or changed for 4.0–this is going to be useful for the eventuality of having to convert from 3.6 scores to 4.0 ones.
+
+## Added Settings
+Setting | XML Name | Default | Notes |
+--- | --- | --- | ---
+
+
+## Changed Settings
+The proposed 4.0 defaults are based on maintaining the current look and feel when all settings are default.
+
+Setting | XML Name | 3.6 Default | 4.0 Default | Notes
+--- | --- | --- | --- | ---
+Thick barline distance | endBarDistance | 0.70sp | 0.37sp | [1](#distance)
+Double barline distance | doubleBarDistance | 0.55sp | 0.37sp | [1](#distance)
+Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.52sp | [1](#distance)
+
+<sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values should be reduced somewhat.</sup>
+
+## TODO
+Settings that probably should be added based on new layout work that is being done
+* Distance from right of system to courtesy key/timesig
+* Distance from right barline of system for continued slurs/ties/lines
