@@ -16,7 +16,7 @@ Thick barline distance | endBarDistance | 0.70sp | 0.37sp | [1](#distance) | [#9
 Double barline distance | doubleBarDistance | 0.55sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.52sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 
-<sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values should be reduced somewhat, like to 1/2, 2/3 and 3/4 respectively.</sup>
+<sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values have been reduced somewhat.</sup>
 
 ## TODO
 Settings that probably should be added based on new layout work that is being done
