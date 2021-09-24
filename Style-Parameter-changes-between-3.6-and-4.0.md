@@ -6,6 +6,8 @@ Setting | XML Name | Default | Notes | Reference PR
 | | systemTrailerRightMargin | 1sp | The distance between the system trailer and <br>the right side of the stave | [#9158](https://github.com/musescore/MuseScore/pull/9158)
 | | ArpeggioAccidentalDistance | 0.5sp | The distance between arpeggios and accidentals | [#9097](https://github.com/musescore/MuseScore/pull/9097)
 | | ArpeggioAccidentalDistanceMin | 0.33sp | The minimum distance between arpeggios and accidentals | [#9097](https://github.com/musescore/MuseScore/pull/9097)
+| | alignSystemToMargin | true | Aligns the system to the margin (ignoring brackets) when staff names are hidden | [#9277](https://github.com/musescore/MuseScore/pull/9277)
+| | instrumentNameOffset | 1sp | The amount of padding between staff names and the system | [#9277](https://github.com/musescore/MuseScore/pull/9277)
 
 
 ## Changed Settings
