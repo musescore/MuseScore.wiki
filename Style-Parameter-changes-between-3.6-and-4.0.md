@@ -5,6 +5,7 @@ Setting | XML Name | Default | Notes | Reference PR
 --- | --- | --- | --- | ---
 | | systemTrailerRightMargin | 1sp | The distance between the system trailer and <br>the right side of the stave | [#9158](https://github.com/musescore/MuseScore/pull/9158)
 | | ArpeggioAccidentalDistance | 0.5sp | The distance between arpeggios and accidentals | [#9097](https://github.com/musescore/MuseScore/pull/9097)
+| | ArpeggioAccidentalDistanceMin | 0.33sp | The minimum distance between arpeggios and accidentals | [#9097](https://github.com/musescore/MuseScore/pull/9097)
 
 
 ## Changed Settings
