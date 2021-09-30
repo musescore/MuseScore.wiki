@@ -8,6 +8,7 @@ Setting | XML Name | Default | Notes | Reference PR
 | | ArpeggioAccidentalDistanceMin | 0.33sp | The minimum distance between arpeggios and accidentals | [#9097](https://github.com/musescore/MuseScore/pull/9097)
 | | alignSystemToMargin | true | Aligns the system to the margin (ignoring brackets) when staff names are hidden | [#9277](https://github.com/musescore/MuseScore/pull/9277)
 | | instrumentNameOffset | 1sp | The amount of padding between staff names and the system | [#9277](https://github.com/musescore/MuseScore/pull/9277)
+| | staffHeaderFooterPadding | 1sp | The min amount of space between the header/footer and music | [#9193](https://github.com/musescore/MuseScore/pull/9193)
 
 
 ## Changed Settings
@@ -18,8 +19,11 @@ Setting | XML Name | 3.6 Default | 4.0 Default | Notes | Reference PR
 Thick barline distance | endBarDistance | 0.70sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 Double barline distance | doubleBarDistance | 0.55sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.52sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
+Footer offset | footerOffset | PointF(0.0, 5.0) | PointF(0.0, 0.0) | [2](#offset) | [#9193](https://github.com/musescore/MuseScore/pull/9193)
 
 <sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values have been reduced somewhat.</sup>
+
+<sup><a name="offset">2</a>: See [#9340](https://github.com/musescore/MuseScore/issues/9340)</sup>
 
 ## TODO
 Settings that probably should be added based on new layout work that is being done
