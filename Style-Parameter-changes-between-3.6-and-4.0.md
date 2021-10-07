@@ -24,6 +24,7 @@ Thick barline distance | endBarDistance | 0.70sp | 0.37sp | [1](#distance) | [#9
 Double barline distance | doubleBarDistance | 0.55sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.52sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 Footer offset | footerOffset | PointF(0.0, 5.0) | PointF(0.0, 0.0) | [2](#offset) | [#9193](https://github.com/musescore/MuseScore/pull/9193)
+Dynamics font sizes | dynamicsFontSize | 11pt | 10pt |  | [#9395](https://github.com/musescore/MuseScore/pull/9395)
 
 <sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values have been reduced somewhat.</sup>
 
