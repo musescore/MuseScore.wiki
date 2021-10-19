@@ -9,11 +9,6 @@ Setting | XML Name | Default | Notes | Reference PR
 | | alignSystemToMargin | true | Aligns the system to the margin (ignoring brackets) when staff names are hidden | [#9277](https://github.com/musescore/MuseScore/pull/9277)
 | | instrumentNameOffset | 1sp | The amount of padding between staff names and the system | [#9277](https://github.com/musescore/MuseScore/pull/9277)
 | | staffHeaderFooterPadding | 1sp | The min amount of space between the header/footer and music | [#9193](https://github.com/musescore/MuseScore/pull/9193)
-| | dynamicsSymbolFontSize | 20pt | Font size for dynamic symbols (independent of dynamic text) | [#9359](https://github.com/musescore/MuseScore/pull/9359)
-| | tempoSymbolFontSize | 20pt | Font size for tempo marking symbols (independent of tempo text) | [#9359](https://github.com/musescore/MuseScore/pull/9359)
-
-_Note: dynamicsSymbolFontSize and tempoSymbolFontSize will be removed in [#9395](https://github.com/musescore/MuseScore/pull/9395). Once this new PR is merged, the added styles can be removed from this list._
-
 
 ## Changed Settings
 The proposed 4.0 defaults are based on maintaining the current look and feel when all settings are default.
