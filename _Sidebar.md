@@ -4,6 +4,12 @@
 - [[CodeStructure]]
 - [[DocsGuidelines]]
 
+Manual testing
+- [[Manual testing overview]]  
+- [[Autobot overview]]
+- [[TestCases 1-10]]
+- [[Functional requirements]]
+
 Compilation
 1. [[Set up developer environment]]
 2. [[Install Qt and Qt Creator]]
@@ -11,12 +17,11 @@ Compilation
 4. [[Compile on the command line]]
 5. [[Compile in Qt Creator]]
 6. [[Compiling on Macs with Apple Silicon]]
-
-Beyond compiling
-- [[Find your way around the code]]
-- [[Understand CMake and the build system]]
-- [[Submit a Pull Request]]
-- [[Fix the unit tests]]
+7. Beyond compiling
+  - [[Find your way around the code]]
+  - [[Understand CMake and the build system]]
+  - [[Submit a Pull Request]]
+  - [[Fix the unit tests]]
 
 Architecture general
   - [[Architecture overview]]
@@ -36,9 +41,6 @@ Architecture general
 
 Audio
   - [[Audio overview]]
-
-Autobot
-  - [[Autobot overview]]  
 
 Engraving
   - [[Style settings]]  
