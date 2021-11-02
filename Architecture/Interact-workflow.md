@@ -29,8 +29,8 @@ Register handlers
 ```cpp
 NotationActionController::NotationActionController()
 {
-    dispatcher()->reg("domain/notation/note-input", this, &NotationActionController::toggleNoteInput);
-    dispatcher()->reg("domain/notation/pad-note-4", [this]() { padNote(Pad::NOTE4); });
+    dispatcher()->reg("note-input", this, &NotationActionController::toggleNoteInput);
+    dispatcher()->reg("pad-note-4", [this]() { padNote(Pad::NOTE4); });
     ...
 }
 
