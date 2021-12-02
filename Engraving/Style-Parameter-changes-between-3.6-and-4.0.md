@@ -9,6 +9,15 @@ Setting | XML Name | Default | Notes | Reference PR
 | | alignSystemToMargin | true | Aligns the system to the margin (ignoring brackets) when staff names are hidden | [#9277](https://github.com/musescore/MuseScore/pull/9277)
 | | instrumentNameOffset | 1sp | The amount of padding between staff names and the system | [#9277](https://github.com/musescore/MuseScore/pull/9277)
 | | staffHeaderFooterPadding | 1sp | The min amount of space between the header/footer and music | [#9193](https://github.com/musescore/MuseScore/pull/9193)
+| | stemLength | 3.5 | The default stem length | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | stemLengthSmall | 2.25 | The default stem length for small notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | shortStemStartLocation | 1 | Number of spaces outside the staff that stems start to become reduced | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | minStaffSizeForAutoStems | 4 | Minimum number of staff lines for automatic stem directions. Staves with fewer lines will have all stems pointing the same direction | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | smallStaffStemDirection | Direction::UP | The default stem direction for small staves | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | preferStemDirectionMatchContext | true | If notes on the middle line should match the stem direction of the surrounding notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | keysigAccidentalDistance | 0.3sp | Default gap between accidentals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
+| | keysigNaturalDistance | 0.4sp | Default gap between naturals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
+| | useWideBeams | false | If beams are 1-space apart instead of the default 0.75-spaces | [#9937](https://github.com/musescore/MuseScore/pull/9937)
 
 ## Changed Settings
 The proposed 4.0 defaults are based on maintaining the current look and feel when all settings are default.
@@ -20,10 +29,18 @@ Double barline distance | doubleBarDistance | 0.55sp | 0.37sp | [1](#distance) |
 Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.52sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 Footer offset | footerOffset | PointF(0.0, 5.0) | PointF(0.0, 0.0) | [2](#offset) | [#9193](https://github.com/musescore/MuseScore/pull/9193)
 Dynamics font sizes | dynamicsFontSize | 11pt | 10pt |  | [#9395](https://github.com/musescore/MuseScore/pull/9395)
+Stem width | stemWidth | 0.11sp | 0.10ps |  | [#9395](https://github.com/musescore/MuseScore/pull/9792)
+Shortest stem | shortestStem | 2.25sp | 2.5 (no units) |  | [#9395](https://github.com/musescore/MuseScore/pull/9792)
 
 <sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values have been reduced somewhat.</sup>
 
 <sup><a name="offset">2</a>: See [#9340](https://github.com/musescore/MuseScore/issues/9340)</sup>
+
+## Removed settings
+
+Setting | XML Name | Notes | Reference PR
+--- | --- | --- | ---
+Beam distance | beamDistance | Superseded by useWideBeams | [#9937](https://github.com/musescore/MuseScore/pull/9937)
 
 ## TODO
 Settings that probably should be added based on new layout work that is being done
