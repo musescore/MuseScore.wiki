@@ -164,7 +164,7 @@ bool doSomeThing(Thing* ptr)
 The `IF_ASSERT_FAILED` macro does just that, it will check assert, output an error to the log and open `if` expressions
 
 ```cpp
-void doSomeThing(Thing* ptr)
+bool doSomeThing(Thing* ptr)
 {
     IF_ASSERT_FAILED(ptr) {
         return false;
