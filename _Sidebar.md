@@ -3,6 +3,7 @@
 - [[CodeGuidelines]]
 - [[CodeStructure]]
 - [[DocsGuidelines]]
+- [[Uncrustify (Code Beautifier)]]
 
 Manual testing
 - [[Manual testing overview]]  
