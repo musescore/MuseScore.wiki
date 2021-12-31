@@ -1,0 +1,36 @@
+# Uncrustify
+Uncrustify can be used to beautify your source code. In other words, Uncrustify makes sure that you follow the [Code Guidelines](https://github.com/musescore/MuseScore/wiki/CodeGuidelines)
+
+## Download
+Something to note is that you are supposed to use only **Uncrustify v0.73**
+* For Windows, you can download Uncrustify from [here](https://sourceforge.net/projects/uncrustify/files/uncrustify-0.73.0/)
+* For Linux, even though you can download it using `apt-get`, it might not offer v0.73. Therefore, you might have to download it from [here](https://s3.amazonaws.com/utils.musescore.org/uncrustify/uncrustify_0.73/uncrustify)
+
+## Extract
+After extracting the contents, you would want to move it to a better place, say Program Files (if you are on Windows)
+
+## Beautifying Code
+Now there are three main ways to run to beautify your code:
+1. Run the Uncrustify script manually to fix the code style in your repository
+2. Add it to your Git Pre-commit hook, so that your changed files will be fixed up just before you commit (that way, you really never have to think about it)
+3. Add it to Qt Creator so that it beautifies your code on saving
+
+Feel free to choose any or all of the three
+
+### Running Uncrustify Manually
+To beautify this way, you can just run the script in `tools/codestyle/uncrustify_run.sh`, with as working directory the MuseScore folder.
+
+### Adding to Git Pre-commit hook
+Copy the file in `hooks/pre-commit.sh` to `.git/hooks/pre-commit`
+
+### Adding to Qt Creator
+1. Open Qt Creator
+2. Click the checkmark on Help &#8594; About Plugins &#8594; C++ &#8594; Beautifier
+3. Click close and you will be prompted to restart Qt Creator. Therefore, do so
+4. Click Tool &#8594; Options &#8594; Beautifier
+5. Now, check `Enable auto format on file save` and also change the tool to Uncrustify
+6. Now go to the Uncrustify tab
+7. Put in your the path of uncrustify.exe (which is in bin in the Uncrustify folder) or simply browse it
+8. Uncheck `Use file uncrustify.cfg defined in project files` and now check `Use file specific uncrustify.cfg` and input the path of .cfg file which is located as `tools/codestyle/uncrustify_musescore.cfg` of the MuseScore repository (You need the whole path)
+
+Uncrustify should now work on saving the file
