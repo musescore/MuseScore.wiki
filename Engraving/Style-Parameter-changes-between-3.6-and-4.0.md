@@ -14,10 +14,13 @@ Setting | XML Name | Default | Notes | Reference PR
 | | shortStemStartLocation | 1 | Number of spaces outside the staff that stems start to become reduced | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | minStaffSizeForAutoStems | 4 | Minimum number of staff lines for automatic stem directions. Staves with fewer lines will have all stems pointing the same direction | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | smallStaffStemDirection | Direction::UP | The default stem direction for small staves | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-| | preferStemDirectionMatchContext | true | If notes on the middle line should match the stem direction of the surrounding notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | preferStemDirectionMatchContext | false | If notes on the middle line should match the stem direction of the surrounding notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | keysigAccidentalDistance | 0.3sp | Default gap between accidentals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
 | | keysigNaturalDistance | 0.4sp | Default gap between naturals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
 | | useWideBeams | false | If beams are 1-space apart instead of the default 0.75-spaces | [#9937](https://github.com/musescore/MuseScore/pull/9937)
+| | snapCustomBeamsToGrid | true | When positioning a beam manually, the beam will automatically snap to a quarter space grid | [#10130](https://github.com/musescore/MuseScore/pull/10130)
+| | tremoloNoteSidePadding | 1.25 | The amount of padding between a note and its tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
+| | tremoloOutSidePadding | 0.5 | The amount of padding between the tip of a stem and a tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
 
 ## Changed Settings
 The proposed 4.0 defaults are based on maintaining the current look and feel when all settings are default.
