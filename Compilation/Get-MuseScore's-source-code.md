@@ -4,6 +4,7 @@
 1. [Fork MuseScore's repository (optional)]
 2. [Clone the repository]
 3. [Running subsequent commands]
+4. [Adding required dependencies]
 
 You must have Git installed on your computer (see [[Set up Developer Environment]]).
 
@@ -59,3 +60,7 @@ cd ~/src/MuseScore  # or wherever you cloned the repo
 ```
 
 You'll need to do this every time you open a new terminal window or use the `cd` command to move away from MuseScore's directory.
+
+## Adding required dependencies
+[Adding required dependencies]: #Adding-required-dependencies
+Download the required dependencies [here](https://s3.amazonaws.com/utils.musescore.org/dependencies.7z). After you extract the contents, put it inside the MuseScore folder with other folders such as assets, share, src, etc. If you followed the earlier instructions exactly, it will be located at `~/src/MuseScore`
