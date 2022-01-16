@@ -6,7 +6,7 @@ Occasionally, some tests may fail to complete at all due to a segmentation fault
 
 ## Building the unit tests locally
 
-You need to set the CMake option [`BUILD_UNIT_TESTS`](https://github.com/musescore/MuseScore/blob/c0c2dd5bcdd6507d2e091d9dd1840a767a67e98d/CMakeLists.txt#L87) to `ON` (it is `OFF` by default). The exact method of doing this depends on how you are compiling the program.
+You need to make sure that the CMake option [`BUILD_UNIT_TESTS`](https://github.com/musescore/MuseScore/blob/c0c2dd5bcdd6507d2e091d9dd1840a767a67e98d/CMakeLists.txt#L87) is set to `ON` (which is currently the default). The exact method of doing this depends on how you are compiling the program.
 
 ### Compiling on the command line
 
