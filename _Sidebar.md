@@ -3,7 +3,6 @@
 - [[CodeGuidelines]]
 - [[CodeStructure]]
 - [[DocsGuidelines]]
-- [[Uncrustify (Code Beautifier)]]
 
 Manual testing
 - [[Manual testing overview]]  
@@ -23,6 +22,7 @@ Compilation
   - [[Understand CMake and the build system]]
   - [[Submit a Pull Request]]
   - [[Fix the unit tests]]
+  - [[Uncrustify (Code Beautifier)]]
 
 Architecture general
   - [[Architecture overview]]
