@@ -65,21 +65,21 @@ If you get an error about Qt not being found then you need to tell `build.cmake`
 
 *Tip: Advanced users can add conditional logic to `build_overrides.cmake` to load different versions of Qt depending on various factors, such as whether a certain option was passed to the `build.cmake` script on the command line. Study [`build.cmake`] to see how this kind of thing is done.*
 
-__Linux__
+#### Linux
 
 ```CMake
 # build_overrides.cmake
 set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/gcc_64") # or wherever Qt is located
 ```
 
-__macOS__
+#### macOS
 
 ```CMake
 # build_overrides.cmake
 set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/clang_64") # or wherever Qt is located
 ```
 
-__Windows - MSVC__
+#### Windows - MSVC
 
 ```CMake
 # build_overrides.cmake
@@ -88,7 +88,7 @@ set(ENV{QTDIR} "C:/Qt/5.15.2/msvc2019_64") # or wherever Qt is located
 
 We use forward slashes (`/`) in the path because backward slash (`\`) is an escape character in CMake. You can use it if you double it though (`\\`).
 
-__Windows - MinGW__
+#### Windows - MinGW
 
 You must add MinGW's binary directory to your PATH environment variable. Doing this via Windows Settings can cause conflicts with other compiler toolchains, so we recommend adding it to `build_overrides.cmake` instead.
 
