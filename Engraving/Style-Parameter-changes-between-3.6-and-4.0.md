@@ -34,6 +34,8 @@ Setting | XML Name | Notes | Reference PR
 Beam distance | beamDistance | Superseded by useWideBeams | [#9937](https://github.com/musescore/MuseScore/pull/9937)
 
 ## Added Settings
+Currently not exposed in the UI, and defaults are subject to change before release.
+
 Setting | XML Name | Default | Notes | Reference PR 
 --- | --- | --- | --- | ---
 | | systemTrailerRightMargin | 0.5sp | The distance between the system trailer and <br>the right side of the stave | [#9158](https://github.com/musescore/MuseScore/pull/9158)
