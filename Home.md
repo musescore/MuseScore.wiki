@@ -20,4 +20,4 @@ For information about other ways to contribute, see https://musescore.org/en/con
 - Testing
 - Writing plugins
 
-If you have questions, you are invited to join the official [MuseScore Developers Discord Server](https://discord.gg/zpqdPq2F).
+If you have questions, you are invited to join the official [MuseScore Developers Discord Server](https://discord.gg/HwHhXEbJ4r).
