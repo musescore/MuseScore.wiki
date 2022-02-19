@@ -1,5 +1,38 @@
 Here is a list of settings that are being added or changed for 4.0–this is going to be useful for the eventuality of having to convert from 3.6 scores to 4.0 ones.
 
+## Settings with updated defaults
+
+Setting | XML Name | 3.6 Default | 4.0 Default | Notes | Reference PR
+--- | --- | --- | --- | --- | ---
+Thick barline distance | endBarDistance | 0.70sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
+Double barline distance | doubleBarDistance | 0.55sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
+Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
+Footer offset | footerOffset | PointF(0.0, 5.0) | PointF(0.0, 0.0) | [2](#offset) | [#9193](https://github.com/musescore/MuseScore/pull/9193)
+Dynamics font sizes | dynamicsFontSize | 11pt | 10pt |  | [#9395](https://github.com/musescore/MuseScore/pull/9395)
+Stem width | stemWidth | 0.11sp | 0.10ps |  | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+Shortest stem | shortestStem | 2.25sp | 2.5 (no units) |  | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+Broken beam minimum length | beamMinLen | 1.3sp | 1.2sp | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Chord Symbol font size | chordSymbolAFontSize | 11pt | 10pt | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Chord Symbol (Alternate) font size | chordSymbolBFontSize | 11pt | 10pt | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Subtitle font size | subTitleFontSize | 16pt | 14pt | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Minimum measure width | minMeasureWidth | 5sp | 8sp | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Minimum note distance | minNoteDistance | 0.2sp | 0.4sp | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Even footer, center | evenFooterC | "$: copyright:" | "$C" | [3](#footer) | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Odd footer, center | oddFooterC| "$: copyright:" | "$C" | [3](#footer) | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Measure repeat number position | mmRestNumberPos | -1.5sp | -0.5sp | | [#10616](https://github.com/musescore/MuseScore/pull/10616)
+
+<sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values have been reduced somewhat. When migrating a score from an older version, the appropriate calculations are made to give the same visual result.</sup>
+
+<sup><a name="offset">2</a>: See [#9340](https://github.com/musescore/MuseScore/issues/9340)</sup>
+
+<sup><a name="footer">3</a>: i.e. copyright line will be shown on first page only</sup>
+
+## Removed settings
+
+Setting | XML Name | Notes | Reference PR
+--- | --- | --- | ---
+Beam distance | beamDistance | Superseded by useWideBeams | [#9937](https://github.com/musescore/MuseScore/pull/9937)
+
 ## Added Settings
 Setting | XML Name | Default | Notes | Reference PR 
 --- | --- | --- | --- | ---
@@ -21,29 +54,6 @@ Setting | XML Name | Default | Notes | Reference PR
 | | snapCustomBeamsToGrid | true | When positioning a beam manually, the beam will automatically snap to a quarter space grid | [#10130](https://github.com/musescore/MuseScore/pull/10130)
 | | tremoloNoteSidePadding | 1.25 | The amount of padding between a note and its tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
 | | tremoloOutSidePadding | 0.5 | The amount of padding between the tip of a stem and a tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
-
-## Changed Settings
-The proposed 4.0 defaults are based on maintaining the current look and feel when all settings are default.
-
-Setting | XML Name | 3.6 Default | 4.0 Default | Notes | Reference PR
---- | --- | --- | --- | --- | ---
-Thick barline distance | endBarDistance | 0.70sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
-Double barline distance | doubleBarDistance | 0.55sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
-Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
-Footer offset | footerOffset | PointF(0.0, 5.0) | PointF(0.0, 0.0) | [2](#offset) | [#9193](https://github.com/musescore/MuseScore/pull/9193)
-Dynamics font sizes | dynamicsFontSize | 11pt | 10pt |  | [#9395](https://github.com/musescore/MuseScore/pull/9395)
-Stem width | stemWidth | 0.11sp | 0.10ps |  | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-Shortest stem | shortestStem | 2.25sp | 2.5 (no units) |  | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-
-<sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values have been reduced somewhat.</sup>
-
-<sup><a name="offset">2</a>: See [#9340](https://github.com/musescore/MuseScore/issues/9340)</sup>
-
-## Removed settings
-
-Setting | XML Name | Notes | Reference PR
---- | --- | --- | ---
-Beam distance | beamDistance | Superseded by useWideBeams | [#9937](https://github.com/musescore/MuseScore/pull/9937)
 
 ## TODO
 Settings that probably should be added based on new layout work that is being done
