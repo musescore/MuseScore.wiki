@@ -25,7 +25,7 @@ The default path for installing the program
 | Platform | Path                     | 
 | -------- | ------------------------ | 
 | Windows  |  |
-| MacOS    |  | 
+| MacOS    |  default for released versions is `/Applications/`, but can be anywhere | 
 | Linux    |  for `AppImage` is like `/tmp/.mount_MuseXXXXXX`, creating on app run | 
 
 
@@ -39,7 +39,7 @@ Default resources of the program, for example default locale, soundfonts, templa
 | Platform | Path                                 | 
 | -------- | ------------------------------------ |
 | Windows  |  |
-| MacOS    |  | 
+| MacOS    |  `$INSTALL/mscore/Contents/Resources` | 
 | Linux    |  `$INSTALL/share/MuseScore[Version]` | 
 
 ### App config path
@@ -52,7 +52,7 @@ Path to the program settings file
 | Platform | Path                                 | 
 | -------- | ------------------------------------ |
 | Windows  |  |
-| MacOS    |  | 
+| MacOS    |  `$HOME/Library/Preferences/` | 
 | Linux    |  `$HOME/.config/MuseScore/` | 
 
 ### User app data
@@ -65,7 +65,7 @@ User resources of the program, for example installed locales, plugins, credentia
 | Platform | Path                                 | 
 | -------- | ------------------------------------ |
 | Windows  |  |
-| MacOS    |  | 
+| MacOS    |  `$HOME/Library/Application Support/MuseScore/MuseScore[Version]`| 
 | Linux    |  `$HOME/.local/share/MuseScore/MuseScore[Version]/` | 
 
 ### User data
@@ -78,7 +78,7 @@ User resources, for example user scores, templates and etc.
 | Platform | Path                                 | 
 | -------- | ------------------------------------ |
 | Windows  |  |
-| MacOS    |  | 
+| MacOS    |  `$HOME/Documents/MuseScore/` | 
 | Linux    |  `$HOME/Documents/MuseScore[Version]/` | 
 
 
@@ -89,6 +89,7 @@ The configuration file, which stores the program settings
 | ------- | ----------------------------- | ----------- | --------- | --------|
 | default | -                             | -           | -         | -       |
 | user    | $APPCONFIG/MuseScore[Version].ini | no      | RW        | yes     |
+| user (macOS) | $APPCONFIG/org.musescore.MuseScore[Version].plist | no      | RW        | yes     |
 
 ## Locales
 Localization files  
