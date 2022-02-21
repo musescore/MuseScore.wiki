@@ -79,7 +79,7 @@ User resources, for example user scores, templates and etc.
 | -------- | ------------------------------------ |
 | Windows  |  |
 | MacOS    |  `$HOME/Documents/MuseScore/` | 
-| Linux    |  `$HOME/Documents/MuseScore[Version]/` | 
+| Linux    |  `$HOME/Documents/MuseScore/` | 
 
 
 ## Settings
