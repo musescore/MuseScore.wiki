@@ -210,6 +210,6 @@ If you managed to compile the program but it won't launch, or if it launches but
 [Technology Preview Forum]: https://musescore.org/en/forum/687
 [MuseScore's Discord Server]: https://musescore.org/en/node/271551
 
-In general, if the build fails then you should find clues in the terminal output. Paste the error messages into a search engine to see if other people have had the same problem. If all else fails then you should create a post in the [Technology Preview Forum] to ask for help. Upload your build log as a `.txt` file attachment to the post. Paste a link to your post in [MuseScore's Discord Server] so we can find it quickly and provide help if we can.
+In general, if the build fails then you should find clues in the terminal output. Paste the error messages into a search engine to see if other people have had the same problem. If all else fails then you should create a post in the [Technology Preview Forum] to ask for help. Upload your build log as a `.txt` file attachment to the post. Paste a link to your post in the _#development_ channel of [MuseScore's Discord Server] so we can find it quickly and provide help if we can.
 
 *Tip: Advanced users can also take a look at MuseScore's CI scripts and try to use the same process on their machine, but be careful! The CI scripts are intended to run inside a virtual machine that gets wiped after every build. Some of the steps may not be safe to try on a local machine.*
