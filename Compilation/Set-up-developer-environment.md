@@ -136,9 +136,9 @@ The [CMake PyPI package] (the one installed via `pip`) is an official method of 
 ## Set up advanced developer environment (optional)
 [Set up advanced developer environment (optional)]: #Set-up-advanced-developer-environment-optional
 
-__This section is not required to compile and run MuseScore.__
+This section is **not required** to compile and run MuseScore. However, it may be required if you want to run scripts in the repository that are supplementary to the build, such as scripts to generate assets, templates, translations, or other resources. It will also give you a **_much_ nicer experience** on the command line!
 
-However, it may be required if you want to run scripts in the repository that are supplementary to the build, such as scripts to generate assets, templates, translations, or other resources. It will also give you a *much nicer* experience on the command line!
+__All platforms__
 
 On all platforms, if you need to install a Python program or module (e.g. `requests`), use your regular package manager to install Python's own package manager `pip`, then use `pip` to install the program/module. Don't use your regular package manager to install the program/module because it may not give you the latest version, and this method of installation won't be tested as thoroughly as via `pip`.
 
