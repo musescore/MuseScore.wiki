@@ -429,7 +429,7 @@ In general, the same style as for C++
 * Property names as well as C ++ variable names
 * Private property must be a separate object
 
-```javasctipt
+```javascript
  // Wrong
  Item {
      property var cntr
@@ -454,7 +454,7 @@ In general, the same style as for C++
 
 * The opening brace goes on the same line as the start of the statement (with no exceptions)
 
-```javasctipt
+```javascript
  // Wrong
  Rectangle
  {
@@ -479,6 +479,39 @@ In general, the same style as for C++
  function doSomeThing() {
      ...
  }
+```
+
+* This is the order of properties in a QML item
+```javascript
+Object {
+    id: someID
+
+    // newline here
+    
+    anchors.someProperty: ...
+    anchors.another: ...
+    // Or:
+    Layout.someProperty: ...
+
+    // newline here
+
+    someRegularProperty: ...
+    anotherOne: ...
+
+    // newline here
+
+    navigation.someProperty: ...
+
+    // newline here
+
+    onSomeSignal: {
+        doSomething()
+    }
+
+    onSomeSignalWithParameter: function(param) {
+        soSomethingWith(param)
+    }
+}
 ```
 
 ## CMake
