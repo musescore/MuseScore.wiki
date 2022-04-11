@@ -33,7 +33,7 @@ Unfortunately, GitHub search doesn't support regular expressions, so you'll soon
 [rg]: https://github.com/BurntSushi/ripgrep#installation
 [.gitignore]: https://github.com/musescore/MuseScore/blob/master/.gitignore
 
-The command line program [ripgrep][rg] (`rg`) enables you to search for strings and regular expressions in lots of files very quickly (like `grep` but faster). By default, ripgrep ignores binary files and files that are [ignored by Git][.gitignore], such as those in the `builds` directory created by `build.cmake`. Here's an example of how to use ripgrep:
+The command line program [ripgrep][rg] (`rg`) is like Unix `grep` but faster and more powerful. It enables you to search for strings and regular expressions in lots of files very quickly. By default, ripgrep ignores binary files and files that are [ignored by Git][.gitignore], such as those in the `builds` directory created by `build.cmake`. Here's an example of how to use ripgrep:
 
 ```Bash
 rg -F "Play Panel"
