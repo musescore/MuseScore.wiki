@@ -47,7 +47,7 @@ This performs a search for the exact string "Play Panel" in all files in the rep
 
 [src]: https://github.com/musescore/MuseScore/tree/master/src
 
-Install ripgrep using the [command for your preferred package manager][ripgrep].
+Install ripgrep using the [command for your preferred package manager][rg].
 
 ## IDEs
 [IDEs]: #IDEs
