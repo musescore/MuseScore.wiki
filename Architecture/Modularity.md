@@ -105,7 +105,7 @@ And module must be added to list of linking in `main/CMakeLists.txt`
 
 The public interfaces of the module, those that can be used in other modules, must be located in the root of the module. This makes it easy to use and understand what is for public use and what is not.
   
-Public interfaces can be exported through the dependency injection system, then they must be "exportable" and have an interface identifier (see [Dependency Injection](DependencyInjection)). And can be simply returned from other public interfaces.
+Public interfaces can be exported through the dependency injection system, then they must be "exportable" and have an interface identifier (see [Dependency Injection](Dependency-injection)). And can be simply returned from other public interfaces.
 
 If the module has interfaces that are intended to be used only inside the module, then they must be placed in the `internal` directory.
 
