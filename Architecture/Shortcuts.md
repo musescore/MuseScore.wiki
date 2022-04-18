@@ -1,11 +1,11 @@
 # Shortcuts
 
-A keyboard shortcut is a series of one or several keys that invoke to perform an [UI Actions](UI-Actions.md) (see [Interact workflow](Interact-workflow.md))  
+A keyboard shortcut is a series of one or several keys that invoke to perform an [UI Actions](UI-Actions) (see [Interact workflow](Interact-workflow))  
 The same keyboard shortcut can perform different actions depending on the context in which we are now, for example, one combination of `Ctrl+B` performs the action add a measure if something is selected in the notation or make the text bold if we are editing text.  
 
 ## Implementation 
   
-The general idea is that we load a list of shortcuts from a file,  look for shortcuts corresponding to sequence, and depending on UI Action available ( maintly depending on current UI Context (see [UI Actions](UI-Actions.md) )), we perform the corresponding action (or do nothing if the current UI context does not correspond to the assigned action)  
+The general idea is that we load a list of shortcuts from a file,  look for shortcuts corresponding to sequence, and depending on UI Action available ( maintly depending on current UI Context (see [UI Actions](UI-Actions) )), we perform the corresponding action (or do nothing if the current UI context does not correspond to the assigned action)  
   
 We want to keep the keyboard shortcut compatible with MuseScore 3.0. So, decisions on how to implement shortcuts in MuseScore 4.0 are mainly dictated by this requirement.
 
