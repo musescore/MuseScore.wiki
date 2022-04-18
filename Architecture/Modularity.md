@@ -119,7 +119,7 @@ Types that are supposed to be used only inside the module should be in the `inte
 
 ### Error codes
 
-Public error codes must be in the `{name}errors.h` file, see [Error handling](ErrorHandling)
+Public error codes must be in the `{name}errors.h` file, see [Error handling](Error-handling)
 
 ### Internal directory
 
