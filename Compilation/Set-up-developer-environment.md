@@ -8,11 +8,9 @@
 ## Running the commands in this guide
 [Running the commands in this guide]: #Running-the-commands-in-this-guide
 
-We recommend building on the Intel/AMD 64-bit (`x86_64`) architecture.
+We recommend building on the Intel/AMD 64-bit (`x86_64`) architecture, but we do support [[Compiling on Macs with Apple Silicon]].
 
-ARM architectures should work but Qt does not provide binaries for them so you'll need to compile Qt yourself or install it from a third party (e.g. your Linux distribution).
-
-For information about compiling on Macs with Apple Silicon, please see [[Compiling on Macs with Apple Silicon]].
+Other architectures should work but Qt does not provide binaries for them so you'll need to compile Qt yourself or install it from a third party (e.g. your Linux distribution).
 
 __Linux and macOS__
 
@@ -20,9 +18,11 @@ Use your terminal of choice. The built-in Terminal application is fine.
 
 __Windows__
 
-Use PowerShell or Git Bash in Windows 10. CMD (Command Prompt) will work for most commands but requires a slightly different syntax.
+Use PowerShell to start with. Later, after you've [installed Git][Install CMake and Git], consider using Git Bash instead of PowerShell (see [Set up advanced developer environment (optional)] below).
 
-Please __do not__ use WSL (Windows Subsystem for Linux) or Windows versions prior to 10.
+CMD (Command Prompt) will usually work but some commands require a slightly different syntax.
+
+Please __do not__ use WSL or WSL2 (Windows Subsystem for Linux) as compiling in that environment would create Linux binaries rather than Windows executables.
 
 ## Install a package manager
 [Install a package manager]: #Install-a-package-manager
@@ -114,7 +114,7 @@ cmake --version
 
 If your distribution's version of CMake is too old, try installing it via Python's package manager `pip` instead. Make sure you remove the distribution version first.
 
-```
+```Bash
 # Remove outdated distribution CMake
 sudo apt remove --purge cmake
 sudo dnf erase cmake
@@ -159,15 +159,15 @@ Congratulations, you already have an advanced developer environment!
 
 __macOS__
 
-For licensing reasons, macOS only provides Bash version 3 by default. Use these commands to install the latest version:
+For licensing reasons, macOS only provides Bash version 3 by default. Version 3 is ancient, so use these commands to install a more recent version:
 
 ```Bash
-brew install bash
-which bash | sudo tee -a /etc/shells # allow Bash to run as login shell
-chsh -s "$(which bash)" # optional: use Bash as your default login shell
+brew install bash  # install newer Bash
+which bash | sudo tee -a /etc/shells  # allow it to run as login shell in Terminal
+chsh -s "$(which bash)"  # optional: use it as your default login shell in Terminal
 ```
 
-Shell scripts often require a recent version of Bash, such as version 4 or even version 5, in order to function properly. If you need to write a script that does this, make sure it checks the Bash version before it does anything else.
+When writing shell scripts for macOS, it's a good idea to make the script check the Bash version before doing anything else.
 
 ```Bash
 #!/usr/bin/env bash
@@ -181,23 +181,24 @@ As well as an outdated Bash, macOS also uses the BSD variants of the standard Un
 
 __Windows__
 
-Now that you have [installed Git][Install CMake and Git], you also have access to Git Bash. This is a full Bash shell plus a core set of familiar Unix tools (`ls`, `find`, `grep`, `sed`, etc.) all compiled to work natively on Windows. You can access Git Bash from the Start Menu, and optionally use it for all subsequent commands instead of PowerShell or CMD.
+Now that you have [installed Git][Install CMake and Git], you also have access to Git Bash. This is a full Bash shell plus a core set of familiar Unix tools (`ls`, `find`, `grep`, `sed`, etc.) all compiled to work natively on Windows. Unless stated otherwise, Git Bash can be used for all subsequent commands instead of PowerShell or CMD.
 
+You can access Git Bash from the Start Menu and it will launch inside [MinTTY], but we recommend using it inside [Windows Terminal] instead. Windows Terminal is installed by default in Windows 11. Windows 10 users can install for free it from the Microsoft Store.
+
+[MinTTY]: https://github.com/mintty/mintty
 [Windows Terminal]: https://github.com/Microsoft/Terminal#installing-and-running-windows-terminal
-[MinTTY]: http://mintty.github.io/
 
-Unfortunately, Git Bash comes with a terminal emulator called [MinTTY] which is pretty awful (almost as bad as Command Prompt!). Happily, the shiny new [Windows Terminal] can be configured to use Git Bash in addition to PowerShell and CMD. Simply install Windows Terminal from the Microsoft Store, then launch it and open its Settings (actually a JSON config file).
+Launch Windows Terminal and open its Settings. Add a new profile with the following information:
 
-```JSONC
-// Windows Terminal's settings.json
-// Add this to the "profiles" section to enable Git Bash:
-        {
-            "guid": "{00000000-0000-0000-0000-000000000001}", // or make up your own GUID
-            "name": "Bash",
-            "commandline": "\"%UserProfile%\\scoop\\apps\\git\\current\\usr\\bin\\bash.exe\" -i -l",
-            "icon": "%UserProfile%\\scoop\\apps\\git\\current\\usr\\share\\git\\git.ico",
-            "startingDirectory": "%USERPROFILE%"
-        }, // <-- Pay attention to commas in JSON files. They are needed between "}" and "{", but never before "}".
-```
+- **Name:** `Bash`
+- **Starting directory:** `%USERPROFILE%`
 
-Modify the `commandline` and `icon` parameters as appropriate depending on where Git Bash is installed on your machine.
+If you installed Git via Chocolatey or the EXE installer:
+- **Command line:** `"%ProgramFiles%\Git\bin\bash.exe" -i`
+- **Icon:** `%ProgramFiles%\Git\mingw64\share\git\git-for-windows.ico`
+
+If you installed Git via Scoop:
+- **Command line:** `"%UserProfile%\scoop\apps\git\current\usr\bin\bash.exe" -i`
+- **Icon:** `%UserProfile%\scoop\apps\git\current\mingw64\share\git\git-for-windows.ico`
+
+Git Bash will now appear in the dropdown list of profiles within Windows Terminal. You can optionally make it the default profile in Settings > Startup.
