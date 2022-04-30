@@ -1,15 +1,27 @@
 ## Summary
 
+- [What is CMake?]
+- [Build tools supported by MuseScore]
 - [CMake files]
 - [Adding new C++ files to the build system]
 
-MuseScore uses CMake to generate a build system for whatever native build tool is supported on your platform. The main build tools used by MuseScore are.
+## What is CMake?
+[What is CMake?]: #What-is-CMake
+
+CMake is a build system generator. It doesn't compile any code, and it doesn't even interact directly with the compiler: that's done by a native build tool (e.g. Make, XCode, Visual Studio). CMake's job is to create instructions for the native build tool.
+
+CMake serves as abstraction layer: we write one set of generic instructions for CMake, and then CMake translates our generic instructions into new instructions that are specific to whichever build tool happens to be available on your machine.
+
+## Build tools supported by MuseScore
+[Build tools supported by MuseScore]: #Build-tools-supported-by-MuseScore
+
+CMake can generate instructions for many build tools. These are the ones currently supported by MuseScore:
 
 - __Windows:__ Visual Studio, MinGW or Ninja
-- __macOS:__ Xcode, Ninja or Unix Makefiles
+- __macOS:__ Xcode, Unix Makefiles or Ninja
 - __Linux:__ Unix Makefiles or Ninja
 
-You can type `cmake -help` to see the full list of [CMake build system generators][CMake Generators] available on your platform, but note that MuseScore only supports the ones listed above.
+You can type `cmake --help` to see the full list of [CMake build system generators][CMake Generators] available on your platform, but note that MuseScore only supports the ones listed above.
 
 [CMake Generators]: https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html
 
