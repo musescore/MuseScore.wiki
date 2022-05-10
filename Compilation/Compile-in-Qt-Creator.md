@@ -1,8 +1,16 @@
 ## Summary
 
+1. [Open the project]
+2. [Configure the project]
+3. [Change Project install settings]
+    1. [Edit Build settings]
+    2. [Edit Run settings]
+4. [Start Debugging]
+
 You must have followed the steps to [[install Qt and Qt Creator]] and [[get MuseScore's source code]].
 
 ## Open the project
+[Open the project]: #Open-the-project
 
 Launch Qt Creator. From the File menu or Welcome screen, use the option to open an existing project. (Don't use the option to create a new project.)
 
@@ -11,6 +19,7 @@ Launch Qt Creator. From the File menu or Welcome screen, use the option to open 
 Open the [CMakeLists.txt] file in the root of MuseScore's code directory.
 
 ## Configure the project
+[Configure the project]: #Configure-the-project
 
 You will be asked to choose a build kit. You have one build kit for each version and compiler of Qt you have installed.
 
@@ -26,6 +35,7 @@ As a developer using an IDE, it only really makes sense to use Debug or RelWithD
 *Tip: If you want to work on the Release configuration for deployment to end-users then you should compile on the command line using the same method as the CI scripts.*
 
 ## Change Project install settings
+[Change Project install settings]: #Change-Project-install-settings
 
 By default, Qt Creator will compile the project but not install it. This gives you a program that basically works, but it will be missing certain features that rely on external resources such as fonts, sounds, and score templates for the New Score Wizard. If you want access to these things (recommended) then it is necessary to install the program.
 
@@ -36,6 +46,8 @@ Once the initial configuration is complete, switch to the __Projects__ screen. T
     - ▶ Run
 
 ### Edit Build settings
+[Edit Build settings]: #Edit-Build-settings
+
 
 From the __Projects__ screen, click "Build" under your chosen kit to be taken to the Build Settings page for that kit.
 
@@ -48,6 +60,7 @@ Type "install" in the Filter box on the right and locate the variable `CMAKE_INS
 5. Press Enter to confirm the new value, then click "Apply Configuration Changes".
 
 ### Edit Run settings
+[Edit Run settings]: #Edit-Run-settings
 
 From the __Projects__ screen, click "Run" on the left under your chosen kit to go to the Run Settings page.
 
@@ -66,6 +79,7 @@ __Command line arguments:__ *(leave blank or add any valid arguments)*
 __Working directory:__ `%{sourceDir}`
 
 ## Start Debugging
+[Start Debugging]: #Start-Debugging
 
 To compile the program, click the large green arrow with the bug symbol in the bottom left of the screen. Click the "Compile Output" tab at the bottom of the screen to follow the progress of the build and check for errors if it fails.
 
