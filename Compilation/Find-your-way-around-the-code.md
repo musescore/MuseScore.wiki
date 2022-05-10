@@ -1,6 +1,6 @@
 ## Summary
 
-- [GitHub Search]
+- [GitHub search]
 - [Ripgrep]
 - [IDEs]
     - [Qt Creator]
@@ -15,15 +15,17 @@ Once you have successfully [compiled MuseScore](https://github.com/musescore/Mus
 
 Once you have an idea what you want to work on, the next step is to find the relevant part of the code.
 
-## GitHub Search
-[GitHub Search]: #GitHub-Search
+## GitHub search
+[GitHub search]: #GitHub-search
 
-The [search feature][GitHub Search] here on GitHub is a good starting point. It's mainly just a simple text search, but it does have a [basic query syntax][GitHub Search Syntax] to search by file path, size, language, or content.
+The [search feature][MuseScore GitHub search] here on GitHub is a good starting point. See [GitHub search syntax] for advanced options like searching by file path, size, or language.
+
+[MuseScore GitHub search]: https://github.com/musescore/MuseScore/search?q="note+input"
+[GitHub search syntax]: https://docs.github.com/en/github/searching-for-information-on-github/searching-on-github/searching-code#search-by-the-file-contents-or-file-path
 
 __Example query:__ [`score in:path language:cpp`](https://github.com/musescore/MuseScore/search?q=score+in%3Apath+language%3Acpp) - Searches for all C++ files with "score" in the path name
 
-[GitHub Search]: https://github.com/musescore/MuseScore/search?q=note+input
-[GitHub Search Syntax]: https://docs.github.com/en/github/searching-for-information-on-github/searching-on-github/searching-code#search-by-the-file-contents-or-file-path
+Also notice the links to __"Advanced search"__ and __"Cheat sheet"__ under the filter boxes on left side of the [search page][MuseScore GitHub Search].
 
 Unfortunately, GitHub search doesn't support regular expressions, so you'll soon find yourself wanting something a bit more powerful.
 
