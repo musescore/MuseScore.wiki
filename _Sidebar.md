@@ -11,12 +11,12 @@ Manual testing
 - [[Functional requirements]]
 
 Compilation
-- [[Set up developer environment]]
-- [[Install Qt and Qt Creator]]
-- [[Get MuseScore's source code]]
-- [[Compile on the command line]]
-- [[Compile in Qt Creator]]
-- [[Compiling on Macs with Apple Silicon]]
+1. [[Set up developer environment]]
+2. [[Install Qt and Qt Creator]]
+3. [[Get MuseScore's source code]]
+4. [[Compile on the command line]]
+    - [[Compiling on Macs with Apple Silicon]]
+5. [[Compile in Qt Creator]]
 
 Beyond compiling
 - [[Find your way around the code]]
