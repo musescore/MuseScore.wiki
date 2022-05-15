@@ -174,7 +174,7 @@ When writing shell scripts for macOS, it's a good idea to make the script check 
 
 ((${BASH_VERSION%%.*} >= 4)) || { echo >&2 "$0: Error: Please upgrade Bash."; exit 1; }
 
-# Commands from this point on can safely use modern Bash syntax
+# Commands from this point onwards can safely use modern Bash syntax
 ```
 
 As well as an outdated Bash, macOS also uses the BSD variants of the standard Unix tools (`ls`, `find`, `grep`, `sed`, etc.) rather than the more popular GNU variants used by Linux and Git Bash. The BSD and GNU variants are very similar, but syntax and features do vary slightly between them, so you should bear this in mind if you need to write shell scripts that are portable across platforms. It is possible to install the GNU variants of Unix tools on macOS but it is probably best to not do this because you'll end up writing shell scripts that won't work properly without them.
@@ -193,12 +193,12 @@ Launch Windows Terminal and open its Settings. Add a new profile with the follow
 - **Name:** `Bash`
 - **Starting directory:** `%USERPROFILE%`
 
-If you installed Git via Chocolatey or the EXE installer:
+And if you installed Git via Chocolatey or the EXE installer:
 - **Command line:** `"%ProgramFiles%\Git\bin\bash.exe" -i`
 - **Icon:** `%ProgramFiles%\Git\mingw64\share\git\git-for-windows.ico`
 
-If you installed Git via Scoop:
+Or if you installed Git via Scoop:
 - **Command line:** `"%UserProfile%\scoop\apps\git\current\usr\bin\bash.exe" -i`
 - **Icon:** `%UserProfile%\scoop\apps\git\current\mingw64\share\git\git-for-windows.ico`
 
-Git Bash will now appear in the dropdown list of profiles within Windows Terminal. You can optionally make it the default profile in Settings > Startup.
+Git Bash will now appear in the dropdown list of profiles within Windows Terminal. You can optionally make it the default profile via Windows Terminal's Settings > Startup.
