@@ -8,7 +8,7 @@ Users who are blind rely on screen reader programs to describe what is happening
 
 ### Popular screen readers
 
-Screen Reader | Platform<br>(availability) | On/off shortcut | Override modifier | Screen reader settings
+Screen Reader | Platform<br>(availability) | On/off shortcut | Modifier key | Screen reader settings
 :---:|:---:|:---:|:---:|:---:
 Orca | __Linux - GNOME__<br>(built-in) | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | <kbd>Orca</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>Orca</kbd>+<kbd>Space</kbd><br>or run `orca --setup`
 VoiceOver | __macOS__<br>(built-in) | <kbd>Cmd</kbd>+<kbd>F5</kbd> | __<kbd>VO</kbd> = <kbd>Ctrl</kbd>+<kbd>Alt/Option</kbd>__ | __<kbd>VO</kbd>+<kbd>F8</kbd>__
@@ -20,11 +20,11 @@ JAWS | __Windows__<br>(paid, proprietary) | Off only: <kbd>JAWS</kbd>+<kbd>F4</k
     - <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> can be simulated with <kbd>fn</kbd> and <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Left</kbd> or <kbd>Right</kbd> respectively.
 - On Linux, <kbd>Super</kbd> means either the <kbd>Windows</kbd> or <kbd>Cmd</kbd> key depending on whether you have a Windows or Mac style keyboard.
 
-### Override modifier
+### Modifier key
 
-All screen readers have a special "override" or "escape" modifier key named after themself (VoiceOver's key is abbreviated to just "VO"). This simply refers to an actual key on your keyboard (often <kbd>Insert</kbd> or <kbd>Caps Lock</kbd>) that must be pressed in order to send subsequent keystrokes to the screen reader instead of the application (e.g. to NVDA instead of MuseScore). The default override modifier for each screen reader is shown in the table above, but all screen readers provide an option to use a different key instead, hence the need for a generic name like the "Orca key" or the "NVDA key" in written documentation.
+All screen readers have a special "override" or "escape" modifier key named after themself (VoiceOver's key is abbreviated to just "VO"). This modifier simply refers to an actual key on your keyboard (often <kbd>Insert</kbd> or <kbd>Caps Lock</kbd> by default) that must be pressed in order to send subsequent keystrokes to the screen reader instead of the application (e.g. to NVDA instead of MuseScore). So when you see <kbd>NVDA</kbd>+<kbd>N</kbd> in the table above, that actually means to press <kbd>Insert</kbd>+<kbd>N</kbd> unless you have chosen to use a different key as modifier in NVDA's settings.
 
-If you do lots of testing with different screen readers then you might want to consider using <kbd>Caps Lock</kbd> as the modifier for all of them (in Orca this setting is called "Laptop mode"). <kbd>Caps Lock</kbd> is ideal because it is present on all keyboards (except chromebooks) yet it is hardly ever needed for its usual purpose of creating capital letters (you can hold <kbd>Shift</kbd> instead). If you do need <kbd>Caps Lock</kbd>'s usual functionality while the screen reader is running, simply press it twice in quick succession.
+All screen readers provide an option to use <kbd>Caps Lock</kbd> as the modifier key (Orca calls this setting "Laptop mode"). If you do lots of testing with different screen readers then you might want to consider using <kbd>Caps Lock</kbd> as the modifier for all of them. If you need <kbd>Caps Lock</kbd>'s regular functionality (i.e. to type capital letters), press it twice in quick succession, or just use <kbd>Shift</kbd> and a letter key instead. Alternatively, simply turn off the screen reader because the modifier is only active while the screen reader is running.
 
 ### JAWS and NVDA
 
@@ -34,7 +34,7 @@ There isn't a shortcut key to turn on JAWS or NVDA, but you can create one as fo
 
 1. Create a shortcut file on your Desktop (or elsewhere) that points to the NVDA or JAWS executable in Program Files.
     - The easiest way is to right-click on the executable, choose __Copy__, and then __Paste shortcut__ in the new location, such as on your Desktop or inside your Start Menu folder (`%APPDATA%\Microsoft\Windows\Start Menu\Programs`).
-2. Right click on the new shortcut file, choose __Properties__, and use the option to assign a shortcut key.
+2. Right click on the new shortcut file, choose __Properties__, and use the option to assign a __Shortcut key__.
     - You could use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> for NVDA and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd> for JAWS.
 
 ### Development
@@ -54,12 +54,12 @@ MuseScore doesn't tell the screen reader what to say. Instead, it lets the scree
 
 Most important of all, MuseScore tells the screen reader which object currently has keyboard focus.
 
-It is up to the screen reader to decide what to do with all this information, and how much of it to share with the user. The name and role are nearly always spoken (e.g. "Load button" or "Button: Load"). Other information might be shared only if certain conditions are met, like if it has changed since the object last had keyboard focus. The exact output depends on the screen reader and its verbosity settings, which can be adjusted by the user.
+It's up to the screen reader to decide what to do with all this information, and how much of it to share with the user. The name and role are nearly always spoken (e.g. "Load button" or "Button: Load"). Other information might be shared only if certain conditions are met, like if it has changed since the object last had keyboard focus. The exact output depends on the screen reader and its verbosity settings, which can be adjusted by the user.
 
 ### Accessibility Tree
 [Accessibility Tree]: #Accessibility-Tree
 
-Accessible UI objects exist in a strict hierarchy where each object must have a single parent but possibly multiple children. The root object is either MuseScore's main application window or another dialog, and it has no parent. The accessibility tree must be consistent for accessibility to work, so if Object A identifies Object B as one of its children then Object B must identify Object A as its sole parent. These free tools enable you to explore the accessibility tree to check that parent-child relationships are consistent and point to the objects you expect.
+Accessible UI objects exist in a strict hierarchy where each object has exactly one parent object and zero or more child objects. The root object is either MuseScore's main application window or another dialog, and it has no parent. The accessibility tree must be consistent for accessibility to work, so if Object A identifies Object B as one of its children then Object B must identify Object A as its sole parent. These free tools enable you to explore the accessibility tree to check that parent-child relationships are consistent and refer to the objects you expect.
 
 - Accerciser for Linux
 - [Accessibility Insights for Windows](https://accessibilityinsights.io/downloads/)
