@@ -8,13 +8,13 @@ Users who are blind rely on screen reader programs to describe what is happening
 
 ### Popular screen readers
 
-Platform | Screen Reader | Availability | On/off shortcut | Override modifier | Open screen reader settings
+Platform | Screen Reader | Availability | On/off shortcut | Override modifier | Screen reader settings
 :---:|:---:|:---:|:---:|:---:|:---:
-Linux (GNOME) | Orca | Built-in | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | <kbd>Orca</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>Orca</kbd>+<kbd>Space</kbd> or run `orca --setup`
+Linux (GNOME) | Orca | Built-in | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | <kbd>Orca</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>Orca</kbd>+<kbd>Space</kbd><br>or run `orca --setup`
 __macOS__ | __VoiceOver__ | __Built-in__ | <kbd>Cmd</kbd>+<kbd>F5</kbd> | __<kbd>VO</kbd> = <kbd>Ctrl</kbd>+<kbd>Alt/Option</kbd>__ | __<kbd>VO</kbd>+<kbd>F8</kbd>__
 Windows | Narrator | Built-in | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>Enter</kbd> | <kbd>Narrator</kbd> = <kbd>Caps Lock</kbd> | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>
-Windows | NVDA | Free (open source) | Off only: <kbd>NVDA</kbd>+<kbd>Q</kbd> | <kbd>NVDA</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>NVDA</kbd>+<kbd>N</kbd>
-Windows | JAWS | Paid (proprietary) | Off only: <kbd>JAWS</kbd>+<kbd>F4</kbd> | <kbd>JAWS</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>JAWS</kbd>+<kbd>J</kbd>
+Windows | NVDA | Free<br>(open source) | Off only: <kbd>NVDA</kbd>+<kbd>Q</kbd> | <kbd>NVDA</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>NVDA</kbd>+<kbd>N</kbd>
+Windows | JAWS | Paid<br>(proprietary) | Off only: <kbd>JAWS</kbd>+<kbd>F4</kbd> | <kbd>JAWS</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>JAWS</kbd>+<kbd>J</kbd>
 
 - Some laptop keyboards don't have an <kbd>Insert</kbd> key but allow you to simulate it by pressing <kbd>fn</kbd>+<kbd>Return</kbd> instead.
     - <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> can be simulated with <kbd>fn</kbd> and <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Left</kbd> or <kbd>Right</kbd> respectively.
