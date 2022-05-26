@@ -9,6 +9,7 @@ Manual testing
 - [[Autobot overview]]
 - [[TestCases 1-10]]
 - [[Functional requirements]]
+- [[Accessibility Testing]]
 
 Compilation
 1. [[Set up developer environment]]
