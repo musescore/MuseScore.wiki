@@ -2,19 +2,19 @@ MuseScore 4 has a completely new UI, and it also has completely new accessibilit
 
 ## Screen reader support
 
-Users who are blind rely on screen reader programs to describe what is happening on the screen. See [Screen Reader Accessibility in MuseScore 3 (video)] for a demonstration of this process in action. If you want to try it yourself, there's a good chance that you have one of the built-in screen readers installed already, so you just need to press the relevant shortcut key to turn it on.
+Users who are blind rely on screen reader programs to describe what is happening on the screen. See [Screen Reader Accessibility in MuseScore 3 (video)] for a demonstration of this process in action. If you want to try it yourself, there's a good chance that you have a built-in screen reader installed already, so you just need to press the relevant shortcut key to turn it on.
 
 [Screen Reader Accessibility in MuseScore 3 (video)]: https://www.youtube.com/watch?v=6bRfouJa6oA&t=67
 
 ### Popular screen readers
 
-Platform | Screen Reader | Availability | On/off shortcut | Override modifier | Screen reader settings
-:---:|:---:|:---:|:---:|:---:|:---:
-Linux (GNOME) | Orca | Built-in | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | <kbd>Orca</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>Orca</kbd>+<kbd>Space</kbd><br>or run `orca --setup`
-__macOS__ | __VoiceOver__ | __Built-in__ | <kbd>Cmd</kbd>+<kbd>F5</kbd> | __<kbd>VO</kbd> = <kbd>Ctrl</kbd>+<kbd>Alt/Option</kbd>__ | __<kbd>VO</kbd>+<kbd>F8</kbd>__
-Windows | Narrator | Built-in | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>Enter</kbd> | <kbd>Narrator</kbd> = <kbd>Caps Lock</kbd> | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>
-Windows | NVDA | Free<br>(open source) | Off only: <kbd>NVDA</kbd>+<kbd>Q</kbd> | <kbd>NVDA</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>NVDA</kbd>+<kbd>N</kbd>
-Windows | JAWS | Paid<br>(proprietary) | Off only: <kbd>JAWS</kbd>+<kbd>F4</kbd> | <kbd>JAWS</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>JAWS</kbd>+<kbd>J</kbd>
+Screen Reader | Platform<br>(availability) | On/off shortcut | Override modifier | Screen reader settings
+:---:|:---:|:---:|:---:|:---:
+Orca | __Linux - GNOME__<br>(built-in) | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | <kbd>Orca</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>Orca</kbd>+<kbd>Space</kbd><br>or run `orca --setup`
+VoiceOver | __macOS__<br>(built-in) | <kbd>Cmd</kbd>+<kbd>F5</kbd> | __<kbd>VO</kbd> = <kbd>Ctrl</kbd>+<kbd>Alt/Option</kbd>__ | __<kbd>VO</kbd>+<kbd>F8</kbd>__
+Narrator | __Windows__<br>(built-in) | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>Enter</kbd> | <kbd>Narrator</kbd> = <kbd>Caps Lock</kbd> | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>
+NVDA | __Windows__<br>(free, open source) | Off only: <kbd>NVDA</kbd>+<kbd>Q</kbd> | <kbd>NVDA</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>NVDA</kbd>+<kbd>N</kbd>
+JAWS | __Windows__<br>(paid, proprietary) | Off only: <kbd>JAWS</kbd>+<kbd>F4</kbd> | <kbd>JAWS</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>JAWS</kbd>+<kbd>J</kbd>
 
 - Some laptop keyboards don't have an <kbd>Insert</kbd> key but allow you to simulate it by pressing <kbd>fn</kbd>+<kbd>Return</kbd> instead.
     - <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> can be simulated with <kbd>fn</kbd> and <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Left</kbd> or <kbd>Right</kbd> respectively.
