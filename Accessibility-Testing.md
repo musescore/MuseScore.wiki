@@ -1,0 +1,65 @@
+MuseScore 4 has a completely new UI, and it also has completely new accessibility systems for blind and low vision users, as well as users who experience reduced color perception (color blindness).
+
+## Screen reader support
+
+Users who are blind rely on screen reader programs to describe what is happening on the screen. See [Screen Reader Accessibility in MuseScore 3 (video)] for a demonstration of this process in action. If you want to try it yourself, there's a good chance that you have one of the built-in screen readers installed already, so you just need to press the relevant shortcut key to turn it on.
+
+[Screen Reader Accessibility in MuseScore 3 (video)]: https://www.youtube.com/watch?v=6bRfouJa6oA&t=67
+
+### Popular screen readers
+
+Platform | Screen Reader | Availability | On/off shortcut | Override modifier | Open screen reader settings
+:---:|:---:|:---:|:---:|:---:|:---:
+Linux (GNOME) | Orca | Built-in | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | <kbd>Orca</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>Orca</kbd>+<kbd>Space</kbd> or run `orca --setup`
+__macOS__ | __VoiceOver__ | __Built-in__ | <kbd>Cmd</kbd>+<kbd>F5</kbd> | __<kbd>VO</kbd> = <kbd>Ctrl</kbd>+<kbd>Alt/Option</kbd>__ | __<kbd>VO</kbd>+<kbd>F8</kbd>__
+Windows | Narrator | Built-in | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>Enter</kbd> | <kbd>Narrator</kbd> = <kbd>Caps Lock</kbd> | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>
+Windows | NVDA | Free (open source) | Off only: <kbd>NVDA</kbd>+<kbd>Q</kbd> | <kbd>NVDA</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>NVDA</kbd>+<kbd>N</kbd>
+Windows | JAWS | Paid (proprietary) | Off only: <kbd>JAWS</kbd>+<kbd>F4</kbd> | <kbd>JAWS</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>JAWS</kbd>+<kbd>J</kbd>
+
+- Some laptop keyboards don't have an <kbd>Insert</kbd> key but allow you to simulate it by pressing <kbd>fn</kbd>+<kbd>Return</kbd> instead.
+    - <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> can be simulated with <kbd>fn</kbd> and <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Left</kbd> or <kbd>Right</kbd> respectively.
+- On Linux, <kbd>Super</kbd> means either the <kbd>Windows</kbd> or <kbd>Cmd</kbd> key depending on whether you have a Windows or Mac style keyboard.
+
+### Override modifier
+
+All screen readers have a special "override" or "escape" modifier key named after themself (VoiceOver's key is abbreviated to just "VO"). This simply refers to an actual key on your keyboard (often <kbd>Insert</kbd> or <kbd>Caps Lock</kbd>) that must be pressed in order to send subsequent keystrokes to the screen reader instead of the application (e.g. to NVDA instead of MuseScore). The default override modifier for each screen reader is shown in the table above, but all screen readers provide an option to use a different key instead, hence the need for a generic name like the "Orca key" or the "NVDA key" in written documentation.
+
+If you do lots of testing with different screen readers then you might want to consider using <kbd>Caps Lock</kbd> as the modifier for all of them (in Orca this setting is called "Laptop mode"). <kbd>Caps Lock</kbd> is ideal because it is present on all keyboards (except chromebooks) yet it is hardly ever needed for its usual purpose of creating capital letters (you can hold <kbd>Shift</kbd> instead). If you do need <kbd>Caps Lock</kbd>'s usual functionality while the screen reader is running, simply press it twice in quick succession.
+
+### JAWS and NVDA
+
+Windows' built-in screen reader Narrator has improved dramatically in recent years, yet most blind users still rely on JAWS or NVDA so it is important that we continue to test with all of these screen readers. NVDA is free and was the only screen reader supported in MuseScore 3, so it particularly important that we ensure MuseScore 4 continues to work with it. JAWS is a paid product and it's rather expensive so you probably don't want to pay to use it just for testing and development purposes. A free trial is sometimes available, or you can develop with Narrator and NVDA and then ask our blind users to test with JAWS for us.
+
+There isn't a shortcut key to turn on JAWS or NVDA, but you can create one as follows:
+
+1. Create a shortcut file on your Desktop (or elsewhere) that points to the NVDA or JAWS executable in Program Files.
+    - The easiest way is to right-click on the executable, choose __Copy__, and then __Paste shortcut__ in the new location, such as on your Desktop or inside your Start Menu folder (`%APPDATA%\Microsoft\Windows\Start Menu\Programs`).
+2. Right click on the new shortcut file, choose __Properties__, and use the option to assign a shortcut key.
+    - You could use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> for NVDA and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd> for JAWS.
+
+### Development
+
+MuseScore needs to provide screen readers with accurate information about all objects in the UI, including:
+
+- UI controls (buttons, checkboxes, radio buttons, combo boxes, etc).
+- Items within views (list items, tree view items, table cells).
+    - In particular, items (elements) in the score view (notes, rests, text, symbols, etc).
+
+MuseScore doesn't tell the screen reader what to say. Instead, it lets the screen reader know:
+
+- What objects are available and how they are related (i.e. the [Accessibility Tree]).
+- The __name__ of each object, and the object's __description__ if there is one.
+- What __role__ each object has (button, text, checkbox, list item, etc.).
+- What __state__ each object is in (selected or deselected, enabled or disabled, etc.).
+
+Most important of all, MuseScore tells the screen reader which object currently has keyboard focus.
+
+It is up to the screen reader to decide what to do with all this information, and how much of it to share with the user. The name and role are nearly always spoken (e.g. "Load button" or "Button: Load"). Other information might be shared only if certain conditions are met, like if it has changed since the object last had keyboard focus. The exact output depends on the screen reader and its verbosity settings, which can be adjusted by the user.
+
+### Accessibility Tree
+[Accessibility Tree]: #Accessibility-Tree
+
+Accessible UI objects exist in a strict hierarchy where each object must have a single parent but possibly multiple children. The root object is either MuseScore's main application window or another dialog, and it has no parent. The accessibility tree must be consistent for accessibility to work, so if Object A identifies Object B as one of its children then Object B must identify Object A as its sole parent. These free tools enable you to explore the accessibility tree to check that parent-child relationships are consistent and point to the objects you expect.
+
+- Accerciser for Linux
+- [Accessibility Insights for Windows](https://accessibilityinsights.io/downloads/)
