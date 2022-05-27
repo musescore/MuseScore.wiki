@@ -9,7 +9,7 @@ Double barline distance | doubleBarDistance | 0.55sp | 0.37sp | [1](#distance) |
 Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 Footer offset | footerOffset | PointF(0.0, 5.0) | PointF(0.0, 0.0) | [2](#offset) | [#9193](https://github.com/musescore/MuseScore/pull/9193)
 Dynamics font sizes | dynamicsFontSize | 11pt | 10pt |  | [#9395](https://github.com/musescore/MuseScore/pull/9395)
-Stem width | stemWidth | 0.11sp | 0.10ps |  | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+Stem width | stemWidth | 0.11sp | 0.10sp |  | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 Shortest stem | shortestStem | 2.25sp | 2.5 (no units) |  | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 Broken beam minimum length | beamMinLen | 1.3sp | 1.2sp | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
 Chord Symbol font size | chordSymbolAFontSize | 11pt | 10pt | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
