@@ -1,12 +1,26 @@
+## Summary
+
+- [Screen reader support]
+    - [Popular screen readers]
+    - [Modifier key]
+    - [JAWS and NVDA]
+    - [Development]
+    - [Controlling speech output]
+    - [Accessibility Tree]
+- [Colors and Contrast]
+    - [High Contrast themes]
+
 MuseScore 4 has a completely new UI, and it also has completely new accessibility systems for blind and low vision users, as well as users who experience reduced color perception (color blindness).
 
 ## Screen reader support
+[Screen reader support]: #Screen-reader-support
 
 Users who are blind rely on screen reader programs to describe what is happening on the screen. See [Screen Reader Accessibility in MuseScore 3 (video)] for a demonstration of this process in action. If you want to try it yourself, there's a good chance that you have a built-in screen reader installed already, so you just need to press the relevant shortcut key to turn it on.
 
 [Screen Reader Accessibility in MuseScore 3 (video)]: https://www.youtube.com/watch?v=6bRfouJa6oA&t=67
 
 ### Popular screen readers
+[Popular screen readers]: #Popular-screen-readers
 
 Screen Reader | Platform<br>(availability) | On/off shortcut | Modifier key | Screen reader settings
 :---:|:---:|:---:|:---:|:---:
@@ -21,12 +35,14 @@ JAWS | __Windows__<br>(paid, proprietary) | Off only: <kbd>JAWS</kbd>+<kbd>F4</k
 - On Linux, <kbd>Super</kbd> means either the <kbd>Windows</kbd> or <kbd>Cmd</kbd> key depending on whether you have a Windows or Mac style keyboard.
 
 ### Modifier key
+[Modifier key]: #Modifier-key
 
 All screen readers have a special "override" or "escape" modifier key named after themself (VoiceOver's key is abbreviated to just "VO"). This modifier simply refers to an actual key on your keyboard (often <kbd>Insert</kbd> or <kbd>Caps Lock</kbd> by default) that must be pressed in order to send subsequent keystrokes to the screen reader instead of the application (e.g. to NVDA instead of MuseScore). So when you see <kbd>NVDA</kbd>+<kbd>N</kbd> in the table above, that actually means to press <kbd>Insert</kbd>+<kbd>N</kbd> unless you have chosen to use a different key as modifier in NVDA's settings.
 
 All screen readers provide an option to use <kbd>Caps Lock</kbd> as the modifier key (Orca calls this setting "Laptop mode"). If you do lots of testing with different screen readers then you might want to consider using <kbd>Caps Lock</kbd> as the modifier for all of them. If you need <kbd>Caps Lock</kbd>'s regular functionality (i.e. to type capital letters), press it twice in quick succession, or just use <kbd>Shift</kbd> and a letter key instead. Alternatively, simply turn off the screen reader because the modifier is only active while the screen reader is running.
 
 ### JAWS and NVDA
+[JAWS and NVDA]: #JAWS-and-NVDA
 
 Windows' built-in screen reader Narrator has improved dramatically in recent years, yet most blind users still rely on JAWS or NVDA so it is important that we continue to test with all of these screen readers. NVDA is free and was the only screen reader supported in MuseScore 3, so it particularly important that we ensure MuseScore 4 continues to work with it. JAWS is a paid product and it's rather expensive so you probably don't want to pay to use it just for testing and development purposes. A free trial is sometimes available, or you can develop with Narrator and NVDA and then ask our blind users to test with JAWS for us.
 
@@ -38,14 +54,22 @@ There isn't a shortcut key to turn on JAWS or NVDA, but you can create one as fo
     - You could use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> for NVDA and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd> for JAWS.
 
 ### Development
+[Development]: #Development
 
-MuseScore needs to provide screen readers with accurate information about all objects in the UI, including:
+See [FOSDEM 2020: Accessibility in MuseScore (video)] for an overview of accessibility concepts and development practice.
+
+Basically, MuseScore needs to provide screen readers with accurate information about all objects in the UI, including:
+
+[FOSDEM 2020: Accessibility in MuseScore (video)]: https://www.youtube.com/watch?v=wPe10NXbTfE
 
 - UI controls (buttons, checkboxes, radio buttons, combo boxes, etc).
 - Items within views (list items, tree view items, table cells).
     - In particular, items (elements) in the score view (notes, rests, text, symbols, etc).
 
-MuseScore doesn't tell the screen reader what to say. Instead, it lets the screen reader know:
+### Controlling speech output
+[Controlling speech output]: #Controlling-speech-output
+
+MuseScore doesn't tell the screen reader exactly what to say. Instead, it lets the screen reader know:
 
 - What objects are available and how they are related (i.e. the [Accessibility Tree]).
 - The __name__ of each object, and the object's __description__ if there is one.
@@ -56,6 +80,15 @@ Most important of all, MuseScore tells the screen reader which object currently 
 
 It's up to the screen reader to decide what to do with all this information, and how much of it to share with the user. The name and role are nearly always spoken (e.g. "Load button" or "Button: Load"). Other information might be shared only if certain conditions are met, like if it has changed since the object last had keyboard focus. The exact output depends on the screen reader and its verbosity settings, which can be adjusted by the user.
 
+On the rare occasion that we do need to tell the screen reader exactly what to say, such as a status message like "Download complete.", this usually involves creating a dummy accessible object with the following properties:
+
+- __Name:__ "Download complete." (i.e. the status message itself).
+- __Description:__ "" (i.e. an empty string).
+- __Role:__ `Text`, `Item`, `Label` or any silent role.
+- __State:__ `None`, `Default`, or any silent state.
+
+The aim is to get the screen reader to say the name and nothing else, which may require a bit of trial and error with different roles and states until you find values that are not spoken (it may require [different roles or states on each platform](https://github.com/shoogle/accessibility-qt-chart-example/blob/872e2d03afcb824cd7ba3003bb81ebebaec47e72/accessiblepieview.cpp#L171-L184)). In MuseScore 3 it was necessary to make the dummy object an actual UI object, like a invisible button or text label just there for accessibility purposes, but in MuseScore 4 it should be possible to create accessible objects that do not correspond to real objects in the UI.
+
 ### Accessibility Tree
 [Accessibility Tree]: #Accessibility-Tree
 
@@ -63,3 +96,13 @@ Accessible UI objects exist in a strict hierarchy where each object has exactly 
 
 - Accerciser for Linux
 - [Accessibility Insights for Windows](https://accessibilityinsights.io/downloads/)
+
+## Colors and Contrast
+[Colors and Contrast]: #Colors-and-Contrast
+
+TODO.
+
+### High Contrast themes
+[High Contrast themes]: #High-Contrast-themes
+
+TODO.
