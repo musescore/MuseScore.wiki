@@ -22,13 +22,15 @@ Users who are blind rely on screen reader programs to describe what is happening
 ### Popular screen readers
 [Popular screen readers]: #Popular-screen-readers
 
-Screen Reader | Platform<br>(availability) | On/off shortcut | Modifier key | Screen reader settings
+MuseScore 4's new accessibility system provides a *good* level of support for all of these screen readers. MuseScore 3 only supported NVDA, but support was *excellent*, so it is worth trying MuseScore 3 with NVDA to get an idea for the features that are still missing in MuseScore 4.
+
+Screen Reader<br>*(platform)* | Availability<br>*(licensing)* | On/off shortcut | Modifier key | Screen reader settings
 :---:|:---:|:---:|:---:|:---:
-Orca | __Linux - GNOME__<br>(built-in) | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | <kbd>Orca</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>Orca</kbd>+<kbd>Space</kbd><br>or run `orca --setup`
-VoiceOver | __macOS__<br>(built-in) | <kbd>Cmd</kbd>+<kbd>F5</kbd> | __<kbd>VO</kbd> = <kbd>Ctrl</kbd>+<kbd>Alt/Option</kbd>__ | __<kbd>VO</kbd>+<kbd>F8</kbd>__
-Narrator | __Windows__<br>(built-in) | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>Enter</kbd> | <kbd>Narrator</kbd> = <kbd>Caps Lock</kbd> | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>
-NVDA | __Windows__<br>(free, open source) | Off only: <kbd>NVDA</kbd>+<kbd>Q</kbd> | <kbd>NVDA</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>NVDA</kbd>+<kbd>N</kbd>
-JAWS | __Windows__<br>(paid, proprietary) | Off only: <kbd>JAWS</kbd>+<kbd>F4</kbd> | <kbd>JAWS</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>JAWS</kbd>+<kbd>J</kbd>
+__Orca__<br>*(Linux GNOME)* | Built-in<br>*(open source)* | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | <kbd>Orca</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>Orca</kbd>+<kbd>Space</kbd><br>or run `orca --setup`
+__VoiceOver__<br>*(macOS)* | Built-in<br>*(proprietary)* | <kbd>Cmd</kbd>+<kbd>F5</kbd> | __<kbd>VO</kbd> = <kbd>Ctrl</kbd>+<kbd>Alt/Option</kbd>__ | __<kbd>VO</kbd>+<kbd>F8</kbd>__
+__Narrator__<br>*(Windows)* | Built-in<br>*(proprietary)* | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>Enter</kbd> | <kbd>Narrator</kbd> = <kbd>Caps Lock</kbd> | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>
+__NVDA__<br>*(Windows)* | Free<br>*(open source)* | Off only: <kbd>NVDA</kbd>+<kbd>Q</kbd><br>Toggle speech: <kbd>NVDA</kbd>+<kbd>S</kbd> | <kbd>NVDA</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>NVDA</kbd>+<kbd>N</kbd>
+__JAWS__<br>*(Windows)* | Paid<br>*(proprietary)* | Off only: <kbd>JAWS</kbd>+<kbd>F4</kbd> | <kbd>JAWS</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>JAWS</kbd>+<kbd>J</kbd>
 
 - Some laptop keyboards don't have an <kbd>Insert</kbd> key but allow you to simulate it by pressing <kbd>fn</kbd>+<kbd>Return</kbd> instead.
     - <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> can be simulated with <kbd>fn</kbd> and <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Left</kbd> or <kbd>Right</kbd> respectively.
@@ -44,13 +46,15 @@ All screen readers provide an option to use <kbd>Caps Lock</kbd> as the modifier
 ### JAWS and NVDA
 [JAWS and NVDA]: #JAWS-and-NVDA
 
-Windows' built-in screen reader Narrator has improved dramatically in recent years, yet most blind users still rely on JAWS or NVDA so it is important that we continue to test with all of these screen readers. NVDA is free and was the only screen reader supported in MuseScore 3, so it particularly important that we ensure MuseScore 4 continues to work with it. JAWS is a paid product and it's rather expensive so you probably don't want to pay to use it just for testing and development purposes. A free trial is sometimes available, or you can develop with Narrator and NVDA and then ask our blind users to test with JAWS for us.
+Windows' built-in screen reader Narrator has improved dramatically in recent years but most blind users still rely on JAWS or NVDA. It is important that we continue to test with all of these screen readers, particularly NVDA as that was the only screen reader supported in MuseScore 3.
+
+JAWS is a paid product and it's rather expensive so you probably don't want to pay to use it just for testing and development purposes. A free trial is sometimes available, or you can develop with Narrator and NVDA and then ask our blind users to test with JAWS for us.
 
 There isn't a shortcut key to turn on JAWS or NVDA, but you can create one as follows:
 
-1. Create a shortcut file on your Desktop (or elsewhere) that points to the NVDA or JAWS executable in Program Files.
+1. Create a __shortcut file__ on your Desktop (or elsewhere) that points to the NVDA or JAWS executable in `C:\Program Files`.
     - The easiest way is to right-click on the executable, choose __Copy__, and then __Paste shortcut__ in the new location, such as on your Desktop or inside your Start Menu folder (`%APPDATA%\Microsoft\Windows\Start Menu\Programs`).
-2. Right click on the new shortcut file, choose __Properties__, and use the option to assign a __Shortcut key__.
+2. Right click on the new shortcut file, choose __Properties__, and use the option to assign a __shortcut key__.
     - You could use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> for NVDA and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd> for JAWS.
 
 ### Development
@@ -78,7 +82,7 @@ MuseScore doesn't tell the screen reader exactly what to say. Instead, it lets t
 
 Most important of all, MuseScore tells the screen reader which object currently has keyboard focus.
 
-It's up to the screen reader to decide what to do with all this information, and how much of it to share with the user. The name and role are nearly always spoken (e.g. "Load button" or "Button: Load"). Other information might be shared only if certain conditions are met, like if it has changed since the object last had keyboard focus. The exact output depends on the screen reader and its verbosity settings, which can be adjusted by the user.
+It's up to the screen reader to decide how much of this information it wants to share with the user. The name and role are nearly always spoken (e.g. *"Load button"* or *"Button: Load"*). Other information might be shared only if certain conditions are met, like if it has changed since the object last had keyboard focus. The exact output depends on the screen reader and its verbosity settings, which can be adjusted by the user.
 
 On the rare occasion that we do need to tell the screen reader exactly what to say, such as a status message like "Download complete.", this usually involves creating a dummy accessible object with the following properties:
 
