@@ -63,3 +63,19 @@ When you replace the `pick` in the second line with `squash`, you are going to s
 Once this is completed, click `Esc` (Escape) on your keyboard and then type `:wq` to save the changes. You will be taken to another interface for changing the name of the squashed commit. Once you decide the name for the commit, again type `:wq` to save changes.
 
 If you have a PR open with multiple commits to be squashed, you also have to force push.
+
+## Squashing last X commits
+
+If you want to squash your last X commits into one commit using Git, first rollback all the changes made in the last X commits. All changes will be automatically staged by Git.
+
+```bash
+git reset --soft HEAD~{NUMBER_OF_COMMITS}
+```
+
+Then commit all the changes together.
+
+```bash
+git commit -m "{COMMIT_TITLE}"
+```
+
+If you have a PR open with multiple commits to be squashed, you also have to force push.
