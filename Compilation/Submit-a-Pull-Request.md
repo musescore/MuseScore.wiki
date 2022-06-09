@@ -64,7 +64,11 @@ Once this is completed, click `Esc` (Escape) on your keyboard and then type `:wq
 
 If you have a PR open with multiple commits to be squashed, you also have to force push.
 
-## Squashing last X commits
+```bash
+git push -f origin branch-name
+```
+
+## Squashing the last X commits
 
 If you want to squash your last X commits into one commit using Git, first rollback all the changes made in the last X commits. All changes will be automatically staged by Git.
 
@@ -79,3 +83,7 @@ git commit -m "{COMMIT_TITLE}"
 ```
 
 If you have a PR open with multiple commits to be squashed, you also have to force push.
+
+```bash
+git push -f origin branch-name
+```
