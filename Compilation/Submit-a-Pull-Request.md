@@ -40,3 +40,26 @@ You might have to "force push" (use `-f` option to `git push`) if you changed an
 ```Bash
 git pull --rebase upstream master
 ```
+
+If you are rebasing to run the CI tests again, follow this with a force push
+
+## Squash commits
+
+You might have numerous commits on your Pull Request (or your branch). To quite literally squash those commits into a single one:
+
+```Bash
+git rebase -i HEAD~3
+```
+This results in a new interface showing the last 3 commits on your branch. Each commit is preceded by `pick`:
+
+```Bash
+pick 5ce6edc274 first_commit
+pick 195db66b9a second_commit
+pick 1912836a12 third_commit
+```
+
+When you replace the `pick` in the second line with `squash`, you are going to squash the second commit onto the first. So if you want to squash the second and third commit onto the first, replace the `pick` with `squash` in the second and third lines. To do this you have to first type `i` to get into insert mode. then replace the necessary words.
+
+Once this is completed, type `:wq` to save the changes. You will be taken to another interface for changing the name of the squashed commit. Once you decide the name for the commit, again type `:wq` to save changes.
+
+If you have a PR open with multiple commits to be squashed, you also have to force push.
