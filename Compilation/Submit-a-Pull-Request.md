@@ -60,6 +60,6 @@ pick 1912836a12 third_commit
 
 When you replace the `pick` in the second line with `squash`, you are going to squash the second commit onto the first. So if you want to squash the second and third commit onto the first, replace the `pick` with `squash` in the second and third lines. To do this you have to first type `i` to get into insert mode. then replace the necessary words.
 
-Once this is completed, type `:wq` to save the changes. You will be taken to another interface for changing the name of the squashed commit. Once you decide the name for the commit, again type `:wq` to save changes.
+Once this is completed, click `Esc` (Escape) on your keyboard and then type `:wq` to save the changes. You will be taken to another interface for changing the name of the squashed commit. Once you decide the name for the commit, again type `:wq` to save changes.
 
 If you have a PR open with multiple commits to be squashed, you also have to force push.
