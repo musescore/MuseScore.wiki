@@ -2,24 +2,27 @@ Here is a list of settings that are being added or changed for 4.0–this is goi
 
 ## Settings with updated defaults
 
-Setting | XML Name | 3.6 Default | 4.0 Default | Notes | Reference PR
---- | --- | --- | --- | --- | ---
-Thick barline distance | endBarDistance | 0.70sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
-Double barline distance | doubleBarDistance | 0.55sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
-Repeat barline to dots distance | repeatBarlineDotSeparation | 0.70sp | 0.37sp | [1](#distance) | [#9138](https://github.com/musescore/MuseScore/pull/9138)
-Footer offset | footerOffset | PointF(0.0, 5.0) | PointF(0.0, 0.0) | [2](#offset) | [#9193](https://github.com/musescore/MuseScore/pull/9193)
-Dynamics font sizes | dynamicsFontSize | 11pt | 10pt |  | [#9395](https://github.com/musescore/MuseScore/pull/9395)
-Stem width | stemWidth | 0.11sp | 0.10sp |  | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-Shortest stem | shortestStem | 2.25sp | 2.5 (no units) |  | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-Broken beam minimum length | beamMinLen | 1.3sp | 1.2sp | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
-Chord Symbol font size | chordSymbolAFontSize | 11pt | 10pt | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
-Chord Symbol (Alternate) font size | chordSymbolBFontSize | 11pt | 10pt | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
-Subtitle font size | subTitleFontSize | 16pt | 14pt | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
-Minimum measure width | minMeasureWidth | 5sp | 8sp | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
-Minimum note distance | minNoteDistance | 0.2sp | 0.4sp | | [#10613](https://github.com/musescore/MuseScore/pull/10613)
-Even footer, center | evenFooterC | "$: copyright:" | "$C" | [3](#footer) | [#10613](https://github.com/musescore/MuseScore/pull/10613)
-Odd footer, center | oddFooterC| "$: copyright:" | "$C" | [3](#footer) | [#10613](https://github.com/musescore/MuseScore/pull/10613)
-Measure repeat number position | mmRestNumberPos | -1.5sp | -0.5sp | | [#10616](https://github.com/musescore/MuseScore/pull/10616)
+Setting | XML Name | 3.6 Default | 4.0 Default | Reference PR
+--- | --- | --- | --- | ---
+Thick barline distance <sup>[1](#distance)</sup> | `endBarDistance` | 0.70sp | 0.37sp | [#9138](https://github.com/musescore/MuseScore/pull/9138)
+Double barline distance <sup>[1](#distance)</sup> | `doubleBarDistance` | 0.55sp | 0.37sp | [#9138](https://github.com/musescore/MuseScore/pull/9138)
+Repeat barline to dots distance <sup>[1](#distance)</sup> | `repeatBarlineDotSeparation` | 0.70sp | 0.37sp | [#9138](https://github.com/musescore/MuseScore/pull/9138)
+Footer offset <sup>[2](#offset)</sup> | `footerOffset` | PointF(0.0, 5.0) | PointF(0.0, 0.0) | [#9193](https://github.com/musescore/MuseScore/pull/9193)
+Dynamics font sizes | `dynamicsFontSize` | 11pt | 10pt | [#9395](https://github.com/musescore/MuseScore/pull/9395)
+Stem width | `stemWidth` | 0.11sp | 0.10sp | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+Shortest stem | `shortestStem` | 2.25sp | 2.5 (no units) | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+Broken beam minimum length | `beamMinLen` | 1.3sp | 1.2sp | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Chord Symbol font size | `chordSymbolAFontSize` | 11pt | 10pt | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Chord Symbol (Alternate) font size | `chordSymbolBFontSize` | 11pt | 10pt | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Subtitle font size | `subTitleFontSize` | 16pt | 14pt | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Minimum measure width | `minMeasureWidth` | 5sp | 8sp | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Minimum note distance | `minNoteDistance` | 0.2sp | 0.4sp | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Even footer, center | `evenFooterC` | "$: copyright:" | "$C" <sup>[3](#footer)</sup> | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Odd footer, center | `oddFooterC` | "$: copyright:" | "$C" <sup>[3](#footer)</sup> | [#10613](https://github.com/musescore/MuseScore/pull/10613)
+Measure repeat number position | `mmRestNumberPos` | -1.5sp | -0.5sp | [#10616](https://github.com/musescore/MuseScore/pull/10616)
+Articulation distance from notehead <sup>[4](#articulation)</sup> | `propertyDistanceHead` | 1.00sp | 0.5sp | [#11979](https://github.com/musescore/MuseScore/pull/11979)
+Articulation distance from stem <sup>[4](#articulation)</sup> | `propertyDistanceStem` | 1.80sp | 0.5sp | [#11979](https://github.com/musescore/MuseScore/pull/11979)
+Articulation distance from staff <sup>[4](#articulation)</sup> | `propertyDistance` | 1.00sp | 0.5sp | [#11979](https://github.com/musescore/MuseScore/pull/11979)
 
 <sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values have been reduced somewhat. When migrating a score from an older version, the appropriate calculations are made to give the same visual result.</sup>
 
@@ -27,9 +30,11 @@ Measure repeat number position | mmRestNumberPos | -1.5sp | -0.5sp | | [#10616](
 
 <sup><a name="footer">3</a>: i.e. copyright line will be shown on first page only</sup>
 
+<sup><a name="articulation">4</a>: previously called 'Notehead distance', 'Stem distance' and 'Articulation distance'
+
 ## Removed settings
 
-Setting | XML Name | Notes | Reference PR
+Setting | XML Name | Description| Reference PR
 --- | --- | --- | ---
 Beam distance | beamDistance | Superseded by useWideBeams | [#9937](https://github.com/musescore/MuseScore/pull/9937)
 
@@ -38,24 +43,24 @@ Currently not exposed in the UI, and defaults are subject to change before relea
 
 Setting | XML Name | Default | Notes | Reference PR 
 --- | --- | --- | --- | ---
-| | systemTrailerRightMargin | 0.5sp | The distance between the system trailer and <br>the right side of the stave | [#9158](https://github.com/musescore/MuseScore/pull/9158)
-| | ArpeggioAccidentalDistance | 0.5sp | The distance between arpeggios and accidentals | [#9097](https://github.com/musescore/MuseScore/pull/9097)
-| | ArpeggioAccidentalDistanceMin | 0.33sp | The minimum distance between arpeggios and accidentals | [#9097](https://github.com/musescore/MuseScore/pull/9097)
-| | alignSystemToMargin | true | Aligns the system to the margin (ignoring brackets) when staff names are hidden | [#9277](https://github.com/musescore/MuseScore/pull/9277)
-| | instrumentNameOffset | 1sp | The amount of padding between staff names and the system | [#9277](https://github.com/musescore/MuseScore/pull/9277)
-| | staffHeaderFooterPadding | 1sp | The min amount of space between the header/footer and music | [#9193](https://github.com/musescore/MuseScore/pull/9193)
-| | stemLength | 3.5 | The default stem length | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-| | stemLengthSmall | 2.25 | The default stem length for small notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-| | shortStemStartLocation | 1 | Number of spaces outside the staff that stems start to become reduced | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-| | minStaffSizeForAutoStems | 4 | Minimum number of staff lines for automatic stem directions. Staves with fewer lines will have all stems pointing the same direction | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-| | smallStaffStemDirection | Direction::UP | The default stem direction for small staves | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-| | preferStemDirectionMatchContext | false | If notes on the middle line should match the stem direction of the surrounding notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-| | keysigAccidentalDistance | 0.3sp | Default gap between accidentals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
-| | keysigNaturalDistance | 0.4sp | Default gap between naturals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
-| | useWideBeams | false | If beams are 1-space apart instead of the default 0.75-spaces | [#9937](https://github.com/musescore/MuseScore/pull/9937)
-| | snapCustomBeamsToGrid | true | When positioning a beam manually, the beam will automatically snap to a quarter space grid | [#10130](https://github.com/musescore/MuseScore/pull/10130)
-| | tremoloNoteSidePadding | 1.25 | The amount of padding between a note and its tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
-| | tremoloOutSidePadding | 0.5 | The amount of padding between the tip of a stem and a tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
+| | `systemTrailerRightMargin` | 0.5sp | The distance between the system trailer and <br>the right side of the stave | [#9158](https://github.com/musescore/MuseScore/pull/9158)
+| | `ArpeggioAccidentalDistance` | 0.5sp | The distance between arpeggios and accidentals | [#9097](https://github.com/musescore/MuseScore/pull/9097)
+| | `ArpeggioAccidentalDistanceMin` | 0.33sp | The minimum distance between arpeggios and accidentals | [#9097](https://github.com/musescore/MuseScore/pull/9097)
+| | `alignSystemToMargin` | true | Aligns the system to the margin (ignoring brackets) when staff names are hidden | [#9277](https://github.com/musescore/MuseScore/pull/9277)
+| | `instrumentNameOffset` | 1sp | The amount of padding between staff names and the system | [#9277](https://github.com/musescore/MuseScore/pull/9277)
+| | `staffHeaderFooterPadding` | 1sp | The min amount of space between the header/footer and music | [#9193](https://github.com/musescore/MuseScore/pull/9193)
+| | `stemLength` | 3.5 | The default stem length | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | `stemLengthSmall` | 2.25 | The default stem length for small notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | `shortStemStartLocation` | 1 | Number of spaces outside the staff that stems start to become reduced | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | `minStaffSizeForAutoStems` | 4 | Minimum number of staff lines for automatic stem directions. Staves with fewer lines will have all stems pointing the same direction | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | `smallStaffStemDirection` | Direction::UP | The default stem direction for small staves | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | `preferStemDirectionMatchContext` | false | If notes on the middle line should match the stem direction of the surrounding notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | `keysigAccidentalDistance` | 0.3sp | Default gap between accidentals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
+| | `keysigNaturalDistance` | 0.4sp | Default gap between naturals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
+| | `useWideBeams` | false | If beams are 1-space apart instead of the default 0.75-spaces | [#9937](https://github.com/musescore/MuseScore/pull/9937)
+| | `snapCustomBeamsToGrid` | true | When positioning a beam manually, the beam will automatically snap to a quarter space grid | [#10130](https://github.com/musescore/MuseScore/pull/10130)
+| | `tremoloNoteSidePadding` | 1.25 | The amount of padding between a note and its tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
+| | `tremoloOutSidePadding` | 0.5 | The amount of padding between the tip of a stem and a tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
 
 ## TODO
 Settings that probably should be added based on new layout work that is being done
