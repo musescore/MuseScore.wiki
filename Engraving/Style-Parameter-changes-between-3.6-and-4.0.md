@@ -41,7 +41,7 @@ Beam distance | beamDistance | Superseded by useWideBeams | [#9937](https://gith
 ## Added Settings
 Currently not exposed in the UI, and defaults are subject to change before release.
 
-Setting | XML Name | Default | Notes | Reference PR 
+Setting | XML Name | Default | Description | Reference PR 
 --- | --- | --- | --- | ---
 | | `systemTrailerRightMargin` | 0.5sp | The distance between the system trailer and <br>the right side of the stave | [#9158](https://github.com/musescore/MuseScore/pull/9158)
 | | `ArpeggioAccidentalDistance` | 0.5sp | The distance between arpeggios and accidentals | [#9097](https://github.com/musescore/MuseScore/pull/9097)
