@@ -33,14 +33,17 @@ The `CMakeLists.txt` and `*.cmake` files in the repository contain instructions 
 Compiling a CMake project should be as simple as running these commands on any platform:
 
 ```Bash
-# First build only.  Configure: run CMake to generate a build system for the native tool
-cmake -S . -B my_build_dir [options]
+# First build only
+mkdir my_build_dir  # create build directory used for subsequent commands
+cd my_build_dir
+cmake .. [options]  # Configure: run CMake to generate a build system for the native tool
 
 # Every build
-cd my_build_dir
-cmake --build .    # Build: run the native build tool (or ask CMake to run it)
-cmake --install .  # Install: copy compiled files to destination folder
-cpack              # Package: optionally create MSI/DMG installer
+cmake --build .     # Build: run the native build tool (or ask CMake to run it)
+cmake --install .   # Install: copy compiled files to destination folder
+
+# For a release
+cpack               # Package: create binary archive or MSI/DMG installer
 ```
 
 If you create separate scripts then the steps to compile become different on each platform, and then we would have to write detailed documentation about all the different ways to compile. However, if we put all the code in the CMake files (using `if` statements to handle differences between platforms) then the actual steps needed to compile remain the same on all platforms and documentation can be shorter.
