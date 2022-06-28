@@ -49,10 +49,10 @@ Note that you can get CMake to run external scripts during any stage of the buil
 
 Build&nbsp;stage | CMake command to run native code (e.g. shell scripts) | Comment
 :---|:---|:---
-`configure` | • [`execute_process()`] | Runs every time the `configure` step is called.
-`build` | • [`add_custom_target()`]<br>• [`add_custom_command()`] | Prefer [`add_custom_command()`] because it only runs when its output files are outdated. [`add_custom_target()`] runs on every `build`, which can be useful if the command doesn't create any output files.
-`install` | Use [`execute_process()`] within:<br>&nbsp;&nbsp;&nbsp;&nbsp;• [`install(SCRIPT)`]<br>&nbsp;&nbsp;&nbsp;&nbsp;• [`install(CODE)`] | Runs on every `install`.
-`package` | Use [`execute_process()`] within:<br>&nbsp;&nbsp;&nbsp;&nbsp;• [`CPACK_EXTERNAL_PACKAGE_SCRIPT`]<br>&nbsp;&nbsp;&nbsp;&nbsp;• [`CPACK_INSTALL_COMMANDS`]<br>&nbsp;&nbsp;&nbsp;&nbsp;• [`CPACK_*_SCRIPTS`] | Runs on every `package`. Use [`CPACK_EXTERNAL_PACKAGE_SCRIPT`] to build packages that CPack can't generate by itself (e.g. AppImages - see [example PR][Audacity AppImage PR]). Use the other options to modify [packages that CPack can build by itself][CPack Generators] (e.g. [MSI][CPack WIX MSI Generator] and [DMG][CPack DragNDrop DMG Generator] installers).
+`configure` | •&nbsp;[`execute_process()`] | Runs every time the `configure` step is called.
+`build` | •&nbsp;[`add_custom_target()`]<br>•&nbsp;[`add_custom_command()`] | Prefer [`add_custom_command()`] because it only runs when its output files are outdated. [`add_custom_target()`] runs on every `build`, which can be useful if the command doesn't create any output files.
+`install` | Use [`execute_process()`] within:<br>&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;[`install(SCRIPT)`]<br>&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;[`install(CODE)`] | Runs on every `install`.
+`package` | Use [`execute_process()`] within:<br>&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;[`CPACK_EXTERNAL_PACKAGE_SCRIPT`]<br>&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;[`CPACK_INSTALL_COMMANDS`]<br>&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;[`CPACK_*_SCRIPTS`] | Runs on every `package`. Use [`CPACK_EXTERNAL_PACKAGE_SCRIPT`] to build packages that CPack can't generate by itself (e.g. AppImages - see [example PR][Audacity AppImage PR]). Use the other options to modify [packages that CPack can build by itself][CPack Generators] (e.g. [MSI][CPack WIX MSI Generator] and [DMG][CPack DragNDrop DMG Generator] installers).
 
 [Audacity AppImage PR]: https://github.com/audacity/audacity/pull/843/files#diff-ba64276e50ff8bf4bb0ae32faa45d777da0f5b15b22374b4b6f64a5fc96bc916R44
 [CPack Generators]: https://cmake.org/cmake/help/latest/manual/cpack-generators.7.html#manual:cpack-generators(7)
