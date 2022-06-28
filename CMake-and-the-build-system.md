@@ -8,9 +8,9 @@
 ## What is CMake?
 [What is CMake?]: #What-is-CMake
 
-CMake is a build system generator. It doesn't compile any code, and it doesn't even interact directly with the compiler: that's done by a native build tool (e.g. Make, XCode, Visual Studio). CMake's job is to create instructions for the native build tool.
+CMake is a build system generator. It doesn't compile any code, and it doesn't even interact directly with the compiler. CMake's job is to create instructions for a native build tool (e.g. Make, Ninja, XCode, Visual Studio). The build tool uses those instructions to run the compiler.
 
-CMake serves as abstraction layer: we write one set of generic instructions for CMake, and then CMake translates our generic instructions into new instructions that are specific to whichever build tool happens to be available on your machine.
+CMake serves as abstraction layer: we write one set of generic instructions for CMake, and then CMake translates those instructions into new instructions that are specific to whichever build tool happens to be available on your machine.
 
 ## Build tools supported by MuseScore
 [Build tools supported by MuseScore]: #Build-tools-supported-by-MuseScore
@@ -45,14 +45,28 @@ cpack              # Package: optionally create MSI/DMG installer
 
 If you create separate scripts then the steps to compile become different on each platform, and then we would have to write detailed documentation about all the different ways to compile. However, if we put all the code in the CMake files (using `if` statements to handle differences between platforms) then the actual steps needed to compile remain the same on all platforms and documentation can be shorter.
 
-Note that you can get CMake to run external scripts during any stage of the build, which allows you to write native code while still keeping the overall steps the same. See the documentation for [`execute_process()`] (configure, install, package), [`add_custom_target()`]/[`add_custom_command()`] (build), and [`install(SCRIPT|CODE)`] (install), [`CPACK_EXTERNAL_PACKAGE_SCRIPT`]/[`CPACK_INSTALL_COMMANDS`] and similar (package).
+Note that you can get CMake to run external scripts during any stage of the build, which allows you to write native code while still keeping the overall steps the same. The following commands allow you to run native code (e.g. shell scripts) at specific stages of the build.
+
+Build&nbsp;stage | CMake command to run native code (e.g. shell scripts) | Comment
+:---|:---|:---
+`configure` | • [`execute_process()`] | Runs every time the `configure` step is called.
+`build` | • [`add_custom_target()`]<br>• [`add_custom_command()`] | Prefer [`add_custom_command()`] because it only runs when its output files are outdated. [`add_custom_target()`] runs on every `build`, which can be useful if the command doesn't create any output files.
+`install` | Use [`execute_process()`] within:<br>&nbsp;&nbsp;&nbsp;&nbsp;• [`install(SCRIPT)`]<br>&nbsp;&nbsp;&nbsp;&nbsp;• [`install(CODE)`] | Runs on every `install`.
+`package` | Use [`execute_process()`] within:<br>&nbsp;&nbsp;&nbsp;&nbsp;• [`CPACK_EXTERNAL_PACKAGE_SCRIPT`]<br>&nbsp;&nbsp;&nbsp;&nbsp;• [`CPACK_INSTALL_COMMANDS`]<br>&nbsp;&nbsp;&nbsp;&nbsp;• [`CPACK_*_SCRIPTS`] | Runs on every `package`. Use [`CPACK_EXTERNAL_PACKAGE_SCRIPT`] to build packages that CPack can't generate by itself (e.g. AppImages - see [example PR][Audacity AppImage PR]). Use the other options to modify [packages that CPack can build by itself][CPack Generators] (e.g. [MSI][CPack WIX MSI Generator] and [DMG][CPack DragNDrop DMG Generator] installers).
+
+[Audacity AppImage PR]: https://github.com/audacity/audacity/pull/843/files#diff-ba64276e50ff8bf4bb0ae32faa45d777da0f5b15b22374b4b6f64a5fc96bc916R44
+[CPack Generators]: https://cmake.org/cmake/help/latest/manual/cpack-generators.7.html#manual:cpack-generators(7)
+[CPack WIX MSI Generator]: https://cmake.org/cmake/help/latest/cpack_gen/wix.html
+[CPack DragNDrop DMG Generator]: https://cmake.org/cmake/help/latest/cpack_gen/dmg.html
 
 [`execute_process()`]: https://cmake.org/cmake/help/latest/command/execute_process.html
 [`add_custom_target()`]: https://cmake.org/cmake/help/latest/command/add_custom_target.html
 [`add_custom_command()`]: https://cmake.org/cmake/help/latest/command/add_custom_command.html
-[`install(SCRIPT|CODE)`]: https://cmake.org/cmake/help/latest/command/install.html#script
+[`install(SCRIPT)`]: https://cmake.org/cmake/help/latest/command/install.html#script
+[`install(CODE)`]: https://cmake.org/cmake/help/latest/command/install.html#code
 [`CPACK_EXTERNAL_PACKAGE_SCRIPT`]: https://cmake.org/cmake/help/latest/cpack_gen/external.html#variable:CPACK_EXTERNAL_PACKAGE_SCRIPT
 [`CPACK_INSTALL_COMMANDS`]: https://cmake.org/cmake/help/latest/module/CPack.html#variable:CPACK_INSTALL_COMMANDS
+[`CPACK_*_SCRIPTS`]: https://cmake.org/cmake/help/latest/module/CPack.html#variable:CPACK_INSTALL_SCRIPTS
 
 ## Adding new C++ files to the build system
 [Adding new C++ files to the build system]: #Adding-new-C-files-to-the-build-system
