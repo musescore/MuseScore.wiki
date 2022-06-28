@@ -21,7 +21,7 @@ Compilation
 
 Beyond compiling
 - [[Find your way around the code]]
-- [[Get to know CMake and the build system]]
+- [[CMake and the build system]]
 - [[Submit a Pull Request]]
 - [[Fix the unit tests]]
 - [[Uncrustify (Code Beautifier)]]
