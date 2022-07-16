@@ -42,6 +42,12 @@ chmod +x qt-unified-linux-*-online.run  # grant execute permission
 
 Alternatively, right-click on the installer file and go to Properties. Look for Permissions and "Allow file to run as a program" (or similar). Enable that option, then close the Properties dialog and double-click the installer file or run it.
 
+If you get an error along the lines of `./qt-unified-linux-x64-4.4.1-online.run: error while loading shared libraries: libxcb-xinerama.so.0: cannot open shared object file: No such file or directory`, you have to install the libxcb-xinerama package:
+
+```Bash
+sudo apt install libxcb-xinerama0
+```
+
 ### Sign in to your Qt Account
 
 The installer will ask you to log in and you can't skip this part (boo!).
