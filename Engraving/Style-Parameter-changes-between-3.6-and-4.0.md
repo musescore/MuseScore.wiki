@@ -36,7 +36,8 @@ Articulation distance from staff <sup>[4](#articulation)</sup> | `propertyDistan
 
 Setting | XML Name | Description| Reference PR
 --- | --- | --- | ---
-Beam distance | beamDistance | Superseded by useWideBeams | [#9937](https://github.com/musescore/MuseScore/pull/9937)
+Beam distance | `beamDistance` | Superseded by `useWideBeams` | [#9937](https://github.com/musescore/MuseScore/pull/9937)
+Progression (of stem shortening) | `shortStemProgression` | Fixed at 0.25 |
 
 ## Added Settings
 Currently not exposed in the UI, and defaults are subject to change before release.
@@ -61,6 +62,7 @@ Setting | XML Name | Default | Description | Reference PR
 | | `snapCustomBeamsToGrid` | true | When positioning a beam manually, the beam will automatically snap to a quarter space grid | [#10130](https://github.com/musescore/MuseScore/pull/10130)
 | | `tremoloNoteSidePadding` | 1.25 | The amount of padding between a note and its tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
 | | `tremoloOutSidePadding` | 0.5 | The amount of padding between the tip of a stem and a tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
+| | `headerSlurTieDistance` | 1.0sp | Distance between the header and the start of a slur/tie/line | [#12451](https://github.com/musescore/MuseScore/pull/12451)
 
 ## TODO
 Settings that probably should be added based on new layout work that is being done
