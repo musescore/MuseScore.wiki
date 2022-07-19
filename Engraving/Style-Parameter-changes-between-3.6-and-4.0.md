@@ -37,7 +37,7 @@ Articulation distance from staff <sup>[4](#articulation)</sup> | `propertyDistan
 Setting | XML Name | Description| Reference PR
 --- | --- | --- | ---
 Beam distance | `beamDistance` | Superseded by `useWideBeams` | [#9937](https://github.com/musescore/MuseScore/pull/9937)
-Progression (of stem shortening) | `shortStemProgression` | Fixed at 0.25 |
+Progression (of stem shortening) | `shortStemProgression` | Fixed at 0.25 | [#12472](https://github.com/musescore/MuseScore/pull/12472)
 
 ## Added Settings
 Currently not exposed in the UI, and defaults are subject to change before release.
