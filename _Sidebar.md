@@ -11,6 +11,9 @@ Manual testing
 - [[Functional requirements]]
 - [[Accessibility Testing]]
 
+Translation
+- [[Translating instrument names]]
+
 Compilation
 1. [[Set up developer environment]]
 2. [[Install Qt and Qt Creator]]
