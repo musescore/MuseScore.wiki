@@ -1,8 +1,27 @@
 ## Instrument name components
 
-Starting with MuseScore 4, instrument names have been broken down into various components which are used to construct instrument names programatically. This allows for more flexibility in how instrument names are displayed in different areas of the program. The available components are: `trackName`, `longName`, `shortName`, `traitName` and `description`.
+Starting with MuseScore 4, instrument data has been broken into smaller components that are used to construct instrument names programatically. This allows for more flexibility in how instrument names are displayed in different areas of the program.
 
-On Transifex, you will be asked to give translations for isolated strings like _Car._, _Horn_ and _*B♭_. The Transifex editor will display a disambiguation string to help you identify what the text is used for.
+The translatable components are `trackName`, `longName`, `shortName`, `traitName` and `description`. In addition, there is a non-translatable component called 'Trait-Type' which tells us what the `traitName` means for a particular instrument. The translated string components are assembled by MuseScore to create the instrument names displayed in the score and in the UI.
+
+**Example: English source component values for two bass clarinets**
+
+Component | Source data for instrument ID<br>`bb-bass-clarinet-bass-clef` | Source data for instrument ID<br>`a-bass-clarinet-bass-clef`
+:---|:---|:---
+`trackName` | _Bass Clarinet (bass clef)_ | _Bass Clarinet (bass clef)_
+`longName` | _Bass Clarinet_ | _Bass Clarinet_
+`shortName` | _B. Cl._ | _B. Cl._
+`traitName` | _*(B♭)_ | _A_
+Trait-Type | `transposition` | `transposition`
+`description` | _Bass clarinet in B♭. An octave lower than<br>the B♭ soprano clarinet. Notated in the<br>bass clef (‘German notation’)._ | _Bass clarinet in A. Extremely rare and<br>almost never used today. Notated in the<br>bass clef (‘German notation’)._
+
+For the bass clarinets, the `traitName` represents transposition (B♭ or A), but it can represent other things for other instruments. The asterisk `*` and parentheses `()` characters in the B♭ `traitName` have a special meaning in the program code. These characters will not be visible to users.
+
+_Translator hint:_ In general, data that is the same for both instruments in English should be translated the same in other languages. However, you may deviate from this rule if necessary. For example, you can give a different translation for the `shortName` of each bass clarinet instrument even though the English string is _B. Cl._ in both cases. You can have mismatching translations for the other components too, but again, only do it if you really need to.
+
+### Identifying components in the translation interface
+
+On Transifex, you will be asked to give translations for isolated strings like _Car._, _Horn_ or _*B♭_. The Transifex editor will display disambiguation text to help you identify what the string is used for.
 
 Source string | Disambiguation (`<instrument_id>\|<component>`) | Meaning (please provide a translation for…)
 :---|:---|:---
@@ -12,11 +31,7 @@ Source string | Disambiguation (`<instrument_id>\|<component>`) | Meaning (pleas
 
 If you see an instrument ID you don't recognise, you can look it up in the first column of this [Google Spreadsheet](https://docs.google.com/spreadsheets/d/1SwqZb8lq5rfv5regPSA10drWjUAoi65EuMoYtG-4k5s/edit#gid=516529997) to see which instrument it refers to.
 
-The translated string components will be assembled by MuseScore to create the instrument names you find displayed in the score and in the UI.
-
-_Translator hint:_ The `traitName` component can contain asterisk `*` and parenthesis `()` characters in the source and/or translated strings. These characters will not be visible to users, but they have a special meaning to the software as explained below.
-
-### Names in the UI
+## Instrument names in the UI
 
 These components are used in the **New Score** dialog and the **Add or remove instruments** dialog:
 
@@ -34,7 +49,7 @@ When you add an instrument to the __Your score__ list on the right of the Instru
 
 _Translator hint:_ You are able to control whether the `traitName` (_B♭_) should appear before or after the `trackName` (_Bass Clarinet (bass clef)_) in your language, and whether the two components should be separated by the word "in" or by some other string. If you can, try to follow the formatting style used for the instrument names in English, but feel free to deviate from this if the English formatting would appear strange to users in your language.
 
-### Names on the score
+### Instrument names on the score
 
 These components are used in instrument staff labels on the score:
 
