@@ -12,6 +12,7 @@ Manual testing
 - [[Accessibility Testing]]
 
 Translation
+- [[Help translate MuseScore]]
 - [[Translating instrument names]]
 
 Compilation
