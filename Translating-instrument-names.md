@@ -1,3 +1,24 @@
+## Naming convention
+
+In previous versions of MuseScore there was some confusion about whether instruments should be labelled like _Horn in F_ or like _F Horn_. Starting in MuseScore 4, we have decided to adopt a specific convention for this as explained below. Translators should try to adopt an equivalent convention in their language where possible.
+
+### Instrument in X
+
+Here X identifies the transposition of a transposing instrument. The instrument is written in X, meaning it plays note X when C is written in the score.
+
+**Example:** _Horn in F_ means "Horn notated in F", so a written C for this horn sounds like F on the piano.
+
+### X Instrument
+
+Here X identifies the lowest note the instrument can play. The instrument's description may provide further clarification:
+
+- **Pitched in X**
+    - The lowest note is essentially fixed (e.g. wind instruments).
+    - **Example:** _G Dizi_ is a dizi pitched in G.
+- **Tuned to X**
+    - The lowest note is adjustable (e.g. by detuning the lowest string on a string instrument).
+    - **Example:** _D Violone_ is a violone with lowest string tuned to D.
+
 ## Instrument name components
 
 Starting with MuseScore 4, instrument data has been broken into smaller components that are used to construct instrument names programatically. This allows for more flexibility in how instrument names are displayed in different areas of the program.
