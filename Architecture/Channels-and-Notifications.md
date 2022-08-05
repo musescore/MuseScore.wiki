@@ -146,7 +146,7 @@ int main(int argc, char* argv[])
 Closing the channel notifies subscribers that there will be no data coming from the channel.
 
 ```cpp
-struct Pocessor
+struct Processor
 {
     Channel<int> m_ch;
 
@@ -184,7 +184,7 @@ struct Saver : public async::Asyncable
 
 int main(int argc, char* argv[])
 {
-    Pocessor p;
+    Processor p;
     Saver s;
 
     s.saveFromChannel(p.channel());
