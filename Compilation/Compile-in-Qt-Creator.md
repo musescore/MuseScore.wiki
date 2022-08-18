@@ -7,7 +7,7 @@
     2. [Edit Run settings]
 4. [Start Debugging]
 
-You must have followed the steps to [[install Qt and Qt Creator]] and [[get MuseScore's source code]].
+You must have followed the steps to [[install Qt and Qt Creator]] and [[get MuseScore's source code]]. You are also encouraged to [[compile on the command line]] before you attempt to compile in Qt Creator or other IDEs.
 
 ## Open the project
 [Open the project]: #Open-the-project
