@@ -2,8 +2,8 @@
 
 This GitHub Wiki has up-to-date developer information about MuseScore.
 
-**_Please see the sidebar to the right of this page for a list of Wiki topics 🢂.
-(On mobile the sidebar is displayed at the bottom of the page 🢃.)_**
+**_→ Please see the sidebar to the right of this page for a list of Wiki topics →._**
+**_(↓ On mobile the sidebar is displayed at the bottom of the page ↓.)_**
 
 <!--
     For offline editors, the sidebar is viewable in the file _Sidebar.md
