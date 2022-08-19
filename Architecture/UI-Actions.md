@@ -17,43 +17,48 @@ Example:
 const UiActionList NotationUiActions::m_actions = {        
     UiAction("next-element",
              mu::context::UiCtxNotationOpened,
-             QT_TRANSLATE_NOOP("action", "Next Element"),
-             QT_TRANSLATE_NOOP("action", "Accessibility: Next element")
+             mu::context::CTX_NOTATION_FOCUSED,
+             TranslatableString("action", "Next element"),
+             TranslatableString("action", "Select next element in score")
              ),
     UiAction("prev-element",
              mu::context::UiCtxNotationOpened,
-             QT_TRANSLATE_NOOP("action", "Previous Element"),
-             QT_TRANSLATE_NOOP("action", "Accessibility: Previous element")
+             mu::context::CTX_NOTATION_FOCUSED,
+             TranslatableString("action", "Previous element"),
+             TranslatableString("action", "Select previous element in score")
              ),
     ...         
     UiAction("add-braces",
-             mu::context::UiCtxNotationHasSelection,
-             QT_TRANSLATE_NOOP("action", "Add Braces to Element"),
-             QT_TRANSLATE_NOOP("action", "Add Braces to element"),
+             mu::context::UiCtxNotationOpened,
+             mu::context::CTX_NOTATION_OPENED,
+             TranslatableString("action", "Add braces to element"),
+             TranslatableString("action", "Add braces to element"),
              IconCode::Code::BRACE
              ),
     UiAction("add-parentheses",
-             mu::context::UiCtxNotationHasSelection,
-             QT_TRANSLATE_NOOP("action", "Add Parentheses to Element"),
-             QT_TRANSLATE_NOOP("action", "Add parentheses to element"),
+             mu::context::UiCtxNotationOpened,
+             mu::context::CTX_ANY,
+             TranslatableString("action", "Add parentheses to element"),
+             TranslatableString("action", "Add parentheses to element"),
              IconCode::Code::BRACKET_PARENTHESES
              ),
     ...         
-    UiAction("note-input",
-            mu::context::UiCtxNotationOpened,
-            QT_TRANSLATE_NOOP("action", "Default (Step time)"),
-            QT_TRANSLATE_NOOP("action", "Enter notes with a mouse or keyboard"),
-            IconCode::Code::EDIT,
-            Checkable::Yes
-            ),         
+    UiAction("note-input-steptime",
+             mu::context::UiCtxNotationOpened,
+             mu::context::CTX_NOTATION_OPENED,
+             TranslatableString("action", "Default (step time)"),
+             TranslatableString("action", "Note input: toggle ‘default (step-time)’ mode"),
+             IconCode::Code::EDIT
+             ),     
 ```
 
 When declaring `UiActions` can be specified:   
 
 * action code - action which will be dispatched on activation 
-* context - UI Context for which action is available (see [UI Context](#ui-context))
-* title - usually used for menu items title
-* description - usually used for tooltips
+* uiCtx- UI Context for which action is available (see [UI Context](#ui-context))
+* scCtx- Shortcut Context for the shortcut which is assigned to this action
+* title - usually used for tooltips title
+* description - usually used for tooltips and the text that is displayed in the preferences listing
 * icon (code) - usually used for menu items and toolbutton icon
 * checkable - usually used for menu items  
 
