@@ -24,13 +24,18 @@ Users who are blind rely on screen reader programs to describe what is happening
 
 MuseScore 4's new accessibility system provides a *good* level of support for all of these screen readers. MuseScore 3 only supported NVDA, but support was *excellent*, so it is worth trying MuseScore 3 with NVDA to get an idea for the features that are still missing in MuseScore 4.
 
-Screen Reader<br>*(platform)* | Availability<br>*(licensing)* | On/off shortcut | Modifier key | Screen reader settings
+Screen Reader<br>*(platform)* | Availability<br>*(licensing)* | On/off shortcut | Modifier key | Settings shortcut
 :---:|:---:|:---:|:---:|:---:
-__Orca__<br>*(Linux GNOME)* | Built-in<br>*(open source)* | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | <kbd>Orca</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>Orca</kbd>+<kbd>Space</kbd><br>or run `orca --setup`
-__VoiceOver__<br>*(macOS)* | Built-in<br>*(proprietary)* | <kbd>Cmd</kbd>+<kbd>F5</kbd> | __<kbd>VO</kbd> = <kbd>Ctrl</kbd>+<kbd>Alt/Option</kbd>__ | __<kbd>VO</kbd>+<kbd>F8</kbd>__
+__Orca__<br>*(Linux GNOME)* | Built-in<br>*([open source][Orca source repository])* | <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> | <kbd>Orca</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>Orca</kbd>+<kbd>Space</kbd><br>or run `orca --setup`
+__VoiceOver__<br>*(macOS)* | Built-in<br>*(proprietary)* | <kbd>Cmd</kbd>+<kbd>F5</kbd> | <kbd>VO</kbd> = <kbd>Ctrl</kbd>+<kbd>Alt/Option</kbd><br>/ <kbd>Caps Lock</kbd> | <kbd>VO</kbd>+<kbd>F8</kbd>
 __Narrator__<br>*(Windows)* | Built-in<br>*(proprietary)* | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>Enter</kbd> | <kbd>Narrator</kbd> = <kbd>Caps Lock</kbd> | <kbd>Windows</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd>
-__NVDA__<br>*(Windows)* | Free<br>*(open source)* | Off only: <kbd>NVDA</kbd>+<kbd>Q</kbd><br>Toggle speech: <kbd>NVDA</kbd>+<kbd>S</kbd> | <kbd>NVDA</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>NVDA</kbd>+<kbd>N</kbd>
-__JAWS__<br>*(Windows)* | Paid<br>*(proprietary)* | Off only: <kbd>JAWS</kbd>+<kbd>F4</kbd> | <kbd>JAWS</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>JAWS</kbd>+<kbd>J</kbd>
+__NVDA__<br>*(Windows)* | [Free][NVDA download]<br>*([open source][NVDA source repository])* | Off only: <kbd>NVDA</kbd>+<kbd>Q</kbd><br>Toggle speech: <kbd>NVDA</kbd>+<kbd>S</kbd> | <kbd>NVDA</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>NVDA</kbd>+<kbd>N</kbd>
+__JAWS__<br>*(Windows)* | [Paid][JAWS download]<br>*(proprietary)* | Off only: <kbd>JAWS</kbd>+<kbd>F4</kbd> | <kbd>JAWS</kbd> = <kbd>Insert</kbd> / <kbd>Caps Lock</kbd> | <kbd>JAWS</kbd>+<kbd>J</kbd>
+
+[Orca source repository]: https://gitlab.gnome.org/GNOME/orca
+[NVDA download]: https://www.nvaccess.org/download/
+[NVDA source repository]: https://github.com/nvaccess/nvda
+[JAWS download]: https://support.freedomscientific.com/Downloads/JAWS
 
 - Some laptop keyboards don't have an <kbd>Insert</kbd> key but allow you to simulate it by pressing <kbd>fn</kbd>+<kbd>Return</kbd> instead.
     - <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> can be simulated with <kbd>fn</kbd> and <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Left</kbd> or <kbd>Right</kbd> respectively.
