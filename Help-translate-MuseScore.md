@@ -1,7 +1,21 @@
-This page is about how to translate the MuseScore desktop program. It's also possible to help with translations for:
+## Summary
+
+- [Getting started]
+- [Common translation patterns]
+    - [Replacement markers]
+    - [Plural forms]
+    - [Ampersand in action labels]
+        - [& and]
+        - [& mnemonics]
+        - [Double &]
+
+This page is about how to translate the MuseScore desktop program. Please visit the following pages if you are interested in helping with translations for:
 
 - [MuseScore.org Website and Handbook](https://musescore.org/en/node/49#MuseScore-website-and-handbook)
 - [MuseScore Tutorial Videos](https://amara.org/en/videos/08f0PicEUXDI) (just one video right now)
+
+## Getting started
+[Getting started]: #Getting-started
 
 Translation of the MuseScore desktop software happens at [Transifex](https://www.transifex.com/musescore/musescore/).
 
@@ -10,19 +24,21 @@ Information about the sign-up process is currently available [here](https://muse
 Please also read about [[Translating instrument names]].
 
 ## Common translation patterns
+[Common translation patterns]: #Common-translation-patterns
 
 Many source strings contain special characters that have a particular meaning to MuseScore.
 
 Character(s) in source string | Purpose / meaning
 :---|:---
-`%1`, `%2`, `%3`, ... | Replacement markers
-`%n` | Plural forms
-`&` or `&&` surrounded by spaces | The word "and"
-`&a`, `&b`, `&c`, ... or `&1`, `&2`, `&3`, ... | Mnemonic access key
+`%1`, `%2`, `%3`, ... | [Replacement markers]
+`%n` | [Plural forms]
+`&` or `&&` surrounded by spaces | [The word "and"][& and]
+`&a`, `&b`, `&c`, ... or `&1`, `&2`, `&3`, ... | [Mnemonic access key][& mnemonics]
 
 These characters must be handled appropriately in translations as explained below.
 
 ### Replacement markers
+[Replacement markers]: #Replacement-markers
 
 The percent sign followed by a number (i.e. `%1`, `%2`, `%3`, etc.) indicates where a secondary string will be substituted into the main string. You must add each marker to the appropriate place in the translated string for the substitution to work in your language.
 
@@ -32,11 +48,12 @@ Source string | Romanian | Japanese
 `File "%1" is corrupted.` | _Fișierul „%1” este corupt._ | ファイル "%1" が壊れています
 `Start measure: %1; Start beat: %2` | _Măsură început: %1; Timp început: %2_ | 開始小節: %1; 開始拍: %2
 
-Hopefully you can tell by looking at the above strings that the markers will be replaced with a note name, a file name, and numeric digits respectively.
+The markers in the above strings will be replaced with a note name, a file name, and numeric digits respectively. Hopefully you were able to work this out for yourself just be looking at the strings, but sometimes it isn't so obvious.
 
-Sometimes it isn't obvious what a marker represents. In such cases there should be a developer note on Transifex to tell you what the replacement text for each marker will be.
+_Translator hint:_ Look out for **developer notes** on Transifex that tell you what the markers mean in cases where it isn't obvious. Information in the **Context** tab may also provide clues.
 
 ### Plural forms
+[Plural forms]: #Plural-forms
 
 The percent sign followed by the lowercase letter 'N' (i.e. `%n`) is a special replacement marker used to represent a _quantity_ of something.
 
@@ -44,7 +61,7 @@ The percent sign followed by the lowercase letter 'N' (i.e. `%n`) is a special r
 - `Last modified %n day(s) ago`
 - `%n error(s) found`
 
-In these source strings, the noun after the `%n` marker is written ending `(s)` for grammatical reasons, but we don't want it to appear that way in MuseScore.
+In these source strings, the first noun after the `%n` marker is written ending `(s)` for grammatical reasons, but we don't want it to appear that way in MuseScore.
 
 Here is how the source string `%n error(s) found` should appear in MuseScore's UI:
 
@@ -84,13 +101,17 @@ Source string | Plural label | `n =` | Chinese (China)
 
 Polish has several plural forms and more complicated rules for when each is to be used. Arabic has six forms labelled `0`, `1`, `2`, `few`, `many` and `other`.
 
-_Translator hint:_ Transifex will not allow you to save the translation of a pluralised string until you have provided all of plural forms needed in your language.
+_Translator hint:_ Transifex will not allow you to save the translation of a pluralised string until you have provided all of the plural forms needed in your language.
 
 ### Ampersand in action labels
+[Ampersand in action labels]: #Ampersand-in-action-labels
 
 The ampersand symbol (`&`) appears in some strings. It can have different meanings in different places.
 
+_Translator hint:_ As a general rule, the translation should never contain more `&` symbols than the source string.
+
 #### & and
+[& and]: #-and
 
 When surrounded by spaces, `&` just means "and". It should be translated to a word or a symbol that means "and" in your language.
 
@@ -100,6 +121,7 @@ _Repeats & jumps_ | _Wiederholungen & sprünge_ | _Salti e ripetizioni_
 _Breaths & pauses_ | _Atemzeichen & zäsuren_ | _Respiri e cesure_
 
 #### & mnemonics
+[& mnemonics]: #-mnemonics
 
 _Aside: In English, the word "mnemonic" is pronounced "nemonic" (the first 'm' is silent)._
 
@@ -113,6 +135,25 @@ _Exchange voices &2-3_ | _Stimmen &2-3 vertauschen_ | _Scambia le voci &2-3_
 
 The character after `&` is the mnemonic. On Windows and Linux, users can press Alt followed by the mnemonic character to trigger a button or menu item. For example, in the File menu, users can press <kbd>Alt</kbd>+<kbd>S</kbd> to trigger the 'Save' action without having to navigate the entire File menu.
 
- If `&` means "and" in your language then you need to use `&&`.
+_Translator hint:_ Each translated string should either contain one mnemonic (if the source string has one) or no mnemonics. There should never be more than one mnemonic. Mnemonics must be unique within a menu or dialog, but you can use the same letter/number key again in submenus and child dialogs.
 
-If the source does not contain an ampersand then the translation should't contain one either.
+See Microsoft's guidelines for help choosing mnemonics to use as access keys:
+
+- https://docs.microsoft.com/en-gb/windows/win32/uxguide/cmd-menus#access-keys
+- https://docs.microsoft.com/en-us/windows/apps/design/input/access-keys#choose-access-keys
+
+**Important:** If the source string doesn't contain a mnemonic then you **must not** provide one in the translation. If you try to do this then the `&` character itself will be visible in the UI, which in this situation is undesirable.
+
+#### Double &
+[Double &]: #double-
+
+It may occasionally be necessary to use `&` as itself (e.g. to mean "and") in a string that already contains a mnemonic. This is achieved by doubling the `&` symbol in places where you want it to appear as itself. `&&` in a source or translated string will appear as a single `&` in the UI.
+
+Source string (`en`) | German translation (`de`) | Italian translation (`it`)
+:---:|:---:|:---:
+_&Repeats && jumps_ | _Wiederholungen && &sprünge_ | _Salti e &ripetizioni_
+_Breaths && pa&uses_ | _Atemzeichen && zäsuren_ | _R&espiri e cesure_
+
+Notice that the German translator did not provide a mnemonic for _Atemzeichen && zäsuren_ (there is no requirement to provide mnemonics, although it is recommended to do so). Nevertheless, _Atemzeichen && zäsuren_ still needs the double ampersand because the source string contains a mnemonic.
+
+**Important:** If the source string doesn't contain a mnemonic then you **must not** use `&&` in the translation (use `&` instead). If you try to use `&&` in this situation then both `&` characters will be visible in the UI.
