@@ -61,11 +61,11 @@ The percent sign followed by the lowercase letter 'N' (i.e. `%n`) is a special r
 - `Last modified %n day(s) ago`
 - `%n error(s) found`
 
-In these strings, `%n` will be replaced by a number (e.g. `7`). If you see `%Ln` that means the same but in this case the number will be localised to account for any differences in how numbers are displayed in your language.
+In these source strings, `%n` will be replaced by a number (e.g. `7`), so it is important that the marker also appears in the translation.
 
-In these source strings, the first noun after the `%n` marker is written ending `(s)` for grammatical reasons, but we don't want it to appear that way in MuseScore.
+_Translator hint:_ Use `%Ln` instead of `%n` in the translation if you want the number to be localised so that it appears correctly in your language.
 
-Here is how the source string `%n error(s) found` should appear in MuseScore's UI:
+In the source strings above, the first noun after the `%n` marker is written ending `(s)` for grammatical reasons, but we don't want it to appear that way in MuseScore. Here is how the source string `%n error(s) found` should appear in MuseScore's UI:
 
 `n =` | English (US) | French | Polish | Chinese (China)
 :---:|:---|:---|:---|:---
