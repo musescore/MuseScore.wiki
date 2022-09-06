@@ -31,7 +31,7 @@ Many source strings contain special characters that have a particular meaning to
 Character(s) in source string | Purpose / meaning
 :---|:---
 `%1`, `%2`, `%3`, ... | [Replacement markers]
-`%n` | [Plural forms]
+`%n` or `%Ln` | [Plural forms]
 `&` or `&&` surrounded by spaces | [The word "and"][& and]
 `&a`, `&b`, `&c`, ... or `&1`, `&2`, `&3`, ... | [Mnemonic access key][& mnemonics]
 
@@ -60,6 +60,8 @@ The percent sign followed by the lowercase letter 'N' (i.e. `%n`) is a special r
 - `Contains %n matching element(s)`
 - `Last modified %n day(s) ago`
 - `%n error(s) found`
+
+In these strings, `%n` will be replaced by a number (e.g. `7`). If you see `%Ln` that means the same but in this case the number will be localised to account for any differences in how numbers are displayed in your language.
 
 In these source strings, the first noun after the `%n` marker is written ending `(s)` for grammatical reasons, but we don't want it to appear that way in MuseScore.
 
