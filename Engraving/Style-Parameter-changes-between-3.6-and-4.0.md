@@ -27,7 +27,7 @@ Ledger line length | `ledgerLineLength` | 0.35sp | 0.33sp | [#13496](https://git
 Slurs/ties line thickness at end | `slurEndWidth` | 0.07sp | 0.05sp | [#13496](https://github.com/musescore/MuseScore/pull/13496)
 Let ring line thickness | `letRingLineWidth` | 0.15sp | 0.11sp | [#13496](https://github.com/musescore/MuseScore/pull/13496)
 Palm mute line thickness | `palmMuteLineWidth` | 0.15sp | 0.11sp | [#13496](https://github.com/musescore/MuseScore/pull/13496)
-
+Articulation minimum vertical distance | `articulationMinDistance` | 0.5sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
 Articulation distance from notehead <sup>[4](#articulation)</sup> | `propertyDistanceHead` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
 Articulation distance from stem <sup>[4](#articulation)</sup> | `propertyDistanceStem` | 1.80sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
 Articulation distance from staff <sup>[4](#articulation)</sup> | `propertyDistance` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
