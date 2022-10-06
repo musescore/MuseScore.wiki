@@ -20,9 +20,6 @@ Minimum note distance | `minNoteDistance` | 0.2sp | 0.4sp | [#10613](https://git
 Even footer, center | `evenFooterC` | "$: copyright:" | "$C" <sup>[3](#footer)</sup> | [#10613](https://github.com/musescore/MuseScore/pull/10613)
 Odd footer, center | `oddFooterC` | "$: copyright:" | "$C" <sup>[3](#footer)</sup> | [#10613](https://github.com/musescore/MuseScore/pull/10613)
 Measure repeat number position | `mmRestNumberPos` | -1.5sp | -0.5sp | [#10616](https://github.com/musescore/MuseScore/pull/10616)
-Articulation distance from notehead <sup>[4](#articulation)</sup> | `propertyDistanceHead` | 1.00sp | 0.5sp | [#11979](https://github.com/musescore/MuseScore/pull/11979)
-Articulation distance from stem <sup>[4](#articulation)</sup> | `propertyDistanceStem` | 1.80sp | 0.5sp | [#11979](https://github.com/musescore/MuseScore/pull/11979)
-Articulation distance from staff <sup>[4](#articulation)</sup> | `propertyDistance` | 1.00sp | 0.5sp | [#11979](https://github.com/musescore/MuseScore/pull/11979)
 Lyrics min. bottom margin | `lyricsMinBottomDistance` | 2.0sp | 1.5sp | [#13496](https://github.com/musescore/MuseScore/pull/13496)
 Bracket distance | `bracketDistance` | 0.1sp | 0.2sp | [#13496](https://github.com/musescore/MuseScore/pull/13496)
 Brace thickness | `akkoladeWidth` | 1.6sp | 1.5sp | [#13496](https://github.com/musescore/MuseScore/pull/13496)
@@ -30,6 +27,10 @@ Ledger line length | `ledgerLineLength` | 0.35sp | 0.33sp | [#13496](https://git
 Slurs/ties line thickness at end | `slurEndWidth` | 0.07sp | 0.05sp | [#13496](https://github.com/musescore/MuseScore/pull/13496)
 Let ring line thickness | `letRingLineWidth` | 0.15sp | 0.11sp | [#13496](https://github.com/musescore/MuseScore/pull/13496)
 Palm mute line thickness | `palmMuteLineWidth` | 0.15sp | 0.11sp | [#13496](https://github.com/musescore/MuseScore/pull/13496)
+
+Articulation distance from notehead <sup>[4](#articulation)</sup> | `propertyDistanceHead` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
+Articulation distance from stem <sup>[4](#articulation)</sup> | `propertyDistanceStem` | 1.80sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
+Articulation distance from staff <sup>[4](#articulation)</sup> | `propertyDistance` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
 
 <sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values have been reduced somewhat. When migrating a score from an older version, the appropriate calculations are made to give the same visual result.</sup>
 
@@ -67,9 +68,11 @@ Setting | XML Name | Default | Description | Reference PR
 | | `keysigNaturalDistance` | 0.4sp | Default gap between naturals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
 | | `useWideBeams` | false | If beams are 1-space apart instead of the default 0.75-spaces | [#9937](https://github.com/musescore/MuseScore/pull/9937)
 | | `snapCustomBeamsToGrid` | true | When positioning a beam manually, the beam will automatically snap to a quarter space grid | [#10130](https://github.com/musescore/MuseScore/pull/10130)
-| | `tremoloNoteSidePadding` | 1.25 | The amount of padding between a note and its tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
+| | `tremoloNoteSidePadding` | 1.25 | The amount of padding between a note and its tremolo (measuring from vertical centre of notehead to top/bottom of tremolo bounding box) | [#10131](https://github.com/musescore/MuseScore/pull/10131)
 | | `tremoloOutSidePadding` | 0.5 | The amount of padding between the tip of a stem and a tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
 | | `headerSlurTieDistance` | 1.0sp | Distance between the header and the start of a slur/tie/line | [#12451](https://github.com/musescore/MuseScore/pull/12451)
+| | `headerSlurTieDistance` | 1.0sp | Distance between the header and the start of a slur/tie/line | [#12451](https://github.com/musescore/MuseScore/pull/12451)
+| | `alwaysShowSquareBracketsWhenEmptyStavesAreHidden` | false | Always show thin square brackets even if only one spanned stave is shown on the system | [#13634](https://github.com/musescore/MuseScore/pull/13634)
 
 ## TODO
 Settings that probably should be added based on new layout work that is being done
