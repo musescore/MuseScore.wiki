@@ -1,5 +1,7 @@
 Here is a list of settings that are being added or changed for 4.0–this is going to be useful for the eventuality of having to convert from 3.6 scores to 4.0 ones.
 
+The following settings are always reset to the new defaults when migrating a score to 4.0: `bracketDistance`, `measureSpacing`, `propertyDistance`, `propertyDistanceHead`, `propertyDistanceStem`, `articulationDistance`.
+
 ## Settings with updated defaults
 
 Setting | XML Name | 3.6 Default | 4.0 Default | Reference PR
