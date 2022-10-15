@@ -9,7 +9,8 @@ Manual testing
 - [[Autobot overview]]
 - [[TestCases 1-10]]
 - [[Functional requirements]]
-- [[Accessibility Testing]]
+- [[Accessibility testing]]
+- [[Pull request testing]]
 
 Translation
 - [[Help translate MuseScore]]
