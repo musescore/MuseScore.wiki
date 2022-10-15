@@ -1,6 +1,6 @@
 # Welcome to the MuseScore Project
 
-This GitHub Wiki has up-to-date developer information about MuseScore.
+This GitHub Wiki has information for contributors of MuseScore.
 
 **_→ Please see the sidebar to the right of this page for a list of Wiki topics →_**<br>
 **_↓ On mobile the sidebar is displayed at the bottom of the page ↓_**
