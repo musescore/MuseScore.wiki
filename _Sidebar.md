@@ -11,6 +11,7 @@ Manual testing
 - [[TestCases 1-10]]
 - [[Functional requirements]]
 - [[Accessibility testing]]
+- [[Reporting bugs and issues]]
 
 Translation
 - [[Help translate MuseScore]]
