@@ -6,11 +6,11 @@
 
 Manual testing
 - [[Manual testing overview]]  
+- [[Downloading and running test builds]]
 - [[Autobot overview]]
 - [[TestCases 1-10]]
 - [[Functional requirements]]
 - [[Accessibility testing]]
-- [[Pull request testing]]
 
 Translation
 - [[Help translate MuseScore]]
