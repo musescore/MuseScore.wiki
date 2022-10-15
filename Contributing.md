@@ -1,8 +1,20 @@
-Welcome. We're really glad you're here! [MuseScore](https://musescore.org/) is exceptional software (yes, we're biased), created, updated and used by many.
+Welcome! We're glad that you would like to contribute to MuseScore. You can contribute in various ways:
 
-It has thorough, organized documentation that contains all the resources you’ll need to help keep MuseScore great. Here are a few highlights: 
+## Testing: reporting bugs and issues
+Please find instructions for downloading the latest test builds at [[Downloading and running test builds]].
+If you have found a bug or issue, please let us know! You can find the preferred way to do this at [[Reporting bugs and issues]].
 
-* Use the [code guidelines](https://github.com/musescore/MuseScore/wiki/CodeGuidelines) (they're _super_ important)
-* Check out the [Suggested Workflow](https://musescore.org/handbook/developers-handbook/finding-your-way-around/git-workflow) section to keep your branch up-to-date and create a Pull Request
+## Development: fixing bugs or building features
 
-* Don't forget to sign the [Contributor License Agreement](https://musescore.org/cla) if you want to submit code.
+If you would like to offer patches yourself, please fork and make pull requests! Some tips:
+- Check out the [suggested Git workflow](https://musescore.org/handbook/developers-handbook/finding-your-way-around/git-workflow) if you're new to the process of opening and amending pull requests
+- Find compilation instructions starting at [[Set up developer environment]]
+- Find some basic documentation about the code base starting at [[Architecture overview]]
+- Please follow the [code guidelines](https://github.com/musescore/MuseScore/wiki/CodeGuidelines)
+- Don't forget to sign the [Contributor License Agreement](https://musescore.org/cla) if you want to submit code.
+
+## Translation
+For information about helping to translate and localise MuseScore, please refer to [[Help translate MuseScore]].
+
+## Offering support to other users
+You are welcome to help answering questions from users at the [MuseScore.org forum](https://musescore.org/forum) and in the `#support` channel of our [Discord Server](https://discord.gg/HwHhXEbJ4r).
