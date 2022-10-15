@@ -1,0 +1,73 @@
+## Summary
+- [Downloading Nightly Builds]
+- [Downloading Builds from Pull Requests]
+- [Running test builds]
+
+## Downloading Nightly Builds
+[Downloading Nightly Builds]: #Downloading-Nightly-Builds
+
+Every night, a test build is created from the very latest development version of MuseScore. You can download these test builds from the following server: https://ftp.osuosl.org/pub/musescore-nightlies/.  
+<img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 05 37" src="https://user-images.githubusercontent.com/48658420/196005682-840b1c84-3a4a-4c94-b7f0-ac47e1e58183.png">
+
+Under "4.x (master)", click the "Nightly" link for your OS. (**Important:** don't use the "beta" link; currently, that only leads to a very outdated version.)
+
+This should bring you to a page like this:  
+<img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 06 04" src="https://user-images.githubusercontent.com/48658420/196005695-ea32bae2-5f0e-4854-a0d0-a0a2b84bd3a8.png">
+
+The builds are sorted by date; the newest one is at the top. You can also simply use the build called "Latest", which always points to the latest build.
+
+## Downloading Builds from Pull Requests
+[Downloading Builds from Pull Requests]: #Downloading-Builds-from-Pull-Requests
+
+New fixes and changes are offered through [Pull Requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests). This lets you to review and test the changes before they are promoted to the master branch. 
+
+When a developer opens or amends a Pull Request, a test build is created. In order to download this build, you need to be logged in with your GitHub account. Then do the following: 
+
+1. Navigate to the web page of the Pull Request. Here, we will use PR [#13774](https://github.com/musescore/MuseScore/pull/13774) as an example.
+
+2. Switch to the "Checks" tab at the top of the page:  
+    <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 31 31" src="https://user-images.githubusercontent.com/48658420/196006457-fe55087f-d6af-4f52-80a9-737043f31413.png">
+
+3. In the side bar, you should see among others:
+    - CI_MacOS MU4
+    - CI_Linux MU4
+    - CI_Windows MU4
+
+    Click the one corresponding to your OS. (Click on the name itself; _not_ on the little '>' icon in front of it.
+
+    Example for Windows:  
+    <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 37 09" src="https://user-images.githubusercontent.com/48658420/196006620-5f0e76c3-a6eb-41e4-aa8f-53e3e24acdc4.png">
+
+4. This should bring you to a page like this:  
+    <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 39 36" src="https://user-images.githubusercontent.com/48658420/196006681-109ac092-80fc-4000-8dc9-962bd2310bf5.png">
+
+5. At the bottom of this page, in the "Artifacts" section, you should find a download link to download the test build:  
+    <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 42 24" src="https://user-images.githubusercontent.com/48658420/196006803-6b93de22-633c-49f0-9ce6-83ed5330a93b.png">
+
+
+## Running Test Builds
+[Running Test Builds]: #Running-Test-Builds
+
+### macOS
+0. For Pull Request builds only: if the downloaded file is a .zip file, unpack it (for example using macOS's built-in Archive Utility). Otherwise, your browser has already unpacked it for you. Open the resulting folder.
+1. Open the .dmg file. You should see something like this:  
+    <img width="832" alt="Scherm­afbeelding 2022-10-15 om 22 48 35" src="https://user-images.githubusercontent.com/48658420/196006986-56f38d25-1062-4487-b9a2-40e85321326c.png">
+2. To keep your applications folder clean, it is recommended that you _don't_ drag the MuseScore icon to your Applications folder.
+3. Double-click the MuseScore icon to run the test build.
+
+For Pull Request builds, some additional effort is required. To save resources, these builds are namely not "notarized" by Apple, even though they are just as safe as other builds. This causes an error message like this:  
+<img width="341" alt="Scherm­afbeelding 2022-10-15 om 22 59 05" src="https://user-images.githubusercontent.com/48658420/196007330-c63dfb37-eb6b-47b3-8807-b783449b4926.png">  
+(Sorry for the Dutch screenshot)
+
+Click "Cancel". Then, right-click or <kbd>Control</kbd>+click the MuseScore icon, and chose "Open".  
+<img width="720" alt="Scherm­afbeelding 2022-10-15 om 23 00 31" src="https://user-images.githubusercontent.com/48658420/196007377-96ee221b-2b16-45a8-93b4-d4f6a3ec65e0.png">
+
+### Linux
+On Linux, the (unzipped) download is an AppImage. You can use it like any other AppImage.
+
+### Windows
+1. Extract the downloaded .zip file.
+2. This should result in a .7z file. Use the [7-Zip](https://www.7-zip.org) tool to extract this file.
+3. In the resulting folder, go to the `bin` subfolder, and double-click `MuseScore4.exe` to run it.
+
+Note: Nightly builds and builds from Pull Requests are not "installed", but you can simply run them. This helps to keep your computer clean, and to ensure that test builds don't interfere with stable builds.
