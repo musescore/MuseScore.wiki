@@ -51,16 +51,16 @@ When a developer opens or amends a Pull Request, a test build is created. In ord
 ### macOS
 0. For Pull Request builds only: if the downloaded file is a .zip file, unpack it (for example using macOS's built-in Archive Utility). Otherwise, your browser has already unpacked it for you. Open the resulting folder.
 1. Open the .dmg file. You should see something like this:  
-    <img width="832" alt="Scherm­afbeelding 2022-10-15 om 22 48 35" src="https://user-images.githubusercontent.com/48658420/196006986-56f38d25-1062-4487-b9a2-40e85321326c.png">
+    <img width="512" alt="Scherm­afbeelding 2022-10-15 om 22 48 35" src="https://user-images.githubusercontent.com/48658420/196006986-56f38d25-1062-4487-b9a2-40e85321326c.png">
 2. To keep your applications folder clean, it is recommended that you _don't_ drag the MuseScore icon to your Applications folder.
 3. Double-click the MuseScore icon to run the test build.
 
 For Pull Request builds, some additional effort is required. To save resources, these builds are namely not "notarized" by Apple, even though they are just as safe as other builds. This causes an error message like this:  
-<img width="341" alt="Scherm­afbeelding 2022-10-15 om 22 59 05" src="https://user-images.githubusercontent.com/48658420/196007330-c63dfb37-eb6b-47b3-8807-b783449b4926.png">  
+<img width="256" alt="Scherm­afbeelding 2022-10-15 om 22 59 05" src="https://user-images.githubusercontent.com/48658420/196007330-c63dfb37-eb6b-47b3-8807-b783449b4926.png">  
 (Sorry for the Dutch screenshot)
 
 Click "Cancel". Then, right-click or <kbd>Control</kbd>+click the MuseScore icon, and chose "Open".  
-<img width="720" alt="Scherm­afbeelding 2022-10-15 om 23 00 31" src="https://user-images.githubusercontent.com/48658420/196007377-96ee221b-2b16-45a8-93b4-d4f6a3ec65e0.png">
+<img width="500" alt="Scherm­afbeelding 2022-10-15 om 23 00 31" src="https://user-images.githubusercontent.com/48658420/196007377-96ee221b-2b16-45a8-93b4-d4f6a3ec65e0.png">
 
 ### Linux
 On Linux, the (unzipped) download is an AppImage. You can use it like any other AppImage.
