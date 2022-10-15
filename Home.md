@@ -10,6 +10,8 @@ This GitHub Wiki has up-to-date developer information about MuseScore.
     or at https://github.com/musescore/MuseScore/wiki
 -->
 
+---
+
 Occasionally, you may need to refer to our older documentation over on [MuseScore.org](https://musescore.org/). This includes the [Developers' handbook](https://musescore.org/en/handbook/developers-handbook), which is at some points slightly outdated, but which may still contain useful tips, including:
 - [Extensive per-platform instructions](https://musescore.org/en/handbook/developers-handbook/compilation) about building the [3.x branch](https://github.com/musescore/MuseScore/tree/3.x), which may also help you in case of trouble building the master branch
 - A suggested [Git Workflow](https://musescore.org/en/handbook/developers-handbook/finding-your-way-around/git-workflow)
