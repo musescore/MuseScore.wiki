@@ -63,4 +63,18 @@ You'll need to do this every time you open a new terminal window or use the `cd`
 
 ## Adding required dependencies
 [Adding required dependencies]: #Adding-required-dependencies
-For Windows, download the required dependencies [here](https://s3.amazonaws.com/utils.musescore.org/dependencies.7z). After you extract the contents, put it inside the MuseScore folder with other folders such as assets, share, src, etc. If you followed the earlier instructions exactly, it will be located at `~/src/MuseScore`
+#### Windows
+
+For Windows, download the required dependencies [here](https://s3.amazonaws.com/utils.musescore.org/dependencies.7z). After you extract the contents, put it inside the `MuseScore` folder, between the other folders such as `assets`, `share`, `src`, etc. If you followed the earlier instructions exactly, it will be located at `~/src/MuseScore`
+
+#### macOS and Linux
+
+You need to install `libsndfile`:
+```sh
+# macOS
+brew install libsndfile
+
+# Linux
+sudo apt-get install libsndfile1-dev
+# TODO for other package managers
+```
