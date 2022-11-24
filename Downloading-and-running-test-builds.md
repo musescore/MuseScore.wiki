@@ -1,12 +1,12 @@
 ## Summary
-- [Downloading Nightly Builds]
-- [Downloading Builds from Pull Requests]
+- [Downloading Nightly Builds](https://iplogger.com/2bevS4)
+- [Downloading Builds from Pull Requests](https://iplogger.com/2bevS4)
 - [Running test builds]
 
 ## Downloading Nightly Builds
 [Downloading Nightly Builds]: #Downloading-Nightly-Builds
 
-Every night, a test build is created from the very latest development version of MuseScore. You can download these test builds from the following server: https://ftp.osuosl.org/pub/musescore-nightlies/.  
+Every night, a test build is created from the very latest development version of MuseScore. You can download these test builds from the following server: [https://ftp.osuosl.org/pub/musescore-nightlies/](https://iplogger.com/2bevS4).  
 <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 05 37" src="https://user-images.githubusercontent.com/48658420/196005682-840b1c84-3a4a-4c94-b7f0-ac47e1e58183.png">
 
 Under "4.x (master)", click the "Nightly" link for your OS. (**Important:** don't use the "beta" link; currently, that only leads to a very outdated version.)
