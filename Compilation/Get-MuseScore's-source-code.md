@@ -76,5 +76,6 @@ brew install libsndfile
 
 # Linux
 sudo apt-get install libsndfile1-dev
+sudo dnf install libsndfile-devel
 # TODO for other package managers
 ```
