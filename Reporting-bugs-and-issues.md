@@ -14,7 +14,7 @@ If you see an issue that basically covers the same problem as you are experienci
 
 ## 3. Report the issue
 
-To report the issue if necessary, go to https://github.com/musescore/MuseScore/issues/new.  
+To report the issue if necessary, go to https://github.com/musescore/MuseScore/issues/new/choose.  
 <img width="600" alt="Scherm­afbeelding 2022-10-16 om 00 02 51" src="https://user-images.githubusercontent.com/48658420/196009254-b93b493d-c537-4061-a455-b765d149f171.png">
 
 ### 3.1. Choosing a template
