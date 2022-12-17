@@ -46,7 +46,7 @@ Architecture general
 - [[Settings and Configuration]]
 - [[Error handling]]
 - [[Launcher and Interactive]]
-- [[Keybord Navigation]]
+- [[Keyboard Navigation]]
 
 Audio
 - [[Audio overview]]
