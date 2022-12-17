@@ -103,7 +103,7 @@ __Linux__
 ```Bash
 sudo apt install cmake git
 sudo dnf install cmake git
-sudo pacmac -S cmake git
+sudo pacman -S cmake git
 ```
 
 Older distributions may not provide a recent enough version of CMake. Check near the top of MuseScore's CMakeLists.txt for the [minimum required version](https://github.com/musescore/MuseScore/blob/master/CMakeLists.txt#L21), then run:
