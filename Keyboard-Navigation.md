@@ -1,4 +1,4 @@
-# Keybord Navigation
+# Keyboard Navigation
 
 General Keyboard accessibility rule  
 All functionality should be accessible via the keyboard
