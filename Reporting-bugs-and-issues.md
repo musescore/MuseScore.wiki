@@ -29,6 +29,7 @@ To report the issue if necessary, go to https://github.com/musescore/MuseScore/i
 - If you have the possibility, please add screen shots and videos.
     - On macOS, a screenshot or recording can be made using the built-in tools. Press <kbd>Command</kbd><kbd>Shift</kbd><kbd>5</kbd> to activate it.
     - On Windows, a tool like Greenshot can help; there are plenty of tools on the internet.
+- When attaching a vide, please make sure that there is an empty line above and below the link to the video. This way, GitHub will render the video inline, instead of that the reader needs to click the link to see the video (which doesn't work well in the Safari browser).
 - It may be helpful for developers to include full information about which version of MuseScore you are using; go to Help > About MuseScore… (macOS: MuseScore > About MuseScore…) to open the "About MuseScore" dialog, and click the clipboard icon next to "Revision" to copy all information we might need to your clipboard. Paste it in the description of the issue.
 - If the issue occurs in a specific score, please upload the score itself, not only a pdf or image.
     - GitHub does not allow uploading mscz files directly; in order to upload one, you must either pack it in a zip file, or simply rename it and change `.mscz` to `.zip`. A mscz file is namely in fact just a special zip file.
