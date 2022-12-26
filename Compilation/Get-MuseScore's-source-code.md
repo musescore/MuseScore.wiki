@@ -74,7 +74,7 @@ You need to install `libsndfile`:
 # macOS
 brew install libsndfile
 
-# Linux
+# Linux (one of these, as appropriate for your OS)
 sudo apt-get install libsndfile1-dev
 sudo dnf install libsndfile-devel
 sudo pacman -S libsndfile
