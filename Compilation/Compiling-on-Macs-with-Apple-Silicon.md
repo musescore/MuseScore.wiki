@@ -4,9 +4,19 @@ It is not yet possible to create a native Apple Silicon (ARM) build, mainly beca
 
 The safest way to start with is then to create a dedicated I386 arch shell as follow :
 
-## Create a dedicated Iterm2 i386 shell 
+## Create a dedicated Iterm2
 
-At least on osx 13 duplicating the Apple terminal and make it rue in i386 mode is not supported ; so we will 
+At least on osx 13 duplicating the Apple terminal and make it rue in i386 mode is not supported ; so I suggest here to download  [Iterm2](https://iterm2.com) i386 shell(or any other supporting running in I386 arch mode) 
+
+1. Next, using Finder navigate to Application and Locate Iterm App 
+2. Right click on it and chose duplicate.
+3. Rename the duplicated Iterm to 'Item Rosetta' 
+4. Right click again on it and choose 'Get info' 
+5. Inside the info panel check 'Open using Rosetta'
+
+You're done here I just suggest to Put this new rosetta term on your navigation bar close to your standard term.
+Click on it to open a new term and enter 'arch' command => it should display I386  
+
 
 ## Installing dependencies
 
