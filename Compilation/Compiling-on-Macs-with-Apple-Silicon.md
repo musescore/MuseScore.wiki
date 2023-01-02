@@ -38,6 +38,11 @@ IMPORTANT : **all commands bellow should be executed in Rosetta Iterm**
 
 This way the linker will be happy having pkg-config and libsndfile in i386 mode and having other brew command running in i386 mode would not be a problem compared to the the mess of managing brew multiple modes ( NB : you will only need arm brew if you are also having other development library requesting link in arm )   
 
+Install Qt in the same way as described here: [[Install Qt and Qt Creator]].
+
+You can now ignore the next paragraphs and jump directly to 'compiling MuseScore'
+IMPORTANT : **YOU SHOULD RUN ALL FOLLOWING MuseScore build command in the Rosetta Iterm as well **
+
 ## Installing dependencies dual brew mode (DISCOURAGED WAY)
 
 ### Build tools
