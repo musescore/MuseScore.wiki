@@ -17,6 +17,8 @@ At least on osx 13 duplicating the Apple terminal and make it rue in i386 mode i
 You're done here I just suggest to Put this new rosetta term on your navigation bar close to your standard term.
 Click on it to open a new term and enter 'arch' command => it should display I386 (entéring 'arch' command on your standard M1 term would show : Arm64 
 
+This will provide you a safe isolâtes I386 term sandbox on your M1 machine which mal be used for other I386 project as well
+
 All our commands starting from now will be entered in the Rosetta Iterm 
 
 ## Brew dual mode 
