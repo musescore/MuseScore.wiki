@@ -15,10 +15,30 @@ At least on osx 13 duplicating the Apple terminal and make it rue in i386 mode i
 5. Inside the info panel check 'Open using Rosetta'
 
 You're done here I just suggest to Put this new rosetta term on your navigation bar close to your standard term.
-Click on it to open a new term and enter 'arch' command => it should display I386  
+Click on it to open a new term and enter 'arch' command => it should display I386 (entéring 'arch' command on your standard M1 term would show : Arm64 
 
+All our commands starting from now will be entered in the Rosetta Iterm 
 
-## Installing dependencies
+## Brew dual mode 
+
+Unless you really need it and deeply know what you're doing I advise you not to have dual (are/I386 brew system installed At a given time you will do a mistake which will leed you to a corrupted instable brew system).
+if you already have an arm brew installed (arm brew is installed in /opt directory) just dump it and uninstall it.
+Then in the **Rosetta Iterm** install and I386 brew and restore your packages in it( i386 new will install package in /usr/local)
+ 
+## Installing all dependencies I386 brew mode
+
+IMPORTANT : **all commands bellow should be executed in Rosetta Iterm**
+
+1.  Install HomeBrew in I386 mode in rosetta Iterm :
+    ```zsh
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+2.  Install requested dependencies :
+    brew install cmake ninja git pkg-config libsndfile
+
+This way the linker will be happy having pkg-config and libsndfile in i386 mode and having other brew command running in i386 mode would not be a problem compared to the the mess of managing brew multiple modes ( NB : you will only need arm brew if you are also having other development library requesting link in arm )   
+
+## Installing dependencies dual brew mode (DISCOURAGED WAY)
 
 ### Build tools
 Build tools like CMake, Ninja and Git can be installed in ARM mode.
