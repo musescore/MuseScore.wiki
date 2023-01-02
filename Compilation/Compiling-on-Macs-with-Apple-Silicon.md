@@ -43,6 +43,7 @@ Install Qt in the same way as described here: [[Install Qt and Qt Creator]].
 ## Compiling MuseScore
 
 Now that we have these things installed, we can start building MuseScore. 
+
 IMPORTANT : **YOU SHOULD RUN ALL FOLLOWING MuseScore build command in the Rosetta Iterm as well**
 
 ```zsh
