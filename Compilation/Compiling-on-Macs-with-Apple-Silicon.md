@@ -41,6 +41,7 @@ This way the linker will be happy having pkg-config and libsndfile in i386 mode 
 Install Qt in the same way as described here: [[Install Qt and Qt Creator]].
 
 You can now ignore the next paragraphs and jump directly to 'compiling MuseScore'
+
 IMPORTANT : **YOU SHOULD RUN ALL FOLLOWING MuseScore build command in the Rosetta Iterm as well **
 
 ## Installing dependencies dual brew mode (DISCOURAGED WAY)
