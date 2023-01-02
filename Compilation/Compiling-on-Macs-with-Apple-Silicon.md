@@ -2,6 +2,12 @@
 
 It is not yet possible to create a native Apple Silicon (ARM) build, mainly because Qt 5.15 (which we are using) does not support ARM yet. Therefore, you need to build in Intel mode, and then run under Rosetta 2. 
 
+The safest way to start with is then to create a dedicated I386 arch shell as follow :
+
+## Create a dedicated Iterm2 i386 shell 
+
+At least on osx 13 duplicating the Apple terminal and make it rue in i386 mode is not supported ; so we will 
+
 ## Installing dependencies
 
 ### Build tools
