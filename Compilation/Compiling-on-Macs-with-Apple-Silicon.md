@@ -1,12 +1,12 @@
 It is not yet possible to create a native Apple Silicon (ARM) build, mainly because Qt 5.15 (which we are using) does not support ARM yet. Therefore, you will need to build in Intel mode (I386) and run under Rosetta 2. 
 
-There are two ways of doing this. The first is to install a seperate terminal called "Item2", which we would configure to run in I386 mode to install packages with `brew`. This method is arguably safer, and probably the way to go if you don't have any other dev environments requiring Homebrew packages anyways. However, it does require installing a separate terminal. If you already have Homebrew set up using ARM and you know what you're doing, you might perfer run Homebrew in "dual" mode, meaning that you will have packages installed for both the I386 *and* ARM architecture. This option would forego installing a seperate terminal, though may make it easier to make mistakes going between the two arcitectures.
+There are two ways of doing this. The first is to install a separate terminal called "Item2", which we would configure to run in I386 mode to install packages with `brew`. This method is arguably safer and probably the way to go if you don't have any other dev environments requiring Homebrew packages. However, it does require installing a separate terminal. If you already have Homebrew set up using ARM and know what you're doing, you might prefer to run Homebrew in "dual" mode, meaning that you will have packages installed for both the I386 *and* ARM architecture. This option would forego installing a separate terminal, though may make it easier to make mistakes going between the two architectures.
 
 You can check whether you have ARM brew installed by looking in the `/opt` directory; it will be installed there. I386 brew would be installed in the `/usr/local` directory.
 
 ## Method 1: Creating a Dedicated Iterm2
 
-The first thing you'll want to do is dump (you can use `brew list` to list all of the installed packages) and [uninstall](https://github.com/homebrew/install#uninstall-homebrew) your ARM brew, if you have it. Of course, you should make sure you aren't using any of these packages for another dev environment. If so, you may want to check out [Method 2: Brew Dual Mode](##Method 2: Brew Dual Mode).
+The first thing you'll want to do is dump (you can use `brew list` to list all of the installed packages) and [uninstall](https://github.com/homebrew/install#uninstall-homebrew) your ARM brew if you have it. Of course, you should ensure you aren't using any of these packages for another dev environment. If so, you may want to check out [Method 2: Brew Dual Mode](##Method-2:-Brew-Dual-Mode).
 
 Then, use these instructions for installing Iterm2:
 
@@ -18,7 +18,7 @@ Then, use these instructions for installing Iterm2:
 
 Now when you open this terminal and enter `arch`, it should display `i386` (entering `arch` on your standard M1 terminal would show `arm64`). 
 
-This will provide you with a safe I386 sandbox on your M1 machine, which may also be used for other I386 projects.
+This will provide a safe I386 sandbox on your M1 machine, which may also be used for other I386 projects.
 
 All the following commands for this method will be entered in the Rosetta Iterm2 you created.
 
