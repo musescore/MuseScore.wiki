@@ -1,52 +1,48 @@
-## Building in "Intel" mode
+It is not yet possible to create a native Apple Silicon (ARM) build, mainly because Qt 5.15 (which we are using) does not support ARM yet. Therefore, you will need to build in Intel mode (I386) and run under Rosetta 2. 
 
-It is not yet possible to create a native Apple Silicon (ARM) build, mainly because Qt 5.15 (which we are using) does not support ARM yet. Therefore, you need to build in Intel mode, and then run under Rosetta 2. 
+There are two ways of doing this. The first is to install a seperate terminal called "Item2", which we would configure to run in I386 mode to install packages with `brew`. This method is arguably safer, and probably the way to go if you don't have any other dev environments requiring Homebrew packages anyways. However, it does require installing a separate terminal. If you already have Homebrew set up using ARM and you know what you're doing, you might perfer run Homebrew in "dual" mode, meaning that you will have packages installed for both the I386 *and* ARM architecture. This option would forego installing a seperate terminal, though may make it easier to make mistakes going between the two arcitectures.
 
-The safest way to start with is then to create a dedicated I386 arch shell as follow :
+You can check whether you have ARM brew installed by looking in the `/opt` directory; it will be installed there. I386 brew would be installed in the `/usr/local` directory.
 
-## Create a dedicated Iterm2
+## Method 1: Creating a Dedicated Iterm2
 
-At least on osx 13 duplicating the Apple terminal and make it rue in i386 mode is not supported ; so I suggest here to download  [Iterm2](https://iterm2.com) i386 shell(or any other supporting running in I386 arch mode) 
+The first thing you'll want to do is dump (you can use `brew list` to list all of the installed packages) and [uninstall](https://github.com/homebrew/install#uninstall-homebrew) your ARM brew, if you have it. Of course, you should make sure you aren't using any of these packages for another dev environment. If so, you may want to check out [Method 2: Brew Dual Mode](##Method 2: Brew Dual Mode).
 
-1. Next, using Finder navigate to Application and Locate Iterm App 
-2. Right click on it and chose duplicate.
-3. Rename the duplicated Iterm to 'Item Rosetta' 
-4. Right click again on it and choose 'Get info' 
-5. Inside the info panel check 'Open using Rosetta'
+Then, use these instructions for installing Iterm2:
 
-You're done here I just suggest to Put this new rosetta term on your navigation bar close to your standard term.
-Click on it to open a new term and enter 'arch' command => it should display I386 (entéring 'arch' command on your standard M1 term would show : Arm64 
+1. Download [Iterm2](https://iterm2.com) I386 shell (or any other supporting running in I386 arch mode)
+2. Unzip and move Iterm2 to your Applications folder
+3. Duplicate Iterm2, and name the duplicated item "Iterm2 Rosetta"
+4. Right-click on it, and choose "Get info"
+5. Inside the info panel, check "Open using Rosetta"
 
-This will provide you a safe isolâtes I386 term sandbox on your M1 machine which mal be used for other I386 project as well
+Now when you open this terminal and enter `arch`, it should display `i386` (entering `arch` on your standard M1 terminal would show `arm64`). 
 
-All our commands starting from now will be entered in the Rosetta Iterm 
+This will provide you with a safe I386 sandbox on your M1 machine, which may also be used for other I386 projects.
 
-## Brew dual mode 
+All the following commands for this method will be entered in the Rosetta Iterm2 you created.
 
-Unless you really need it and deeply know what you're doing I advise you not to have dual (are/I386 brew system installed At a given time you will do a mistake which will leed you to a corrupted instable brew system).
-if you already have an arm brew installed (arm brew is installed in /opt directory) just dump it and uninstall it.
-Then in the **Rosetta Iterm** install and I386 brew and restore your packages in it( i386 new will install package in /usr/local)
- 
-## Installing all dependencies I386 brew mode
+### Installing Dependencies in I386 Brew Mode
 
-IMPORTANT : **all commands bellow should be executed in Rosetta Iterm**
-
-1.  Install HomeBrew in I386 mode in rosetta Iterm :
+1.  Install Homebrew in I386 mode in Rosetta Iterm2 (if you haven't already):
     ```zsh
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-2.  Install requested dependencies :
+2.  Install required dependencies:
+    ```zsh
     brew install cmake ninja git pkg-config libsndfile
 
-This way the linker will be happy having pkg-config and libsndfile in i386 mode and having other brew command running in i386 mode would not be a problem compared to the the mess of managing brew multiple modes ( NB : you will only need arm brew if you are also having other development library requesting link in arm )   
+This way, the linker will be happy having `pkg-config` and `libsndfile` in I386 mode, and having other brew commands running in I386 mode will not be a problem compared to the mess of managing multiple brew modes (you will only need ARM brew if you have other development libraries requesting link in ARM).
 
-Install Qt in the same way as described here: [[Install Qt and Qt Creator]].
+At this point, you may choose to install the packages you dumped from your ARM brew.
 
-## Compiling MuseScore
+Install Qt as described here: [[Install Qt and Qt Creator]].
+
+### Compiling MuseScore
 
 Now that we have these things installed, we can start building MuseScore. 
 
-IMPORTANT : **YOU SHOULD RUN ALL FOLLOWING MuseScore build command in the Rosetta Iterm as well**
+IMPORTANT: **you should run all of the following MuseScore build commands in the Rosetta Iterm2 as well**
 
 ```zsh
 # Inside the MuseScore source code directory:
@@ -55,32 +51,38 @@ PATH=$PATH_TO_QT:/usr/local/bin:$PATH ./build.cmake
 ```
 Note that the body of this command is just `./build.cmake`. For information about this script, see [[Compile on the command line]].
 
-The rest of the command makes sure that the $PATH variable is set correctly. When cmake searches for a package, it will look in the directories mentioned in $PATH one by one. 
+The rest of the command ensures that the \$PATH variable is set correctly. When CMake searches for a package, it will look in the directories mentioned in \$PATH one by one. 
 So when it looks for Qt, it will first look in the first directory, where it will immediately find Qt, because the first directory was the Qt directory. 
-When it then looks for pkg-config and libsndfile, it won't find them in the first directory (that was the Qt directory), but it will find them in the second directory, which is where HomeBrew installed them.
-When it would look for, for example, Ninja, it won't find it in the first two directories, but then it will look in /opt/homebrew/bin, and there it will be found.
+When it then looks for `pkg-config` and `libsndfile`, it won't find them in the first directory (that was the Qt directory), but it will find them in the second directory, which is where HomeBrew installed them.
+When it looks for, for example, Ninja, it won't find it in the first two directories, but then it will look in `/opt/homebrew/bin`, and there it will be found.
 
-You probably don't want to specify those PATHs every time you run the script. As described on the page about build.cmake, you can also specify these things in a `build_overrides.cmake` file:
+You probably don't want to specify those PATHs every time you run the script. As described on the page about `build.cmake`, you can also specify these things in a `build_overrides.cmake` file:
 ```cmake
 set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/clang_64") # or wherever Qt is located; note that we are not adding "/bin" to the path
 set(ENV{PATH} "/usr/local/bin:$ENV{PATH}")
 ```
-## Qt Creator
-After performing these steps, you should also be able to compile MuseScore in Qt Creator, following these instructions: [[Compile in Qt Creator]].
+### Qt Creator
 
-Complementary instruction for M1 MAC : 
+After performing these steps, you should also be able to compile MuseScore in Qt Creator using these instructions: [[Compile in Qt Creator]].
 
-Normally if you build MuseScore from terminal you should be able to open the project in Qt creator following above instructions.
-You way need to add following Environment variables in QT Creator MuseScore Project Environment 
+Complementary instructions for M1 Macs: 
 
-```cmake
-DYLD_FRAMEWORK_PATH {HOME}/Qt/5.15.2/clang_64/lib") # or wherever Qt is located; note that we are not adding "/lib" to the path
-DYLD_LIBRARY_PATH {HOME}/Qt/5.15.2/clang_64/lib") # or wherever Qt is located; note that we are not adding "/lib" to the path
-```
-Ensure also that 'add build library search path to DYLD_LIBRARY_PATH and DYLD_FRAMEWORK_PATH' is checker in project run config panel
-This is important for dynamic library loading at runtime
+Normally if you build MuseScore from the terminal, you should be able to open the project in Qt creator following the above instructions.
+You may need to add a couple of environment variables in QT Creator:
 
-## Installing dependencies dual brew mode (DISCOURAGED WAY)
+1. Navigate to the Project view
+2. Under "Project Settings", click "Environment"
+3. Use the "Add" Button to add the following environment variables. If Qt is installed somewhere differently for you, make sure to change these entries to the proper location. Note that we are not adding `/lib` to the path.
+
+`DYLD_FRAMEWORK_PATH` => `{HOME}/Qt/5.15.2/clang_64/lib`
+
+`DYLD_LIBRARY_PATH` => `{HOME}/Qt/5.15.2/clang_64/lib`
+
+Ensure that the two environment variables we just set show up in "Environment" under "Run Settings". If not, ensure it is set to "Build Environment". This is important for dynamic library loading at runtime.
+
+At this point, you should be done! Go ahead and run in debug mode and see if there are any errors.
+
+## Method 2: Brew Dual Mode
 
 ### Build tools
 Build tools like CMake, Ninja and Git can be installed in ARM mode.
@@ -89,7 +91,7 @@ Build tools like CMake, Ninja and Git can be installed in ARM mode.
     ```zsh
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     ```
-Follow the instructions that appear after running this command.
+    Follow the instructions that appear after running this command.
 
 2.  Install CMake, Ninja and Git:
     ```zsh
@@ -97,22 +99,22 @@ Follow the instructions that appear after running this command.
     ```
 
 ### Packages
-Install Qt in the same way as described here: [[Install Qt and Qt Creator]].
+Install Qt as described here: [[Install Qt and Qt Creator]].
 
-MuseScore depends on a package called `SndFile`. Because you are building MuseScore in x86_64 mode, you need to install this package in that mode too, otherwise, it will cause linker errors. You can use `arch -x86_64 command` to run `command` in x86_64 mode. This should ask you to install Rosetta 2 if you haven't done that yet. 
+MuseScore depends on a package called `SndFile`. Because you are building MuseScore in x86_64 mode, you must also install this package in that mode. Otherwise, it will cause linker errors. You can use `arch -x86_64 command` to run `command` in x86_64 mode. This should ask you to install Rosetta 2 if you haven't done that yet. 
 
-HomeBrew behaves differently in x86_64 mode. In ARM mode, it puts its packages in `/opt/homebrew/bin`. In x86_64 mode, it puts packages in `/usr/local/bin`. If you installed HomeBrew correctly, `/opt/homebrew/bin` should appear in the `$PATH` variable _before_ `/usr/local/bin`. This means that your shell will first look in `/opt/homebrew/bin` when searching for the `brew` command or any packages installed by it, so by default the ARM version will be used. If you want to use the x86_64 version instead, you need to prepend `/usr/local/bin` to the $PATH variable. You can do that by prepending `PATH=/usr/local/bin:$PATH ` to a command (or by running `export PATH=/usr/local/bin:$PATH`, but that will affect all future commands you run in that shell). Note the use of colons here (`:`) instead of semicolons.
+Homebrew behaves differently in x86_64 mode. In ARM mode, it puts its packages in `/opt/homebrew/bin`. In x86_64 mode, it puts packages in `/usr/local/bin`. If you installed Homebrew correctly, `/opt/homebrew/bin` should appear in the `$PATH` variable _before_ `/usr/local/bin`. This means that your shell will first look in `/opt/homebrew/bin` when searching for the `brew` command or any packages installed so that the ARM version will be used by default. If you want to use the x86_64 version instead, you must prepend `/usr/local/bin` to the $PATH variable. You can do that by prepending `PATH=/usr/local/bin:$PATH` to a command (or by running `export PATH=/usr/local/bin:$PATH`, but that will affect all future commands you run in that shell). Note the use of colons here (`:`) instead of semicolons.
 
 1.  Install HomeBrew in x86_64 mode:
     ```zsh
     arch -x86_64 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     ```
-2.  Install pkg-config and libsndfile in x86_64 mode:
+2.  Install `pkg-config` and `libsndfile` in x86_64 mode:
     ```zsh
     PATH=/usr/local/bin:$PATH arch -x86_64 brew install pkg-config libsndfile
     ```
 
-## Compiling MuseScore
+### Compiling MuseScore
 
 Now that we have these things installed, we can start building MuseScore. 
 ```zsh
@@ -120,17 +122,17 @@ Now that we have these things installed, we can start building MuseScore.
 PATH_TO_QT=~/Qt/5.15.2/clang_64/bin # This is the default location, but it might be different for you
 PATH=$PATH_TO_QT:/usr/local/bin:$PATH ./build.cmake
 ```
-Note that the body of this command is just `./build.cmake`. For information about this script, see [[Compile on the command line]].
+Note that the body of this command is just `./build.cmake`. See [[Compile on the command line]] for information about this script.
 
-The rest of the command makes sure that the $PATH variable is set correctly. When cmake searches for a package, it will look in the directories mentioned in $PATH one by one. 
+The rest of the command ensures that the \$PATH variable is set correctly. When CMake searches for a package, it will look in the directories mentioned in \$PATH one by one. 
 So when it looks for Qt, it will first look in the first directory, where it will immediately find Qt, because the first directory was the Qt directory. 
-When it then looks for pkg-config and libsndfile, it won't find them in the first directory (that was the Qt directory), but it will find them in the second directory, which is where HomeBrew installed them.
-When it would look for, for example, Ninja, it won't find it in the first two directories, but then it will look in /opt/homebrew/bin, and there it will be found.
+When it then looks for `pkg-config` and `libsndfile`, it won't find them in the first directory (that was the Qt directory), but it will find them in the second directory, which is where HomeBrew installed them.
+When it looks for, for example, Ninja, it won't find it in the first two directories, but then it will look in `/opt/homebrew/bin`, and there it will be found.
 
-You probably don't want to specify those PATHs every time you run the script. As described on the page about build.cmake, you can also specify these things in a `build_overrides.cmake` file:
+You probably don't want to specify those PATHs every time you run the script. As described on the page about `build.cmake`, you can also specify these things in a `build_overrides.cmake` file:
 ```cmake
 set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/clang_64") # or wherever Qt is located; note that we are not adding "/bin" to the path
 set(ENV{PATH} "/usr/local/bin:$ENV{PATH}")
 ```
-## Qt Creator
-After performing these steps, you should also be able to compile MuseScore in Qt Creator, following these instructions: [[Compile in Qt Creator]].
+### Qt Creator
+After performing these steps, you should be able to compile MuseScore in Qt Creator, following these instructions: [[Compile in Qt Creator]].
