@@ -2,13 +2,25 @@
 
 ## Root
 
-- **assets:** Graphical assets, use them if you need a MuseScore icon. For logo, color, etc., see https://musescore.org/en/about/logos-and-graphics.
+- **.github:** Issue templates and github workflows.
+
+- **.tx:** Transifex configuration files.
+
+- **.vscode:** Configuration jsons for editing in Visual Studio Code.
+
+<!-- Deprecated entry: - **assets:** Graphical assets, use them if you need a MuseScore icon. For logo, color, etc., see https://musescore.org/en/about/logos-and-graphics.-->
 
 - **build:** Tools, scripts, and resources files for a build.
 
 - **demos:** A few MuseScore files to demonstrate what can be done.
 
-- **fonts:** Contains fontforge source (sfd) + ttf/otf fonts. 
+- **doc:** Markdown files containing useful information for making plugins, tick lengths, etc. 
+
+- **fonts:** Contains fontforge source (sfd) + ttf/otf fonts.
+
+- **hooks:** Scripts for installation, pre-commit processing, and uninstallation. 
+
+- **mtest:** Unit test suite, including a very detailed README that discusses setup and process.
 
 - **share:** Files moved to /usr/share/... on install.
 
