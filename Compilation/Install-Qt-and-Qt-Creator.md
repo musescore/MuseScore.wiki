@@ -135,6 +135,28 @@ The tool should show up in a search for "Maintenance Tool" on Linux or macOS. On
 
 Using a package manager may seem quicker and easier than using the online installer, but most package managers don't allow you to pick the version of the things you install, so it's pot-luck whether it gives you the right one.
 
+### Debian-based systems
+
+If your repository has Qt 5.15 or later, install Qt by (as root):
+
+```
+apt install qtbase5-dev qttools5-dev qttools5-dev-tools qtwebengine5-dev \
+qtscript5-dev libqt5xmlpatterns5-dev libqt5svg5-dev libqt5webkit5-dev \
+qtbase5-private-dev libqt5x11extras5-dev qtdeclarative5-dev qtquickcontrols2-5-dev \
+qml-module-qtquick-controls2 qml-module-qtquick-window2 qml-module-qtquick2 \
+qml-module-qtgraphicaleffects qml-module-qtqml-models2 libqt5quicktemplates2-dev \
+qtquickcontrols2-5-dev libqt5x11extras5 libqt5x11extras5-dev libqt5networkauth5 \
+libqt5networkauth5-dev qtbase5-private-dev
+```
+
+To run MuseScore, you will also need (as root):
+
+```
+apt install qml-module-qtquick-dialogs qml-module-qtquick-controls \
+qml-module-qtquick-layouts
+qml-module-qtquick-window2
+```
+
 TODO: Add commands for each package manager. Also give the `info` command for each package manager so that users can see which version would be installed before actually installing it.
 
 ## Fixing the "Qt not found" CMake error
