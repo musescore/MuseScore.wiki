@@ -157,7 +157,7 @@ qml-module-qtquick-layouts
 qml-module-qtquick-window2
 ```
 
-TODO: Add commands for each package manager. Also give the `info` command for each package manager so that users can see which version would be installed before actually installing it.
+TODO: Cover also other distributions which uses different package manager systems. Also give the `info` command for each package manager so that users can see which version would be installed before actually installing it.
 
 ## Fixing the "Qt not found" CMake error
 [Fixing the "Qt not found" CMake error]: #Fixing-the-Qt-not-found-CMake-error
