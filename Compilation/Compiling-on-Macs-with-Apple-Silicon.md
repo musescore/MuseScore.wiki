@@ -54,7 +54,7 @@ Now that we have these things installed, we can start building MuseScore.
 PATH_TO_QT=~/Qt/5.15.2/clang_64/bin # This is the default location, but it might be different for you
 PATH=$PATH_TO_QT:/usr/local/bin:$PATH ./build.cmake
 ```
-Note that the body of this command is just `./build.cmake`. See [[Compile on the command line]] for information about this script. 
+Note that the body of the second command is just `./build.cmake`. See [[Compile on the command line]] for information about this script. 
 
 The `PATH=$PATH_TO_QT:/usr/local/bin:$PATH` prefix of the command ensures that the \$PATH variable is set correctly. When CMake searches for a package, it will look in the directories mentioned in \$PATH one by one. 
 So when it looks for Qt, it will first look in the first directory, where it will immediately find Qt, because the first directory was the Qt directory. 
@@ -115,7 +115,7 @@ Important: the following commands need to be run in the Rosetta Iterm2 as well.
 PATH_TO_QT=~/Qt/5.15.2/clang_64/bin # This is the default location, but it might be different for you
 PATH=$PATH_TO_QT:/usr/local/bin:$PATH ./build.cmake
 ```
-Note that the body of this command is just `./build.cmake`. See [[Compile on the command line]] for information about this script. 
+Note that the body of the second command is just `./build.cmake`. See [[Compile on the command line]] for information about this script. 
 
 The `PATH=$PATH_TO_QT:/usr/local/bin:$PATH` prefix of the command ensures that the \$PATH variable is set correctly. When CMake searches for a package, it will look in the directories mentioned in \$PATH one by one. 
 So when it looks for Qt, it will first look in the first directory, where it will immediately find Qt, because the first directory was the Qt directory. 
