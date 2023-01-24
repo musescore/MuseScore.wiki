@@ -72,7 +72,7 @@ set(ENV{PATH} "/usr/local/bin:$ENV{PATH}")
 
 If you use the [Iterm2](https://iterm2.com) terminal application, and you don't need to use HomeBrew for anything else, you can alternatively use the following method.
 
-The first thing you'll want to do is dump (you can use `brew list` to list all of the installed packages) and [uninstall](https://github.com/homebrew/install#uninstall-homebrew) your ARM brew if you have it. Of course, you should ensure you aren't using any of these packages for another dev environment. If so, you may want to check out [Method 1: Brew Dual Mode](##Method-1:-Brew-Dual-Mode).
+The first thing you'll want to do is dump (you can use `brew list` to list all of the installed packages) and [uninstall](https://github.com/homebrew/install#uninstall-homebrew) your ARM brew if you have it. Of course, you should ensure you aren't using any of these packages for another dev environment. If so, you may want to check out [Method 1: Using a Dual HomeBrew Installation](##Method-1:-Using-a-Dual-HomeBrew-Installation).
 
 Then, use these instructions for installing Iterm2:
 
