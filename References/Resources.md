@@ -64,7 +64,7 @@ User resources of the program, for example installed locales, plugins, credentia
 
 | Platform | Path                                 | 
 | -------- | ------------------------------------ |
-| Windows  |  |
+| Windows  |  `%LOCALAPPDATA%\MuseScore\MuseScore[Version]` |
 | MacOS    |  `$HOME/Library/Application Support/MuseScore/MuseScore[Version]`| 
 | Linux    |  `$HOME/.local/share/MuseScore/MuseScore[Version]/` | 
 
