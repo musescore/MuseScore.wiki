@@ -23,14 +23,16 @@ Open the [CMakeLists.txt] file in the root of MuseScore's code directory.
 
 You will be asked to choose a build kit. You have one build kit for each version and compiler of Qt you have installed.
 
-Pick any build kit and enable at least one build configuration for it. The possible configurations are:
+Pick any build kit and enable at least one build configuration for it. The options are:
 
-- __Debug:__ Special symbols will be added to the compiled executable to enable advanced debugging techniques (set breakpoints, pause the running application, step through code line-by-line and see the value of each variable, etc.).
-- __Release:__ All debug symbols are removed to create a smaller executable that runs faster on end-users' machines.
-- __RelWithDebInfo:__ A compromise between Release and Debug that includes some symbols for limited debugging.
-- __MinSizeRel:__ Release build with further optimizations applied that may sacrifice some performance in return for a smaller executable size.
+Configuration | Description
+:---|:---
+`Debug` | Special symbols are included in the compiled executable to enable advanced debugging techniques (e.g. to set breakpoints, pause the running application, step through code line-by-line, monitor the value of code variables, etc.).
+`Release` | All debug symbols are removed to create a smaller executable that runs faster on end-users' machines.
+`RelWithDebInfo` | A compromise between Release and Debug that includes some symbols for limited debugging. Use this option if you find Debug builds are too slow on your machine.
+`MinSizeRel` | A release build with further optimizations applied that may sacrifice some performance in return for a smaller executable size.
 
-As a developer using an IDE, it only really makes sense to use Debug or RelWithDebInfo. Use RelWithDebInfo if you find Debug builds are too slow. You can disable the other configurations.
+As a developer using an IDE, it only really makes sense to use **Debug** or **RelWithDebInfo**.
 
 *Tip: If you want to work on the Release configuration for deployment to end-users then you should compile on the command line using the same method as the CI scripts.*
 
@@ -48,25 +50,42 @@ Once the initial configuration is complete, switch to the __Projects__ screen. T
 ### Edit Build settings
 [Edit Build settings]: #Edit-Build-settings
 
+From the __Projects__ screen, click **Build** under your chosen kit. This takes you to the **Build Settings** page for that kit.
 
-From the __Projects__ screen, click "Build" under your chosen kit to be taken to the Build Settings page for that kit.
+In the **CMake** section on the right:
 
-Type "install" in the Filter box on the right and locate the variable `CMAKE_INSTALL_PREFIX`. The default value of this variable is `/usr/local` on Linux and macOS, or `C:\Program Files` on Windows, but we don't want to install to those locations (and you can't anyway without root/Administrator privileges). Instead, we want to install to a new directory called `install` located directly inside the build directory. To do this:
+1. Select the **Current Configuration** tab.
+2. Type "install" in the **Filter** box.
+3. Locate the variable `CMAKE_INSTALL_PREFIX`.
 
-1. Locate where the build directory is displayed higher up the screen.
-2. Right-click on the build directory path and choose "Select All", then right-click again and choose "Copy".
+The default value of `CMAKE_INSTALL_PREFIX` is `/usr/local` on Linux and macOS, or `C:\Program Files` on Windows. However, we don't want to install to those locations, and you can't anyway without root/Administrator privileges. Instead, we want to install to a new directory called `install` located directly inside the build directory.
+
+To change the installation directory:
+
+1. Locate where **Build directory** is displayed higher up the screen.
+2. Right-click on the build directory path and choose **Select All**, then right-click again and choose **Copy**.
 3. Double-click inside the value for `CMAKE_INSTALL_PREFIX` and delete the current value.
-4. Paste the build directory in `CMAKE_INSTALL_PREFIX` as the new value and type `/install` after it.
-5. Press Enter to confirm the new value, then click "Apply Configuration Changes".
+4. Paste the build directory as the new value in `CMAKE_INSTALL_PREFIX` and type `/install` after it.
+5. Press the <kbd>Return</kbd> key to confirm the new value, then click **Run CMake**.
 
 ### Edit Run settings
 [Edit Run settings]: #Edit-Run-settings
 
-From the __Projects__ screen, click "Run" on the left under your chosen kit to go to the Run Settings page.
+From the __Projects__ screen, click **Run** under your chosen kit. This takes you to the **Run Settings** page for that kit.
 
-Under Deployment, click "Add Deploy Step" > "CMake Build". The default settings are fine (`cmake.exe --build . --target install`).
+In the **Deployment** section on the right:
 
-To the right of "Run configuration", click "Add...". Choose "Custom Executable" and enter the following:
+1. Click **Add Deploy Step > CMake Build**.
+2. Next to **Targets**, ensure the **install** target is selected.
+
+In the **Run** section:
+
+1. Find **Run configuration** and click **Add...**.
+2. Choose **Custom Executable** and click **Create**.
+3. Click **Rename**
+4. Type "MuseScore (installed)" as the new name and click **OK**.
+
+Now enter the following information:
 
 __Executable:__
 
@@ -74,7 +93,7 @@ __Executable:__
 - __macOS:__ `%{buildDir}/install/mscore.app/Contents/MacOS/mscore`
 - __Windows:__ `%{buildDir}/install/bin/MuseScore4.exe`
 
-__Command line arguments:__ *(leave blank or add any valid arguments)*
+__Command line arguments:__ *(leave blank or add any valid arguments, such as `-F`)*
 
 __Working directory:__ `%{sourceDir}`
 
