@@ -1,6 +1,6 @@
 ## Summary
 
-##add a note to not forget dependencies because it will not compile without them. and you'll get a warning saying "no cmake config found" or something, and you'll google a bunch of irrelevant things from the error codes. this is very important. 
+
 
 1. [Open the project]
 2. [Configure the project]
@@ -10,6 +10,7 @@
 4. [Start Debugging]
 
 You must have followed the steps to [[install Qt and Qt Creator]] and [[get MuseScore's source code]]. You are also encouraged to [[compile on the command line]] before you attempt to compile in Qt Creator or other IDEs.
+
 
 ## Open the project
 [Open the project]: #Open-the-project
@@ -43,7 +44,8 @@ As a developer using an IDE, it only really makes sense to use **Debug** or **Re
 
 By default, Qt Creator will compile the project but not install it. This gives you a program that basically works, but it will be missing certain features that rely on external resources such as fonts, sounds, and score templates for the New Score Wizard. If you want access to these things (recommended) then it is necessary to install the program.
 
-Once the initial configuration is complete, switch to the __Projects__ screen. The __Build & Run__ section on the left should list available build kits. Enabled kits look like this:
+Once the initial configuration is complete, switch to the __Projects__ screen. The __Build & Run__ section on the left should list available build kits. Note that if you did not follow the [dependencies portion](https://github.com/musescore/MuseScore/wiki/Get-MuseScore%27s-source-code#adding-required-dependencies) of getting the source code, QT will say you have a "cmake" error.        
+Enabled kits look like this:
 
 - 🖥️ __Desktop Qt [version] [compiler]__
     - 🔨 Build
