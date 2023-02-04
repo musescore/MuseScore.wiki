@@ -1,5 +1,7 @@
 ## Summary
 
+##add a note to not forget dependencies because it will not compile without them. and you'll get a warning saying "no cmake config found" or something, and you'll google a bunch of irrelevant things from the error codes. this is very important. 
+
 1. [Open the project]
 2. [Configure the project]
 3. [Change Project install settings]
