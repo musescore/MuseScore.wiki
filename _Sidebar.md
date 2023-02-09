@@ -4,14 +4,17 @@
 - [[CodeStructure]]
 - [[DocsGuidelines]]
 
-Manual testing
-- [[Manual testing overview]]  
-- [[Downloading and running test builds]]
-- [[Autobot overview]]
-- [[TestCases 1-10]]
-- [[Functional requirements]]
-- [[Accessibility testing]]
-- [[Reporting bugs and issues]]
+Testing
+- Manual testing
+    - [[Manual testing overview]]  
+    - [[Downloading and running test builds]]
+    - [[Autobot overview]]
+    - [[TestCases 1-10]]
+    - [[Functional requirements]]
+    - [[Accessibility testing]]
+    - [[Reporting bugs and issues]]
+- Automatic testing
+    - [[Visual Tests]]  
 
 Translation
 - [[Help translate MuseScore]]
