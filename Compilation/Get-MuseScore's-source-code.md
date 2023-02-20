@@ -65,7 +65,9 @@ You'll need to do this every time you open a new terminal window or use the `cd`
 [Adding required dependencies]: #Adding-required-dependencies
 #### Windows
 
-For Windows, download the required dependencies [here](https://s3.amazonaws.com/utils.musescore.org/dependencies.7z). After you extract the contents, put it inside the `MuseScore` folder, between the other folders such as `assets`, `share`, `src`, etc. If you followed the earlier instructions exactly, it will be located at `~/src/MuseScore`. Additionally, you may download and install the latest version of Windows SDK from [here](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) to prevent certain errors from potentially appearing during compilation.
+For Windows, download the required dependencies [here](https://s3.amazonaws.com/utils.musescore.org/dependencies.7z). After you extract the contents, put it inside the `MuseScore` folder, between the other folders such as `assets`, `share`, `src`, etc. If you followed the earlier instructions exactly, it will be located at `~/src/MuseScore`. Additionally, to prevent certain compilation errors, you may need to download and install a recent version of Windows SDK:
+- either select it in the Visual Studio Installer (for example, select version 10.0.22621 or newer)
+- or download it separately from https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/, but for some people the installer from this website doesn't seem to do anything. 
 
 #### macOS and Linux
 
