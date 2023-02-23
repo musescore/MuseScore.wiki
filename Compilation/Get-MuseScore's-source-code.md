@@ -71,15 +71,25 @@ For Windows, download the required dependencies [here](https://s3.amazonaws.com/
 
 After installing this SDK, you may need to restart your computer before the new one gets picked up by all tools.
 
-#### macOS and Linux
-
+#### macOS
 You need to install `libsndfile`:
 ```sh
-# macOS
 brew install libsndfile
+```
 
-# Linux (one of these, as appropriate for your OS)
+#### Linux
+You need to install `libsndfile`:
+```sh
+# (one of these, as appropriate for your OS)
 sudo apt-get install libsndfile1-dev
 sudo dnf install libsndfile-devel
 sudo pacman -S libsndfile
+```
+
+##### Ubuntu 22.04: libssl1.1
+Ubuntu 22.04 does not include the packaging reference for libssl1.1, download the appropriate version from http://nz2.archive.ubuntu.com/ubuntu/pool/main/o/openssl/?C=M;O=D and install it with `dpkg`
+For example:
+```sh
+wget http://nz2.archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.17_amd64.deb
+sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2.17_amd64.deb
 ```
