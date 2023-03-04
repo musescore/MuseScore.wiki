@@ -1,22 +1,68 @@
 
 ## Summary
 
-1. [Fork MuseScore's repository (optional)]
-2. [Clone the repository]
-3. [Running subsequent commands]
-4. [Adding required dependencies]
+1. [Create projects folder]
+2. [Fork MuseScore's repository]
+3. [Clone the repository]
+4. [Running subsequent commands]
+5. [Adding required dependencies]
 
 You must have Git installed on your computer (see [[Set up Developer Environment]]).
 
-## Fork MuseScore's repository (optional)
-[Fork MuseScore's repository (optional)]: #Fork-MuseScores-repository-optional
+## Create projects folder
+[Create projects folder]: #Create-projects-folder
 
-__You can skip this step if you *never plan to edit* MuseScore's source code (you just want to compile it).__
+Before you download any source code, it's a good idea to create a folder called `Projects` or `src` that you can use to store all source code projects on your machine.
 
-A fork is an online (remote) copy of a repository which can be different to the original (unlike a mirror which is the same as the original). You must make a fork if you want to edit the code, even if you plan to contribute your changes back to the official repository.
+General advice:
+
+- Make sure the projects folder is located on a modern filesystem that is native to your operating system (NTFS for Windows, APFS for macOS, BTRFS or EXT4 for Linux).
+    - Don't try to share the same project folder between different operating systems (e.g. Windows, macOS, Linux) as this can cause corruptions.
+    - Sharing between different versions of the same operating system should be OK, including different Linux distros, providing a similar version of Git is used on each.
+- Avoid having spaces, special characters, or non-ASCII characters in any component of the project folder's file path.
+    - These characters make life difficult on the command line, and may cause errors during compilation.
+- Make sure you have read and write permission to this location.
+    - Never use `sudo` or "Run as administrator" privileges when compiling code.
+- Don't put Git repositories in a location that is backed up or synced by other software (e.g. Dropbox, OneDrive, syncthing, etc.).
+    - Instead, make commits regularly and push them to a remote repository (your fork) to create a backup.
+
+__Linux and macOS__
+
+You could create the projects folder inside your Home directory:
+
+```Bash
+cd ~                # change (go) to your home directory
+mkdir src           # create new directory for source projects
+```
+
+__Windows__
+
+Create the projects folder at the root of an NTFS-formatted drive, such as your `C:` drive:
+
+```Bash
+# change (go) to the C: drive's root directory
+cd C:\              # PowerShell or CMD
+cd /c               # Git Bash
+
+# create new directory for source projects
+mkdir src
+```
+
+Windows has a 260 character limit on the total length of any file path so it's best to keep code projects near the root of the drive to reduce the likelihood of any files going over the limit. You're most likely to encounter the limit when compiling because paths in the build folder can get very long.
+
+## Fork MuseScore's repository
+[Fork MuseScore's repository]: #Fork-MuseScores-repository-optional
+
+__You can skip this step if you *never plan to edit* MuseScore's source code (i.e. you just want to compile it).__
+
+A 'fork' is an online (remote) copy of a repository. After it has been made, the fork can be edited without affecting the original repository.
+
+You must make a fork if you want to edit MuseScore's code, even if you plan to contribute your changes back to the official repository.
+
+To create a fork:
 
 1. [Sign-in](https://github.com/login) to GitHub ([create a free account](https://github.com/join) if necessary).
-2. Visit the official repository's page: https://github.com/musescore/MuseScore
+2. Visit MuseScore's official repository page: https://github.com/musescore/MuseScore
 3. Click the "Fork" button in the top right to create your personal fork.
 
 Your fork exists at `https://github.com/[USERNAME]/MuseScore` where `[USERNAME]` is your GitHub username (e.g. [shoogle](https://github.com/shoogle)'s fork is [here](https://github.com/shoogle/MuseScore)).
@@ -24,13 +70,17 @@ Your fork exists at `https://github.com/[USERNAME]/MuseScore` where `[USERNAME]`
 ## Clone the repository
 [Clone the repository]: #Clone-the-repository
 
-A clone is an offline (local) copy of a repository. If you made a fork then you should clone that, otherwise clone the official repository.
+A clone is an offline (local) copy of a repository. It is basically a folder on your computer that contains the code for you to edit and/or compile.
+
+If you made a fork then you should clone that, otherwise clone the official repository.
 
 ```Bash
+# Change to the directory you use for source code projects, such as:
+cd ~/src            # Linux and macOS
+cd C:\src           # Windows - PowerShell or CMD
+cd /c/src           # Windows - Git Bash
+
 # Everybody should run these commands:
-cd ~                # change (go) to your home directory
-mkdir src           # create new directory for source repos
-cd src              # change to the new directory
 git clone https://github.com/[USERNAME]/MuseScore # add username to this command (see below)
 cd MuseScore        # change to the MuseScore directory
 
