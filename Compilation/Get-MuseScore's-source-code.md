@@ -60,9 +60,9 @@ It's best to keep code projects near the root of the drive to avoid encountering
 ## Fork MuseScore's repository
 [Fork MuseScore's repository]: #Fork-MuseScores-repository
 
-A 'fork' is a remote (online) copy of a repository. After the fork has been made, it can be edited freely without affecting the original repository.
+A 'fork' is a remote (online) copy of a repository. After a fork is made, it can be edited freely without affecting the original repository.
 
-You __must__ create a fork if you want to be able to edit MuseScore's code and contribute your changes back to the official repository. However, if you just want to compile the code without editing it then you can skip creating the fork and move on to the next step.
+_Tip:_ Only create a fork if you want to _edit_ the code. If you just want to compile then you can skip creating the fork and move straight to [Clone the repository].
 
 To create a fork:
 
@@ -77,7 +77,7 @@ Your fork exists at `https://github.com/USERNAME/MuseScore` where `USERNAME` is 
 
 A clone is a local (offline) copy of a repository. It's basically a folder on your computer that contains the code for you to edit and/or compile.
 
-If you [made a fork][Fork MuseScore's repository] then you should clone that, otherwise clone the official repository. Make the clone inside your [projects folder][Create a projects folder].
+If you [made a fork][Fork MuseScore's repository] then you should clone it here, otherwise clone the official repository. Make the clone inside your [projects folder][Create a projects folder].
 
 ```Bash
 # Go to your source code projects folder. For example:
@@ -94,13 +94,13 @@ git clone https://github.com/musescore/MuseScore
 
 *Tip:* If you have a fork, consider using its SSH URL `git@github.com:USERNAME/MuseScore.git` instead of the HTTPS URL with the `git clone` command. This requires [additional setup](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh), but it means that you don't have to enter your password every time you push code changes to GitHub.
 
-The `git clone` command puts the code in a new folder called "MuseScore". You should change to this directory now:
+The `git clone` command puts the code in a new folder called "MuseScore". You should change to it now:
 
 ```Bash
 cd MuseScore
 ```
 
-This directory is used as the working directory for all subsequent commands, including on subsequent pages of this guide.
+This folder is used as the working directory for all subsequent commands, including on subsequent pages of this guide.
 
 ## Set the remotes
 [Set the remotes]: #Set-the-remotes
@@ -118,7 +118,7 @@ git remote set-url upstream --push disabled  # prevent accidental push to offici
 git remote set-url origin --push disabled    # prevent accidental push to official repo (team members only)
 ```
 
-<details><summary><em>Explanation of the above commands (click to show/hide)</em></summary><table><tr><td>
+<details><summary><em>Explanation (click to show/hide)</em></summary><table><tr><td>
 
 Earlier, when you cloned the repository, a default remote called `origin` was automatically created. It points to the URL you used with `git clone`, which was either your fork or the official repository.
 
@@ -128,13 +128,13 @@ The official repository should only ever be used with `pull` commands, hence pus
 
 </td></tr></table></details>
 
-Use this command to show details about all the remote repositories that Git is aware of:
+Use this command to view names and URLs of all remote repositories that Git is aware of:
 
 ```Bash
 git remote -v
 ```
 
-*Hint:* You can create additional remotes later on with `git add remote [name] [url]`. This is useful if you ever need to pull from, or push to, another person's fork instead of your own.
+*Hint:* You can create additional remotes later on with `git add remote [name] [url]`. This is useful if you ever need to fetch code from another person's fork.
 
 ## Adding required dependencies
 [Adding required dependencies]: #Adding-required-dependencies
