@@ -1,14 +1,12 @@
-# Welcome to the MuseScore Project
+# Welcome to the MuseScore Project!
 
-This GitHub Wiki has information for contributors of MuseScore. To get started, please see [[Contributing]].
+This Wiki is the place to be if you want to compile MuseScore or assist with its development.
 
-**_→ Please see the sidebar to the right of this page for a full list of Wiki topics →_**<br>
-**_↓ On mobile the sidebar is displayed at the bottom of the page ↓_**
+- **View the *sidebar* to the right of this page for a full list of Wiki topics →**
+- **On mobile the *sidebar* is displayed at the bottom of the page ↓**
+<!-- For offline editors, the sidebar is viewable in the file _Sidebar.md or at https://github.com/musescore/MuseScore/wiki -->
 
-<!--
-    For offline editors, the sidebar is viewable in the file _Sidebar.md
-    or at https://github.com/musescore/MuseScore/wiki
--->
+Newcomers should start by reading our [[Contributing]] page.
 
 ---
 
