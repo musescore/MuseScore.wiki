@@ -17,8 +17,9 @@ using ActionCode = std::string;
 
 All actions are processed by some specific modules, there are no global actions or actions that do not belong to anyone. Each module can have an action controller to handle the actions associated with that module. Also, some actions can handle the view models of the module (for example, changing the zoom).   
 Actions can be without arguments (most) and with arguments.   
-Basically, to add a new action, we just need to register its handler with the action dispatcher.   
-For example registering a action  
+Basically, to add a new action, we just need to register its handler with the action dispatcher.
+
+For example, registering an action:  
 
 ```cpp
 dispatcher()->reg(this, "do-something", [this]() { ... });
