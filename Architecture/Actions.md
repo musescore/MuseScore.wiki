@@ -1,6 +1,6 @@
 # Actions
 
-`Actions` are intentions that are sent from the view (or from somewhere else) to the model. The model (by actions controller) processes the action, changes its state and sends a notification of changes. See [interact workwlow](Interact-workflow).
+`Actions` are intentions that are sent from the view (or from somewhere else) to the model. The model (by actions controller) processes the action, changes its state and sends a notification of changes. See [interact workflow](Interact-workflow).
 
 * [Action](#action)
 * [Dispatcher](#dispatcher)
