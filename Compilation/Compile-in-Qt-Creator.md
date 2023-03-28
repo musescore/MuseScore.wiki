@@ -91,15 +91,14 @@ In the **Run** section:
 
 Now enter the following information:
 
-__Executable:__
-
-- __Linux:__ `%{buildDir}/install/bin/mscore`
-- __macOS:__ `%{buildDir}/install/mscore.app/Contents/MacOS/mscore`
-- __Windows:__ `%{buildDir}/install/bin/MuseScore4.exe`
-
-__Command line arguments:__ *(leave blank or add any valid arguments, such as `-F`)*
-
-__Working directory:__ `%{sourceDir}`
+- __Executable:__
+    - __Linux:__ `%{buildDir}/install/bin/mscore`
+    - __macOS:__ `%{buildDir}/install/mscore.app/Contents/MacOS/mscore`
+    - __Windows:__ `%{buildDir}/install/bin/MuseScore4.exe`
+- __Command line arguments:__
+    - Leave blank or add any [valid arguments](https://musescore.org/en/node/329750). We recommend using `-F` for development so you always see the program in it's initial state. Remove this option if you are working on Preferences specifically.
+- __Working directory:__
+    - `%{sourceDir}`
 
 ## Start Debugging
 [Start Debugging]: #Start-Debugging
