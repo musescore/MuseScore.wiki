@@ -19,24 +19,20 @@ Here X identifies the lowest note the instrument can play. The instrument's desc
     - The lowest note is adjustable (e.g. by detuning the lowest string on a string instrument).
     - **Example:** _D Violone_ is a violone with lowest string tuned to D.
 
-## Instrument name components
+## String components
 
-Starting with MuseScore 4, instrument data has been broken into smaller components that are used to construct instrument names programatically. This allows for more flexibility in how instrument names are displayed in different areas of the program.
+Starting with MuseScore 4, instrument data has been broken into small components that are used to construct instrument names programmatically. This allows for more flexibility in how instrument names are displayed in different areas of the program.
 
-The translatable components are `trackName`, `longName`, `shortName`, `traitName` and `description`. In addition, there is a non-translatable component called 'Trait-Type' which tells us what the `traitName` means for a particular instrument. The translated string components are assembled by MuseScore to create the instrument names displayed in the score and in the UI.
+Component | Displayed<br>where? | Example data for instrument ID:<br>`bb-bass-clarinet-bass-clef` | Example data for instrument ID:<br>`a-bass-clarinet-bass-clef`
+:---:|:---:|:---|:---
+`trackName` | UI | _Bass Clarinet (bass clef)_ | _Bass Clarinet (bass clef)_
+`longName` | Score | _Bass Clarinet_ | _Bass Clarinet_
+`shortName` | Score | _B. Cl._ | _B. Cl._
+`traitName` | Score & UI | _*(B♭)_ | _A_
+Trait type | Nowhere | `transposition` | `transposition`
+`description` | UI | _Bass clarinet in B♭. An octave lower than<br>the B♭ soprano clarinet. Notated in the<br>bass clef (‘German notation’)._ | _Bass clarinet in A. Extremely rare and<br>almost never used today. Notated in the<br>bass clef (‘German notation’)._
 
-**Example: English source component values for two bass clarinets**
-
-Component | Source data for instrument ID<br>`bb-bass-clarinet-bass-clef` | Source data for instrument ID<br>`a-bass-clarinet-bass-clef`
-:---|:---|:---
-`trackName` | _Bass Clarinet (bass clef)_ | _Bass Clarinet (bass clef)_
-`longName` | _Bass Clarinet_ | _Bass Clarinet_
-`shortName` | _B. Cl._ | _B. Cl._
-`traitName` | _*(B♭)_ | _A_
-Trait-Type | `transposition` | `transposition`
-`description` | _Bass clarinet in B♭. An octave lower than<br>the B♭ soprano clarinet. Notated in the<br>bass clef (‘German notation’)._ | _Bass clarinet in A. Extremely rare and<br>almost never used today. Notated in the<br>bass clef (‘German notation’)._
-
-For the bass clarinets, the `traitName` represents transposition (B♭ or A), but it can represent other things for other instruments. The asterisk `*` and parentheses `()` characters in the B♭ `traitName` have a special meaning in the program code. These characters will not be visible to users.
+For the bass clarinets, the `traitName` represents transposition (B♭ or A), but it can represent other things for other instruments. The asterisk `*` and parentheses `()` characters in the B♭'s `traitName` have a special meaning in the code. These characters will not be visible to users in the application.
 
 _Translator hint:_ In general, data that is the same for both instruments in English should be translated the same in other languages. However, you may deviate from this rule if necessary. For example, you can give a different translation for the `shortName` of each bass clarinet instrument even though the English string is _B. Cl._ in both cases. You can have mismatching translations for the other components too, but again, only do it if you really need to.
 
