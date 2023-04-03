@@ -1,5 +1,3 @@
-## Summary
-
 - [Getting started]
 - [Common translation patterns]
     - [Replacement markers]
