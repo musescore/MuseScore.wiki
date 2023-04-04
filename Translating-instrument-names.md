@@ -32,9 +32,32 @@ Component | Displayed<br>where? | Example data for instrument ID:<br>`bb-bass-cl
 Trait type | Nowhere | `transposition` | `transposition`
 `description` | UI | _Bass clarinet in B♭. An octave lower than<br>the B♭ soprano clarinet. Notated in the<br>bass clef (‘German notation’)._ | _Bass clarinet in A. Extremely rare and<br>almost never used today. Notated in the<br>bass clef (‘German notation’)._
 
-For the bass clarinets, the `traitName` represents transposition (B♭ or A), but it can represent other things for other instruments. The asterisk `*` and parentheses `()` characters in the B♭'s `traitName` have a special meaning in the code. These characters will not be visible to users in the application.
+The asterisk `*` and parentheses `()` characters in the B♭'s `traitName` have a special meaning in the code. These characters will not be visible to users in the application.
 
-_Translator hint:_ In general, data that is the same for both instruments in English should be translated the same in other languages. However, you may deviate from this rule if necessary. For example, you can give a different translation for the `shortName` of each bass clarinet instrument even though the English string is _B. Cl._ in both cases. You can have mismatching translations for the other components too, but again, only do it if you really need to.
+### Trait type
+
+Trait type is the only non-translatable component. It simply tells us what the `traitName` means for a particular instrument. The possible values are:
+
+Trait type | Means that `traitName` refers to...
+:---|:---
+`transposition` | The transposition of a transposing instrument (i.e. the note heard when playing a written C).
+`tuning` | The lowest note that the instrument can normally play.
+`course` | The number of courses (i.e. independently playable strings) the instrument has.
+No value | `traitName` is not used for this instrument.
+
+The trait type value affects how the other string components are assembled to create the fully qualified instrument names you see in the score.
+
+### Translatable components
+
+With the exception of 'trait type', all components are translatable. Translators should be aware that:
+
+- __Translations are independent for each instrument and component.__
+    - For example, the string "Bass Clarinet" can be translated differently for the instrument in A compared to the one in B♭.
+- __Translations don't have to be literal.__
+    - Instruments in the score should use whatever name is conventional in your language.
+    - In the UI, you may add whatever qualifiers are necessary to distinguish from other instruments that have similar names in your language.
+
+However, translators should use these freedoms sparingly. Please think carefully before deviating from patterns established in the English data. Always test your translations in the program to ensure that the behaviour is what you expect, particularly within the New Score dialog when the family dropdown is set to display 'All instruments'.
 
 ### Identifying components in the translation interface
 
