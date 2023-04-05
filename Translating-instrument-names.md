@@ -63,11 +63,11 @@ However, translators should use these freedoms sparingly. Please think carefully
 
 On Transifex, you will be asked to give translations for isolated strings like _Car._, _Horn_ or _*B♭_. The Transifex editor will display disambiguation text to help you identify what the string is used for.
 
-Source string | Disambiguation (`<instrument_id>\|<component>`) | Meaning (please provide a translation for…)
+Source string | Disambiguation (ID compnt.) | Meaning (please provide a translation for…)
 :---|:---|:---
-`Car.` | `carillon\|shortName` | The `shortName` of the Carillon instrument.
-`Horn` | `ab-horn\|longName` | The `longName` of the Horn in A♭ instrument.
-`*B♭` | `bb-cornet\|traitName` | The `traitName` (i.e. transposition) of the Cornet in B♭ instrument.
+`Car.` | `carillon shortName` | The `shortName` of the Carillon instrument.
+`Horn` | `ab-horn longName` | The `longName` of the Horn in A♭ instrument.
+`*B♭` | `bb-cornet traitName` | The `traitName` (in this case transposition) of the Cornet in B♭.
 
 If you see an instrument ID you don't recognise, you can look it up in the first column of this [Google Spreadsheet](https://docs.google.com/spreadsheets/d/1SwqZb8lq5rfv5regPSA10drWjUAoi65EuMoYtG-4k5s/edit#gid=516529997) to see which instrument it refers to.
 
