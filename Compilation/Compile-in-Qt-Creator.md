@@ -1,16 +1,54 @@
 ## Summary
 
-
-
-1. [Open the project]
-2. [Configure the project]
-3. [Change Project install settings]
+1. [Change Qt Creator settings]
+    1. [Default build directory]
+    2. [Default CMAKE_INSTALL_PREFIX]
+2. [Open the project]
+3. [Configure the project]
+4. [Change Project install settings]
     1. [Edit Build settings]
     2. [Edit Run settings]
-4. [Start Debugging]
+5. [Start Debugging]
 
 You must have followed the steps to [[install Qt and Qt Creator]] and [[get MuseScore's source code]]. You are also encouraged to [[compile on the command line]] before you attempt to compile in Qt Creator or other IDEs.
 
+## Change Qt Creator settings
+[Change Qt Creator settings]: #Change-Qt-Creator-settings
+
+These changes are optional but recommended for a more convenient development experience with MuseScore and other software projects.
+
+### Default build directory
+[Default build directory]: #Default-build-directory
+
+By default, Qt Creator creates build directories outside of the source folder, which isn't very tidy. Instead, we'll ask it to create builds in a subdirectory of the source folder called `builds`.
+
+To change the default build directory in Qt Creator:
+
+1. Go to __Edit > Preferences > Build and run__.
+2. Open the __Default Build Properties__ tab.
+3. Replace the __Default build directory__ text with `builds/%{JS: Util.asciify("%{Kit:FileSystemName}-%{BuildConfig:Name}")}`.
+    - This will create build directories named like `builds/Desktop_Qt_5_15_2_MSVC2019_64bit-Debug`.
+
+The `builds` folder is mentioned in [MuseScore's `.gitignore` file], which prevents it being tracked by Git or searched by [ripgrep]. For other projects, you'll need to add `/builds` to that project's `.gitignore` file or your personal ignore file at `.git/info/exclude`.
+
+[MuseScore's `.gitignore` file]: https://github.com/musescore/MuseScore/blob/master/.gitignore
+[ripgrep]: https://github.com/musescore/MuseScore/wiki/Find-your-way-around-the-code#ripgrep
+
+### Default CMAKE_INSTALL_PREFIX
+[Default CMAKE_INSTALL_PREFIX]: #Default-CMAKE_INSTALL_PREFIX
+
+By default, CMake installs files to `/usr/local` on Linux and macOS and `C:\Program Files` on Windows. However, this requires root or Administrator privileges, which is not safe for developmental code. Instead, we will install to a subdirectory of the build folder called `install`.
+
+To change the default value of `CMAKE_INSTALL_PREFIX` in Qt Creator:
+
+1. Go to __Edit > Preferences > Kits__.
+2. In the __Kits__ tab, select one of the kits you have installed.
+    - These will most likely appear under the "Auto-detected" heading with names like `Desktop Qt <version> <compiler>`. You may only have one.
+3. At the bottom of the __Kits__ tab, locate __CMake Configuration__ and click __Change__.
+4. In the dialog that appears, add a new definition line: `-DCMAKE_INSTALL_PREFIX:FILEPATH=install`.
+5. Repeat steps 2-4 for any other kits you have installed, and any new ones you install in the future via Qt's Maintenance Tool.
+
+This will put installed files in folders named like `builds/Desktop_Qt_5_15_2_MSVC2019_64bit-Debug/install`, assuming you followed the change to [default build directory] we recommended above.
 
 ## Open the project
 [Open the project]: #Open-the-project
@@ -39,12 +77,15 @@ As a developer using an IDE, it only really makes sense to use **Debug** or **Re
 
 *Tip: If you want to work on the Release configuration for deployment to end-users then you should compile on the command line using the same method as the CI scripts.*
 
+Once you have made a selection, Qt Creator will begin performing the initial configuration. Note that if you did not follow the [dependencies portion](https://github.com/musescore/MuseScore/wiki/Get-MuseScore%27s-source-code#adding-required-dependencies) of getting the source code, QT will say you have a "cmake" error.
+
 ## Change Project install settings
 [Change Project install settings]: #Change-Project-install-settings
 
 By default, Qt Creator will compile the project but not install it. This gives you a program that basically works, but it will be missing certain features that rely on external resources such as fonts, sounds, and score templates for the New Score Wizard. If you want access to these things (recommended) then it is necessary to install the program.
 
-Once the initial configuration is complete, switch to the __Projects__ screen. The __Build & Run__ section on the left should list available build kits. Note that if you did not follow the [dependencies portion](https://github.com/musescore/MuseScore/wiki/Get-MuseScore%27s-source-code#adding-required-dependencies) of getting the source code, QT will say you have a "cmake" error.        
+Once the initial configuration is complete, switch to the __Projects__ screen. The __Build & Run__ section on the left should list available build kits.
+
 Enabled kits look like this:
 
 - 🖥️ __Desktop Qt [version] [compiler]__
@@ -60,17 +101,11 @@ In the **CMake** section on the right:
 
 1. Select the **Current Configuration** tab.
 2. Type "install" in the **Filter** box.
-3. Locate the variable `CMAKE_INSTALL_PREFIX`.
+3. Locate the variable `CMAKE_INSTALL_PREFIX`. What value does it have?
+    - If you followed our recommendation to change the [default CMAKE_INSTALL_PREFIX] then you should see that value here (i.e. `install`).
+    - If you didn't follow our recommendation then you can change the value here, but note that the changes made here apply to the current configuration only, so you'll need to make the same change if you create a new configuration or re-configure the project with initial parameters.
 
-The default value of `CMAKE_INSTALL_PREFIX` is `/usr/local` on Linux and macOS, or `C:\Program Files` on Windows. However, we don't want to install to those locations, and you can't anyway without root/Administrator privileges. Instead, we want to install to a new directory called `install` located directly inside the build directory.
-
-To change the installation directory:
-
-1. Locate where **Build directory** is displayed higher up the screen.
-2. Right-click on the build directory path and choose **Select All**, then right-click again and choose **Copy**.
-3. Double-click inside the value for `CMAKE_INSTALL_PREFIX` and delete the current value.
-4. Paste the build directory as the new value in `CMAKE_INSTALL_PREFIX` and type `/install` after it.
-5. Press the <kbd>Return</kbd> key to confirm the new value, then click **Run CMake**.
+_Tip:_ Another variable you might want to change here is `BUILD_UNIT_TESTS`. See [[Fix the unit tests]].
 
 ### Edit Run settings
 [Edit Run settings]: #Edit-Run-settings
@@ -86,19 +121,17 @@ In the **Run** section:
 
 1. Find **Run configuration** and click **Add...**.
 2. Choose **Custom Executable** and click **Create**.
-3. Click **Rename**
+3. Click **Rename**.
 4. Type "MuseScore (installed)" as the new name and click **OK**.
-
-Now enter the following information:
-
-- __Executable:__
-    - __Linux:__ `%{buildDir}/install/bin/mscore`
-    - __macOS:__ `%{buildDir}/install/mscore.app/Contents/MacOS/mscore`
-    - __Windows:__ `%{buildDir}/install/bin/MuseScore4.exe`
-- __Command line arguments:__
-    - Leave blank or add any [valid arguments](https://musescore.org/en/node/329750). We recommend using `-F` for development so you always see the program in it's initial state. Remove this option if you are working on Preferences specifically.
-- __Working directory:__
-    - `%{sourceDir}`
+5. Enter the following information:
+    - __Executable:__
+        - __Linux:__ `%{buildDir}/install/bin/mscore`
+        - __macOS:__ `%{buildDir}/install/mscore.app/Contents/MacOS/mscore`
+        - __Windows:__ `%{buildDir}/install/bin/MuseScore4.exe`
+    - __Command line arguments:__
+        - Leave blank or add any [valid arguments](https://musescore.org/en/node/329750). We recommend using `-F` for development so you always see the program in it's initial state. Remove this option if you are working on Preferences and want to test that your changes are persistent.
+    - __Working directory:__
+        - `%{sourceDir}`
 
 ## Start Debugging
 [Start Debugging]: #Start-Debugging
