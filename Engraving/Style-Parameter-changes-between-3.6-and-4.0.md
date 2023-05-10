@@ -32,10 +32,10 @@ Slurs/ties line thickness at end | `slurEndWidth` | 0.07sp | 0.05sp | [#13496](h
 Let ring line thickness | `letRingLineWidth` | 0.15sp | 0.11sp | [#13496](https://github.com/musescore/MuseScore/pull/13496)
 Palm mute line thickness | `palmMuteLineWidth` | 0.15sp | 0.11sp | [#13496](https://github.com/musescore/MuseScore/pull/13496)
 Articulation minimum vertical distance | `articulationMinDistance` | 0.5sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
-Articulation distance from notehead <sup>[4](#articulation)</sup> | `propertyDistanceHead` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
+Articulation distance from notehead <sup>[5](#articulation)</sup> | `propertyDistanceHead` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
 Articulation distance from stem <sup>[4](#articulation)</sup> | `propertyDistanceStem` | 1.80sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
-Articulation distance from staff <sup>[4](#articulation)</sup> | `propertyDistance` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
-Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6 sp | [#15778](https://github.com/musescore/MuseScore/pull/15778)
+Articulation distance from staff <sup>[5](#articulation)</sup> | `propertyDistance` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
+Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6sp | [#15778](https://github.com/musescore/MuseScore/pull/15778)
 
 <sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values have been reduced somewhat. When migrating a score from an older version, the appropriate calculations are made to give the same visual result.</sup>
 
@@ -43,7 +43,7 @@ Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6 sp | [#15778](http
 
 <sup><a name="footer">3</a>: i.e. copyright line will be shown on first page only</sup>
 
-<sup><a name="articulation">4</a>: previously called 'Notehead distance', 'Stem distance' and 'Articulation distance'
+<sup><a name="articulation">5</a>: previously called 'Notehead distance', 'Stem distance' and 'Articulation distance'
 
 ## Removed settings
 
@@ -53,7 +53,7 @@ Beam distance | `beamDistance` | Superseded by `useWideBeams` | [#9937](https://
 Progression (of stem shortening) | `shortStemProgression` | Fixed at 0.25 | [#12472](https://github.com/musescore/MuseScore/pull/12472)
 
 ## Added Settings
-Currently not exposed in the UI, and defaults are subject to change before release.
+Mostly not yet exposed in the UI.
 
 Setting | XML Name | Default | Description | Reference PR 
 --- | --- | --- | --- | ---
@@ -65,8 +65,8 @@ Setting | XML Name | Default | Description | Reference PR
 | | `staffHeaderFooterPadding` | 1sp | The min amount of space between the header/footer and music | [#9193](https://github.com/musescore/MuseScore/pull/9193)
 | | `stemLength` | 3.5 | The default stem length | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | `stemLengthSmall` | 2.25 | The default stem length for small notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-| | `shortStemStartLocation` | 1 | Number of spaces outside the staff that stems start to become reduced | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-| | `minStaffSizeForAutoStems` | 4 | Minimum number of staff lines for automatic stem directions. Staves with fewer lines will have all stems pointing the same direction | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | `shortStemStartLocation` <sup>[1](#removed)</sup> | 1 | Number of spaces outside the staff that stems start to become reduced | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | `minStaffSizeForAutoStems` <sup>[1](#removed)</sup> | 4 | Minimum number of staff lines for automatic stem directions. Staves with fewer lines will have all stems pointing the same direction | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | `smallStaffStemDirection` | Direction::UP | The default stem direction for small staves | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | `preferStemDirectionMatchContext` | false | If notes on the middle line should match the stem direction of the surrounding notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | `keysigAccidentalDistance` | 0.3sp | Default gap between accidentals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
@@ -79,6 +79,8 @@ Setting | XML Name | Default | Description | Reference PR
 | | `headerSlurTieDistance` | 1.0sp | Distance between the header and the start of a slur/tie/line | [#12451](https://github.com/musescore/MuseScore/pull/12451)
 | | `alwaysShowSquareBracketsWhenEmptyStavesAreHidden` | false | Always show thin square brackets even if only one spanned stave is shown on the system | [#13634](https://github.com/musescore/MuseScore/pull/13634)
 | | `multiVoiceRestTwoSpaceOffset` | false | Offset rests in multiple voices vertically by 2sp if true, by 1sp if false | [#16719](https://github.com/musescore/MuseScore/pull/16719)
+
+<sup><a name="removed">1</a>: never actually used; removed in 4.1 ([#17419](https://github.com/musescore/MuseScore/pull/17419/))
 
 ## TODO
 Settings that probably should be added based on new layout work that is being done
