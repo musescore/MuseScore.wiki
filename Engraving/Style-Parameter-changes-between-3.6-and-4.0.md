@@ -35,7 +35,7 @@ Articulation minimum vertical distance | `articulationMinDistance` | 0.5sp | 0.4
 Articulation distance from notehead <sup>[5](#articulation)</sup> | `propertyDistanceHead` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
 Articulation distance from stem <sup>[4](#articulation)</sup> | `propertyDistanceStem` | 1.80sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
 Articulation distance from staff <sup>[5](#articulation)</sup> | `propertyDistance` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
-Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6sp | [#15778](https://github.com/musescore/MuseScore/pull/15778)
+Minimum multi-measure rest width <sup>[5](#fourpointone)</sup> | `minMMRestWidth` | 4sp | 6sp | [#15778](https://github.com/musescore/MuseScore/pull/15778)
 
 <sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values have been reduced somewhat. When migrating a score from an older version, the appropriate calculations are made to give the same visual result.</sup>
 
@@ -44,6 +44,8 @@ Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6sp | [#15778](https
 <sup><a name="footer">3</a>: i.e. copyright line will be shown on first page only</sup>
 
 <sup><a name="articulation">5</a>: previously called 'Notehead distance', 'Stem distance' and 'Articulation distance'
+
+<sup><a name="fourpointone">6</a>: 4.1 only
 
 ## Removed settings
 
