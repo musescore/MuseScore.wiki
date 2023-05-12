@@ -74,8 +74,7 @@ Setting | XML Name | Default | Description | Reference PR
 | | `useWideBeams` | false | If beams are 1-space apart instead of the default 0.75-spaces | [#9937](https://github.com/musescore/MuseScore/pull/9937)
 | | `tremoloNoteSidePadding` | 1.25 | The amount of padding between a note and its tremolo (measuring from vertical centre of notehead to top/bottom of tremolo bounding box) | [#10131](https://github.com/musescore/MuseScore/pull/10131)
 | | `tremoloOutSidePadding` | 0.5 | The amount of padding between the tip of a stem and a tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
-| | `headerSlurTieDistance` | 1.0sp | Distance between the header and the start of a slur/tie/line | [#12451](https://github.com/musescore/MuseScore/pull/12451)
-| | `headerSlurTieDistance` | 1.0sp | Distance between the header and the start of a slur/tie/line | [#12451](https://github.com/musescore/MuseScore/pull/12451)
+| | `headerSlurTieDistance` | 1.0sp | Distance between the system header and the start of a slur/tie/line | [#12451](https://github.com/musescore/MuseScore/pull/12451)
 | | `alwaysShowSquareBracketsWhenEmptyStavesAreHidden` | false | Always show thin square brackets even if only one spanned stave is shown on the system | [#13634](https://github.com/musescore/MuseScore/pull/13634)
 | | `multiVoiceRestTwoSpaceOffset` | false | Offset rests in multiple voices vertically by 2sp if true, by 1sp if false | [#16719](https://github.com/musescore/MuseScore/pull/16719)
 
