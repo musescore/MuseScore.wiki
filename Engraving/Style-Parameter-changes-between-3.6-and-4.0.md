@@ -82,7 +82,7 @@ Setting | XML Name | Default | Description | Reference PR
 
 <sup><a name="removed">1</a>: never actually used; removed in 4.1 ([#17419](https://github.com/musescore/MuseScore/pull/17419/))
 
-<sup><a name="added41">2</a>: in 4.1 ([#17419](https://github.com/musescore/MuseScore/pull/17419/))
+<sup><a name="added41">2</a>: in 4.1
 
 ## TODO
 Settings that probably should be added based on new layout work that is being done
