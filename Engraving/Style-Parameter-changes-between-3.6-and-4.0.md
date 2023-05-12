@@ -78,7 +78,7 @@ Setting | XML Name | Default | Description | Reference PR
 | | `tremoloOutSidePadding` | 0.5 | The amount of padding between the tip of a stem and a tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
 | | `headerSlurTieDistance` | 1.0sp | Distance between the system header and the start of a slur/tie/line | [#12451](https://github.com/musescore/MuseScore/pull/12451)
 | | `alwaysShowSquareBracketsWhenEmptyStavesAreHidden` | false | Always show thin square brackets even if only one spanned stave is shown on the system | [#13634](https://github.com/musescore/MuseScore/pull/13634)
-| | `multiVoiceRestTwoSpaceOffset` <sup>[2](#added41)</sup> | false | Offset rests in multiple voices vertically by 2sp if true, by 1sp if false | [#16719](https://github.com/musescore/MuseScore/pull/16719)
+| Rests > Default vertical offset | `multiVoiceRestTwoSpaceOffset` <sup>[2](#added41)</sup> | false | Offset rests in multiple voices vertically by 2sp if true, by 1sp if false | [#16719](https://github.com/musescore/MuseScore/pull/16719)
 
 <sup><a name="removed">1</a>: never actually used; removed in 4.1 ([#17419](https://github.com/musescore/MuseScore/pull/17419/))
 
