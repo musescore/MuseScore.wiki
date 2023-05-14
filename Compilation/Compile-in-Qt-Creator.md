@@ -24,7 +24,7 @@ By default, Qt Creator creates build directories outside of the source folder, w
 
 To change the default build directory in Qt Creator:
 
-1. Go to __Edit > Preferences > Build and run__.
+1. Go to __Edit > Preferences > Build & Run__.
 2. Open the __Default Build Properties__ tab.
 3. Replace the __Default build directory__ text with `builds/%{JS: Util.asciify("%{Kit:FileSystemName}-%{BuildConfig:Name}")}`.
     - This will create build directories named like `builds/Desktop_Qt_5_15_2_MSVC2019_64bit-Debug`.
@@ -105,7 +105,7 @@ In the **CMake** section on the right:
     - If you followed our recommendation to change the [default CMAKE_INSTALL_PREFIX] then you should see that value here (i.e. `install`).
     - If you didn't follow our recommendation then you can change the value here, but note that the changes made here apply to the current configuration only, so you'll need to make the same change if you create a new configuration or re-configure the project with initial parameters.
 
-_Tip:_ Another variable you might want to change here is `BUILD_UNIT_TESTS`. See [[Fix the unit tests]].
+_Tip:_ Another variable you might want to change here is `MUE_BUILD_UNIT_TESTS`. See [[Fix the unit tests]].
 
 ### Edit Run settings
 [Edit Run settings]: #Edit-Run-settings
