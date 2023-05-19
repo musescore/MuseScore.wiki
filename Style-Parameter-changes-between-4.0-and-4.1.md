@@ -1,0 +1,33 @@
+This page lists style settings that were added, removed, or had their default values changed between the releases of MuseScore 4.0 and 4.1.
+
+## Settings with updated defaults
+
+Setting | XML Name | 4.0 Default | 4.1 Default | Reference PR
+--- | --- | --- | --- | ---
+Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6sp | [#15778](https://github.com/musescore/MuseScore/pull/15778)
+| | `palmMutePosAbove` | (0, -4) | (0, 0) | |
+| | `palmMutePosBelow` | (0, 4) | (0, 0) | |
+
+## Added settings
+
+Setting | XML Name | Default | Description | Reference PR
+| Rests > Default vertical offset | `multiVoiceRestTwoSpaceOffset` | false | Offset rests in multiple voices vertically by 2sp if true, by 1sp if false | [#16719](https://github.com/musescore/MuseScore/pull/16719)
+| | `dynamicsOverrideFont` | false | Use a different font for dynamics than the prevailing music font | |
+| | `dynamicsFont` | "Leland" | Font to use for dynamics, if overridden | |
+| | `dynamicsSize` | 1.0 | Scaling factor for size of dynamics | |
+| | `avoidBarLines` | true | Dynamics should avoid barlines | |
+| | `snapToDynamics` | true | Expression marks on same note as a dynamic should snap to the dynamic | |
+| | `centerOnNotehead` | true | Dynamics item with additional text should center the dynamic on the notehead | |
+| | `articulationStemHAlign` | Average | Horizontal alignment of articulations on stems | |
+| | `articulationKeepTogether` | true | Prefer keeping articulations close together where some are inside stave and some outside | |
+| | `harpPedalDiagram*` | - | Font, frame and placement settings for harp pedal diagrams | |
+| | `harpPedalTextDiagram*` | - | Font frame and placement settings for harp pedal text diagrams | |
+| | `tempoChange*` | - | Comprehensive text style settings for the new gradual tempo change type | |
+
+## Removed settings
+
+Setting | XML Name | Description | Reference PR
+--- | --- | --- | ---
+| | `shortStemStartLocation` | Introduced in 4.0, never exposed | |
+| | `minStaffSizeForAutoStems` | Introduced in 4.0, never exposed | [#17419](https://github.com/musescore/MuseScore/pull/17419/)
+| | `smallStaffStemDirection` | Introduced in 4.0, never exposed | [#17419](https://github.com/musescore/MuseScore/pull/17419/)
