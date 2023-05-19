@@ -11,6 +11,7 @@ Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6sp | [#15778](https
 ## Added settings
 
 Setting | XML Name | Default | Description | Reference PR
+--- | --- | --- | --- | ---
 | Rests > Default vertical offset | `multiVoiceRestTwoSpaceOffset` | false | Offset rests in multiple voices vertically by 2sp if true, by 1sp if false | [#16719](https://github.com/musescore/MuseScore/pull/16719)
 | | `dynamicsOverrideFont` | false | Use a different font for dynamics than the prevailing music font | |
 | | `dynamicsFont` | "Leland" | Font to use for dynamics, if overridden | |
