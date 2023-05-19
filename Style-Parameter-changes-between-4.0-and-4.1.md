@@ -29,8 +29,7 @@ Combined articulations | `articulationKeepTogether` | true | Prefer keeping arti
 
 These settings were introduced in 4.0 but never exposed or meaningfully used, and were removed as they became redundant.
 
-Setting | XML Name | Reference PR
---- | --- | ---
-| | `shortStemStartLocation` | |
-| | `minStaffSizeForAutoStems` | [#17419](https://github.com/musescore/MuseScore/pull/17419/)
-| | `smallStaffStemDirection` | [#17419](https://github.com/musescore/MuseScore/pull/17419/)
+XML Name | Reference PR
+--- | ---
+`minStaffSizeForAutoStems` | [#17419](https://github.com/musescore/MuseScore/pull/17419/)
+`smallStaffStemDirection` | [#17419](https://github.com/musescore/MuseScore/pull/17419/)
