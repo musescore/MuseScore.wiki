@@ -66,7 +66,7 @@ Setting | XML Name | Default | Description | Reference PR
 | | `stemLengthSmall` | 2.25 | The default stem length for small notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | `shortStemStartLocation` <sup>[1](#removed)</sup> | 1 | Number of spaces outside the staff that stems start to become reduced | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | `minStaffSizeForAutoStems` <sup>[1](#removed)</sup> | 4 | Minimum number of staff lines for automatic stem directions. Staves with fewer lines will have all stems pointing the same direction | [#9792](https://github.com/musescore/MuseScore/pull/9792)
-| | `smallStaffStemDirection` | Direction::UP | The default stem direction for small staves | [#9792](https://github.com/musescore/MuseScore/pull/9792)
+| | `smallStaffStemDirection` <sup>[1](#removed)</sup> | Direction::UP | The default stem direction for small staves | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | `preferStemDirectionMatchContext` | false | If notes on the middle line should match the stem direction of the surrounding notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | `keysigAccidentalDistance` | 0.3sp | Default gap between accidentals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
 | | `keysigNaturalDistance` | 0.4sp | Default gap between naturals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
