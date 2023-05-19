@@ -19,8 +19,8 @@ Setting | XML Name | Default | Description | Reference PR
 | | `avoidBarLines` | true | Dynamics should avoid barlines | |
 | | `snapToDynamics` | true | Expression marks on same note as a dynamic should snap to the dynamic | |
 | | `centerOnNotehead` | true | Dynamics item with additional text should center the dynamic on the notehead | |
-| | `articulationStemHAlign` | Average | Horizontal alignment of articulations on stems | |
-| | `articulationKeepTogether` | true | Prefer keeping articulations close together where some are inside stave and some outside | |
+Articulation alignment when positioned at the stem | `articulationStemHAlign` | Average | Options: stem, notehead, average | [#17303](https://github.com/musescore/MuseScore/pull/17303)
+Combined articulations | `articulationKeepTogether` | true | Prefer keeping articulations close together where some are inside stave and some outside | [#17303](https://github.com/musescore/MuseScore/pull/17303)
 | | `harpPedalDiagram*` | - | Font, frame and placement settings for harp pedal diagrams | |
 | | `harpPedalTextDiagram*` | - | Font frame and placement settings for harp pedal text diagrams | |
 | | `tempoChange*` | - | Comprehensive text style settings for the new gradual tempo change type | |
