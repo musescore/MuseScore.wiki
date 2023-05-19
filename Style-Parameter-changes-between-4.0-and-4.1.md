@@ -12,13 +12,13 @@ Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6sp | [#15778](https
 
 Setting | XML Name | Default | Description | Reference PR
 --- | --- | --- | --- | ---
-| Rests > Default vertical offset | `multiVoiceRestTwoSpaceOffset` | false | Offset rests in multiple voices vertically by 2sp if true, by 1sp if false | [#16719](https://github.com/musescore/MuseScore/pull/16719)
-| | `dynamicsOverrideFont` | false | Use a different font for dynamics than the prevailing music font | |
-| | `dynamicsFont` | "Leland" | Font to use for dynamics, if overridden | |
-| | `dynamicsSize` | 1.0 | Scaling factor for size of dynamics | |
-| | `avoidBarLines` | true | Dynamics should avoid barlines | |
-| | `snapToDynamics` | true | Expression marks on same note as a dynamic should snap to the dynamic | |
-| | `centerOnNotehead` | true | Dynamics item with additional text should center the dynamic on the notehead | |
+| Default vertical offset | `multiVoiceRestTwoSpaceOffset` | false | Offset rests in multiple voices vertically by 2sp if true, by 1sp if false | [#16719](https://github.com/musescore/MuseScore/pull/16719)
+Override score font | `dynamicsOverrideFont` | false | Use a different font for dynamics than the prevailing music font | [#17001](https://github.com/musescore/MuseScore/pull/17001)
+Font | `dynamicsFont` | "Leland" | Font to use for dynamics, if overridden | [#17001](https://github.com/musescore/MuseScore/pull/17001)
+Scale | `dynamicsSize` | 1.0 | Scaling factor for size of dynamics | [#17001](https://github.com/musescore/MuseScore/pull/17001)
+Avoid bar lines | `avoidBarLines` | true | Dynamics should avoid barlines | [#17001](https://github.com/musescore/MuseScore/pull/17001)
+Snap to dynamic | `snapToDynamics` | true | Expression marks on same note as a dynamic should snap to the dynamic | [#17001](https://github.com/musescore/MuseScore/pull/17001)
+Alignment with notehead | `centerOnNotehead` | true | Dynamics item with additional text should center the dynamic on the notehead | [#17001](https://github.com/musescore/MuseScore/pull/17001)
 Articulation alignment when positioned at the stem | `articulationStemHAlign` | Average | Options: stem, notehead, average | [#17303](https://github.com/musescore/MuseScore/pull/17303)
 Combined articulations | `articulationKeepTogether` | true | Prefer keeping articulations close together where some are inside stave and some outside | [#17303](https://github.com/musescore/MuseScore/pull/17303)
 | | `harpPedalDiagram*` | - | Font, frame and placement settings for harp pedal diagrams | |
