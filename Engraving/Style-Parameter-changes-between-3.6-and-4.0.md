@@ -35,7 +35,6 @@ Articulation minimum vertical distance | `articulationMinDistance` | 0.5sp | 0.4
 Articulation distance from notehead <sup>[5](#articulation)</sup> | `propertyDistanceHead` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
 Articulation distance from stem <sup>[4](#articulation)</sup> | `propertyDistanceStem` | 1.80sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
 Articulation distance from staff <sup>[5](#articulation)</sup> | `propertyDistance` | 1.00sp | 0.4sp | [#13522](https://github.com/musescore/MuseScore/pull/13522)
-Minimum multi-measure rest width <sup>[5](#changed41)</sup> | `minMMRestWidth` | 4sp | 6sp | [#15778](https://github.com/musescore/MuseScore/pull/15778)
 
 <sup><a name="distance">1</a>: These distance-related settings used to indicate distance between the centers of elements. Now, they refer to the distance from the right side of one to the left side of the other. Consequently, the default values have been reduced somewhat. When migrating a score from an older version, the appropriate calculations are made to give the same visual result.</sup>
 
@@ -45,8 +44,6 @@ Minimum multi-measure rest width <sup>[5](#changed41)</sup> | `minMMRestWidth` |
 
 <sup><a name="articulation">5</a>: previously called 'Notehead distance', 'Stem distance' and 'Articulation distance'
 
-<sup><a name="changed41">6</a>: in 4.1
-
 ## Removed settings
 
 Setting | XML Name | Description| Reference PR
@@ -54,7 +51,7 @@ Setting | XML Name | Description| Reference PR
 Beam distance | `beamDistance` | Superseded by `useWideBeams` | [#9937](https://github.com/musescore/MuseScore/pull/9937)
 Progression (of stem shortening) | `shortStemProgression` | Fixed at 0.25 | [#12472](https://github.com/musescore/MuseScore/pull/12472)
 
-## Added Settings
+## Added settings
 Mostly not yet exposed in the UI.
 
 Setting | XML Name | Default | Description | Reference PR 
@@ -73,17 +70,10 @@ Setting | XML Name | Default | Description | Reference PR
 | | `preferStemDirectionMatchContext` | false | If notes on the middle line should match the stem direction of the surrounding notes | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 | | `keysigAccidentalDistance` | 0.3sp | Default gap between accidentals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
 | | `keysigNaturalDistance` | 0.4sp | Default gap between naturals in key signatures | [#9389](https://github.com/musescore/MuseScore/pull/9389)
-| | `useWideBeams` | false | If beams are 1-space apart instead of the default 0.75-spaces | [#9937](https://github.com/musescore/MuseScore/pull/9937)
+| Beam distance | `useWideBeams` | false | If beams are 1-space apart instead of the default 0.75-spaces | [#9937](https://github.com/musescore/MuseScore/pull/9937)
 | | `tremoloNoteSidePadding` | 1.25 | The amount of padding between a note and its tremolo (measuring from vertical centre of notehead to top/bottom of tremolo bounding box) | [#10131](https://github.com/musescore/MuseScore/pull/10131)
 | | `tremoloOutSidePadding` | 0.5 | The amount of padding between the tip of a stem and a tremolo | [#10131](https://github.com/musescore/MuseScore/pull/10131)
 | | `headerSlurTieDistance` | 1.0sp | Distance between the system header and the start of a slur/tie/line | [#12451](https://github.com/musescore/MuseScore/pull/12451)
 | | `alwaysShowSquareBracketsWhenEmptyStavesAreHidden` | false | Always show thin square brackets even if only one spanned stave is shown on the system | [#13634](https://github.com/musescore/MuseScore/pull/13634)
-| Rests > Default vertical offset | `multiVoiceRestTwoSpaceOffset` <sup>[2](#added41)</sup> | false | Offset rests in multiple voices vertically by 2sp if true, by 1sp if false | [#16719](https://github.com/musescore/MuseScore/pull/16719)
 
-<sup><a name="removed">1</a>: never actually used; removed in 4.1 ([#17419](https://github.com/musescore/MuseScore/pull/17419/))
-
-<sup><a name="added41">2</a>: in 4.1
-
-## TODO
-Settings that probably should be added based on new layout work that is being done
-* Distance from right barline of system for continued slurs/ties/lines ([#8953](https://github.com/musescore/MuseScore/pull/8953))
+<sup><a name="removed">1</a>: never exposed; removed in 4.1
