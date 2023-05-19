@@ -9,7 +9,7 @@ Setting | XML Name | 3.6 Default | 4.0 Default | Reference PR
 Thick barline distance <sup>[1](#distance)</sup> | `endBarDistance` | 0.70sp | 0.37sp | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 Double barline distance <sup>[1](#distance)</sup> | `doubleBarDistance` | 0.55sp | 0.37sp | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 Repeat barline to dots distance <sup>[1](#distance)</sup> | `repeatBarlineDotSeparation` | 0.70sp | 0.37sp | [#9138](https://github.com/musescore/MuseScore/pull/9138)
-Footer offset <sup>[2](#offset)</sup> | `footerOffset` | PointF(0.0, 5.0) | PointF(0.0, 0.0) | [#9193](https://github.com/musescore/MuseScore/pull/9193)
+Footer offset <sup>[2](#offset)</sup> | `footerOffset` | (0.0, 5.0) | (0.0, 0.0) | [#9193](https://github.com/musescore/MuseScore/pull/9193)
 Dynamics font sizes | `dynamicsFontSize` | 11pt | 10pt | [#9395](https://github.com/musescore/MuseScore/pull/9395)
 Stem width | `stemWidth` | 0.11sp | 0.10sp | [#9792](https://github.com/musescore/MuseScore/pull/9792)
 Shortest stem | `shortestStem` | 2.25sp | 2.5 (no units) | [#9792](https://github.com/musescore/MuseScore/pull/9792)
