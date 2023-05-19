@@ -27,7 +27,7 @@ Combined articulations | `articulationKeepTogether` | true | Prefer keeping arti
 
 ## Removed settings
 
-These settings were introduced in 4.0 but never exposed or meaningfully used.
+These settings were introduced in 4.0 but never exposed or meaningfully used, and were removed as they became redundant.
 
 Setting | XML Name | Reference PR
 --- | --- | ---
