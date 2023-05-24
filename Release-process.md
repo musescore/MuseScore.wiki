@@ -1,5 +1,3 @@
-(This page is valid after merging https://github.com/musescore/MuseScore/pull/14955)
-
 ## Prepare a branch
 
 Example: 4.0.0-alpha < 4.0.0-alpha.1 < 4.0.0-alpha.beta < 4.0.0-beta < 4.0.0-beta.2 < 4.0.0-beta.11 < 4.0.0-rc.1 < 4.0.0
