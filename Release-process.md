@@ -7,7 +7,7 @@ Example: 4.0.0-alpha < 4.0.0-alpha.1 < 4.0.0-alpha.beta < 4.0.0-beta < 4.0.0-bet
 
 ## Prepare builds
 
-When the branch is ready for release, go to [Actions](https://github.com/Eism/MuseScore/actions) and prepare builds for each platform. 
+When the branch is ready for release, go to [Actions](https://github.com/musescore/MuseScore/actions) and prepare builds for each platform. 
 
 For example: 
 1. Go to [CI Linux MU4](https://github.com/musescore/MuseScore/actions/workflows/ci_linux_mu4.yml). 
@@ -21,7 +21,7 @@ For example:
 
 1. Create a tag on the last commit of the branch in the format 'v\<branch name\>' and push it to GitHub. 
 2. Create a new release. 
-   1. On GitHub go to [Releases page](https://github.com/Eism/MuseScore/releases) and click [Draft a new release](https://github.com/Eism/MuseScore/releases/new). 
+   1. On GitHub go to [Releases page](https://github.com/musescore/MuseScore/releases) and click [Draft a new release](https://github.com/musescore/MuseScore/releases/new). 
    2. Choose a newly created tag, select a release branch as a target, and fill in a release title and description. Please note that the description should not contain links, as the editor does not currently support Html. 
    3. Attach .msi, .dmg, .AppImage, .AppImage.zsync from step 3. 
    4. For alpha, beta, rc choose 'Set as a pre-release'. For release select 'Set as the latest release'. 
