@@ -37,5 +37,5 @@ XML Name | Reference PR
 ## Renamed settings
 
 Old XML Name | New XM  name | Reference PR
---- | ---
+--- | --- | ---
 `pedalListStyle` | `pedalLineStyle`| [#12133](https://github.com/musescore/MuseScore/pull/12133/)
