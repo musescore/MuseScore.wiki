@@ -39,3 +39,4 @@ XML Name | Reference PR
 Old XML Name | New XM  name | Reference PR
 --- | --- | ---
 `pedalListStyle` | `pedalLineStyle`| [#12133](https://github.com/musescore/MuseScore/pull/12133/)
+| `dontHideStavesInFirstSystem` |
