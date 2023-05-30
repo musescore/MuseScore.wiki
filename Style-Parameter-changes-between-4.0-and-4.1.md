@@ -1,4 +1,4 @@
-This page lists style settings that were added, removed, or had their default values changed between the releases of MuseScore 4.0 and 4.1.
+This page lists style settings that were added, removed, renamed, or had their default values changed between the releases of MuseScore 4.0 and 4.1.
 
 ## Settings with updated defaults
 
