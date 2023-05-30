@@ -33,3 +33,9 @@ XML Name | Reference PR
 --- | ---
 `minStaffSizeForAutoStems` | [#17419](https://github.com/musescore/MuseScore/pull/17419/)
 `smallStaffStemDirection` | [#17419](https://github.com/musescore/MuseScore/pull/17419/)
+
+## Renamed settings
+
+Old XML Name | New XM  name | Reference PR
+--- | ---
+`pedalListStyle` | `pedalLineStyle`| [#12133](https://github.com/musescore/MuseScore/pull/12133/)
