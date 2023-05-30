@@ -117,8 +117,8 @@ When surrounded by spaces, `&` just means "and". It should be translated to a wo
 
 Source string (`en`) | German translation (`de`) | Italian translation (`it`)
 :---:|:---:|:---:
-_Repeats & jumps_ | _Wiederholungen & sprünge_ | _Salti e ripetizioni_
-_Breaths & pauses_ | _Atemzeichen & zäsuren_ | _Respiri e cesure_
+_Repeats & jumps_ | _Wiederholungen & Sprünge_ | _Salti e ripetizioni_
+_Breaths & pauses_ | _Atemzeichen & Zäsuren_ | _Respiri e cesure_
 
 #### & mnemonics
 [& mnemonics]: #-mnemonics
@@ -147,12 +147,14 @@ See Microsoft's guidelines for help choosing mnemonics to use as access keys:
 #### Double &
 [Double &]: #double-
 
+Note: those don't seem to exist anymore in the current version.
+
 It may occasionally be necessary to use `&` as itself (e.g. to mean "and") in a string that already contains a mnemonic. This is achieved by doubling the `&` symbol in places where you want it to appear as itself. `&&` in a source or translated string will appear as a single `&` in the UI.
 
 Source string (`en`) | German translation (`de`) | Italian translation (`it`)
 :---:|:---:|:---:
-_&Repeats && jumps_ | _Wiederholungen && &sprünge_ | _Salti e &ripetizioni_
-_Breaths && pa&uses_ | _Atemzeichen && zäsuren_ | _R&espiri e cesure_
+_&Repeats && jumps_ | _Wiederholungen && &Sprünge_ | _Salti e &ripetizioni_
+_Breaths && pa&uses_ | _Atemzeichen && Zäsuren_ | _R&espiri e cesure_
 
 Notice that the German translator did not provide a mnemonic for _Atemzeichen && zäsuren_ (there is no requirement to provide mnemonics, although it is recommended to do so). Nevertheless, _Atemzeichen && zäsuren_ still needs the double ampersand because the source string contains a mnemonic.
 
