@@ -1,10 +1,13 @@
 This page lists style settings that were added, removed, renamed, or had their default values changed between the releases of MuseScore 4.0 and 4.1.
 
+The following setting is always reset to the new defaults when migrating a score to 4.1: `chordLineThickness`.
+
 ## Settings with updated defaults
 
 Setting | XML Name | 4.0 Default | 4.1 Default | Reference PR
 --- | --- | --- | --- | ---
 Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6sp | [#15778](https://github.com/musescore/MuseScore/pull/15778)
+| | `chordLineThickness` | 0.006sp (!) | 0.16sp | [#16292](https://github.com/musescore/MuseScore/pull/16292)
 | | `palmMutePosAbove` | (0, -4) | (0, 0) | |
 | | `palmMutePosBelow` | (0, 4) | (0, 0) | |
 
