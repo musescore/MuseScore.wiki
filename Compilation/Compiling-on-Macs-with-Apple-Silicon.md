@@ -1,6 +1,15 @@
 It is not yet possible to create a native Apple Silicon (ARM) build, mainly because Qt 5.15 (which we are using) does not support ARM yet. Therefore, you will need to build in Intel mode (x86_64) and run under Rosetta 2. 
 
+## Contents
+
+- [Method 1: Using a Dual HomeBrew Installation]
+- [Method 2: Creating a Dedicated Iterm2]
+- [Qt Creator]
+- [Known issues]
+    - [macOS asks "MuseScore would like to access files in your Desktop folder" too often]
+
 ## Method 1: Using a Dual HomeBrew Installation
+[Method 1: Using a Dual HomeBrew Installation]: #method-1-using-a-dual-homebrew-installation
 
 This is the official, easiest, most convenient and non-destructive method.
 
@@ -69,6 +78,7 @@ set(ENV{PATH} "/usr/local/bin:$ENV{PATH}")
 
 
 ## Method 2: Creating a Dedicated Iterm2
+[Method 2: Creating a Dedicated Iterm2]: #method-2-creating-a-dedicated-iterm2
 
 If you use the [Iterm2](https://iterm2.com) terminal application, and you don't need to use HomeBrew for anything else, you can alternatively use the following method.
 
@@ -128,6 +138,7 @@ set(ENV{PATH} "/usr/local/bin:$ENV{PATH}")
 ```
 
 ## Qt Creator
+[Qt Creator]: #qt-creator
 
 After installing the required packages using one of the methods above, you should also be able to compile MuseScore in Qt Creator using these instructions: [[Compile in Qt Creator]].
 
@@ -148,3 +159,30 @@ Unofficial information added by a community member:
 > Ensure that the two environment variables we just set show up in "Environment" under "Run Settings". If not, ensure it is set to "Build Environment". This is important for dynamic library loading at runtime.
 >
 > At this point, you should be done! Go ahead and run in debug mode and see if there are any errors.
+
+
+## Known issues
+[Known issues]: #known-issues
+
+### macOS asks "MuseScore would like to access files in your Desktop folder" too often
+[macOS asks "MuseScore would like to access files in your Desktop folder" too often]: #macos-asks-musescore-would-like-to-access-files-in-your-desktop-folder-too-often
+
+Every time that you have compiled MuseScore, macOS should ask this one time (one time per folder: Desktop, Documents, Downloads). But on Apple Silicon Macs, the security is a bit more strict; this causes macOS to ask permission again and again, for every single operation MuseScore does with the file system. So, also when loading the list of recent files, macOS will ask it for each recent file again. This is annoying and not workable. The solution is to codesign the compiled MuseScore app. That means running the following command:
+```
+codesign --force --deep --sign - /path/to/install/directory/mscore.app
+```
+where `/path/to/install/directory` is the path specified in `CMAKE_INSTALL_PREFIX`.
+
+In Qt Creator, this can be done too:
+
+1. Go to Projects mode
+2. Go to "Run"
+3. Under Deployment, click "Add Deploy Step" and then "Custom Process Step"
+4. Enter the following information:
+    - Command: `codesign`
+    - Arguments: `--force --deep --sign - /path/to/install/directory/mscore.app` where `/path/to/install/directory` is the path specified in `CMAKE_INSTALL_PREFIX`.
+    - (Working directory does not matter.)
+
+If the install directory is `/Users/casper/Desktop/MuseScore/MuseScore4_Qt6.install`, then the result should look like this:
+
+<img width="1440" alt="Setting up the codesign step in Qt Creator" src="https://github.com/musescore/MuseScore/assets/48658420/434048ac-1b0d-4f1e-83bb-a6ac32c44eaa">
