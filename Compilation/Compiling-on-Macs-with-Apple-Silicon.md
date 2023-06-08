@@ -9,6 +9,7 @@ Which one you should choose, depends on the version of the dependencies that you
 
 - [Compiling in x86_64 mode, method 1: Using a Dual HomeBrew Installation]
 - [Compiling in x86_64 mode, method 2: Creating a Dedicated Iterm2]
+- [Compiling in arm64 mode]
 - [Qt Creator]
 - [Known issues]
     - [macOS asks "MuseScore would like to access files in your Desktop folder" too often]
@@ -141,6 +142,11 @@ You probably don't want to specify those PATHs every time you run the script. As
 set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/clang_64") # or wherever Qt is located; note that we are not adding "/bin" to the path
 set(ENV{PATH} "/usr/local/bin:$ENV{PATH}")
 ```
+
+## Compiling in arm64 mode
+[Compiling in arm64 mode]: #compiling-in-arm64-mode
+
+// TODO
 
 ## Qt Creator
 [Qt Creator]: #qt-creator
