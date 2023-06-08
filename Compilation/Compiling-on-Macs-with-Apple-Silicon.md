@@ -1,15 +1,20 @@
-It is not yet possible to create a native Apple Silicon (ARM) build, mainly because Qt 5.15 (which we are using) does not support ARM yet. Therefore, you will need to build in Intel mode (x86_64) and run under Rosetta 2. 
+If you have a Mac with Apple Silicon, you have several options for compiling MuseScore. You can compile either in x86_64 mode ("Intel mode"; will use Rosetta 2 when running on Apple Silicon Mac), or in arm64 mode ("native mode"). Soon, it will also be possible to create a Universal build, combining both architectures in one executable.
+
+Which one you should choose, depends on the version of the dependencies that you have installed:
+- If you have installed Qt 5.15.2 via the Qt Online Installer, you will need to compile in x86_64 mode. 
+- If you have an arm64 version of Qt 5.15.x, for example installed via arm64 HomeBrew, you need to compile in arm64 mode.
+- If you have a Universal version of Qt 5.15.9 or higher, for example self-built, then you can create a Universal build of MuseScore.
 
 ## Contents
 
-- [Method 1: Using a Dual HomeBrew Installation]
-- [Method 2: Creating a Dedicated Iterm2]
+- [Compiling in x86_64 mode, method 1: Using a Dual HomeBrew Installation]
+- [Compiling in x86_64 mode, method 2: Creating a Dedicated Iterm2]
 - [Qt Creator]
 - [Known issues]
     - [macOS asks "MuseScore would like to access files in your Desktop folder" too often]
 
-## Method 1: Using a Dual HomeBrew Installation
-[Method 1: Using a Dual HomeBrew Installation]: #method-1-using-a-dual-homebrew-installation
+## Compiling in x86_64 mode, method 1: Using a Dual HomeBrew Installation
+[Compiling in x86_64 mode, method 1: Using a Dual HomeBrew Installation]: #compiling-in-x86_64-mode-method-1-using-a-dual-homebrew-installation
 
 This is the official, easiest, most convenient and non-destructive method.
 
@@ -77,8 +82,8 @@ set(ENV{PATH} "/usr/local/bin:$ENV{PATH}")
 ```
 
 
-## Method 2: Creating a Dedicated Iterm2
-[Method 2: Creating a Dedicated Iterm2]: #method-2-creating-a-dedicated-iterm2
+## Compiling in x86_64 mode, method 2: Creating a Dedicated Iterm2
+[Compiling in x86_64 mode, method 2: Creating a Dedicated Iterm2]: #compiling-in-x86_64-mode-method-2-creating-a-dedicated-iterm2
 
 If you use the [Iterm2](https://iterm2.com) terminal application, and you don't need to use HomeBrew for anything else, you can alternatively use the following method.
 
