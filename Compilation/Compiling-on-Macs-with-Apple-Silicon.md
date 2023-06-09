@@ -119,7 +119,7 @@ Important: if using x86_64 Method 2, the following commands need to be run in th
 
 Firstly, we need to find the path to Qt.
   - If installed using Homebrew (ARM64), this is usually found at `/opt/homebrew/Cellar/qt@5/5.15.x/bin`.
-  - If installed using the Qt Online Installer, this is usually found at `~/Qt/5.15.x/clang_64/bin`.
+  - If installed using the Qt Online Installer (x86_64), this is usually found at `~/Qt/5.15.x/clang_64/bin`.
 
 ```zsh
 # In the root directory of the project, run:
@@ -138,6 +138,8 @@ You probably don't want to specify those PATHs every time you run the script. As
 set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/clang_64") # or wherever Qt is located; note that we are not adding "/bin" to the path
 set(ENV{PATH} "/usr/local/bin:$ENV{PATH}") # only include this line if building for x86_64
 ```
+
+If your build is failing, this is often due to corrupted configuration files from a previous failed build. Delete all directories inside `builds`, then start again, following the wiki closely.
 
 ## Compiling with Qt Creator
 [Compiling with Qt Creator]: #compiling-with-qt-creator
