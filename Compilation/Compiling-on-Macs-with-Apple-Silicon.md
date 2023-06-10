@@ -15,7 +15,7 @@ If you have not yet installed Qt, we recommend building natively (ARM64 mode) as
     - [Method 2: Creating a Dedicated Iterm2]
 - [Compiling from the Command Line]
 - [Compiling with Qt Creator]
-- [Known issues]
+- [Common issues]
     - [macOS asks "MuseScore would like to access files in your Desktop folder" too often]
 
 ## Setup
@@ -165,8 +165,8 @@ Unofficial information added by a community member:
 > At this point, you should be done! Go ahead and run in debug mode and see if there are any errors.
 
 
-## Known issues
-[Known issues]: #known-issues
+## Common issues
+[Common issues]: #common-issues
 
 ### macOS asks "MuseScore would like to access files in your Desktop folder" too often
 [macOS asks "MuseScore would like to access files in your Desktop folder" too often]: #macos-asks-musescore-would-like-to-access-files-in-your-desktop-folder-too-often
