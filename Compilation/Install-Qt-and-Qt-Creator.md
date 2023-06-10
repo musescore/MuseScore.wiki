@@ -104,7 +104,7 @@ __macOS:__ Select __macOS__ (uses the Clang compiler).
 __Windows:__ Select *one* of the following:
 
 - __MSVC__ (recommended if you already have Visual Studio installed, not VS Code)
-- __MinGW__ (recommended if you don't have Visual Studio)
+- ~__MinGW__ (recommended if you don't have Visual Studio)~ At least currently, compiling with MinGW is not possible, you will need to install Visual Studio and use MSVC.
 
 If you pick the prebuilt component for MinGW then remember to install MinGW itself from the "Developer and Designer Tools" section at the bottom of the tree view. It's around 500 MB, but it's much smaller than Visual Studio.
 
