@@ -14,6 +14,7 @@ Testing
     - [[Accessibility testing]]
     - [[Reporting bugs and issues]]
 - Automatic testing
+    - [[Unit Tests]]
     - [[Visual Tests]]  
 
 Translation
