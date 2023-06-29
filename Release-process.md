@@ -19,7 +19,7 @@ For example:
 
 ## Prepare a release on GitHub
 
-1. Create a tag on the last commit of the branch in the format 'v\<branch name\>' and push it to GitHub. 
+1. Create a tag on the last commit of the branch in the format 'v\<branch name\>' and push it to GitHub. For example, v4.0.0-alpha
 2. Create a new release. 
    1. On GitHub go to [Releases page](https://github.com/musescore/MuseScore/releases) and click [Draft a new release](https://github.com/musescore/MuseScore/releases/new). 
    2. Choose a newly created tag, select a release branch as a target, and fill in a release title and description. Please note that the description should not contain links, as the editor does not currently support Html. 
