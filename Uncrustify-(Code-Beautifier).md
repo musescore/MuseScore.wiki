@@ -29,7 +29,7 @@ Copy the file in `hooks/pre-commit.sh` to `.git/hooks/pre-commit`
 1. Open Qt Creator
 2. Click the checkmark on Help &#8594; About Plugins &#8594; C++ &#8594; Beautifier
 3. Click close and you will be prompted to restart Qt Creator. Therefore, do so
-4. Click Tool &#8594; Options &#8594; Beautifier
+4. Click Edit &#8594; Preferences... &#8594; Beautifier section in the left panel
 5. Now, check `Enable auto format on file save` and also change the tool to Uncrustify
 6. Now go to the Uncrustify tab
 7. Put in your the path of uncrustify.exe (which is in bin in the Uncrustify folder) or simply browse it
