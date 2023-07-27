@@ -4,7 +4,7 @@
 - [Running test builds]
 
 ## Downloading Nightly Builds
-[Downloading Nightly Builds]: #Downloading-Nightly-Builds
+[Downloading Nightly Builds]: #downloading-nightly-builds
 
 Every night, a test build is created from the very latest development version of MuseScore. You can download these test builds from the following server: https://ftp.osuosl.org/pub/musescore-nightlies/.  
 <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 05 37" src="https://user-images.githubusercontent.com/48658420/196005682-840b1c84-3a4a-4c94-b7f0-ac47e1e58183.png">
@@ -17,7 +17,7 @@ This should bring you to a page like this:
 The builds are sorted by date; the newest one is at the top. You can also simply use the build called "Latest", which always points to the latest build.
 
 ## Downloading Builds from Pull Requests
-[Downloading Builds from Pull Requests]: #Downloading-Builds-from-Pull-Requests
+[Downloading Builds from Pull Requests]: #downloading-builds-from-pull-requests
 
 New fixes and changes are offered through [Pull Requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests). This lets you to review and test the changes before they are promoted to the master branch. 
 
@@ -46,7 +46,7 @@ When a developer opens or amends a Pull Request, a test build is created. In ord
 
 
 ## Running Test Builds
-[Running Test Builds]: #Running-Test-Builds
+[Running Test Builds]: #running-test-builds
 
 ### macOS
 0. For Pull Request builds only: if the downloaded file is a .zip file, unpack it (for example using macOS's built-in Archive Utility). Otherwise, your browser has already unpacked it for you. Open the resulting folder.
