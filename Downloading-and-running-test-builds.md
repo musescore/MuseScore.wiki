@@ -19,34 +19,43 @@ The builds are sorted by date; the newest one is at the top. You can also simply
 ## Downloading Builds from Pull Requests
 [Downloading Builds from Pull Requests]: #downloading-builds-from-pull-requests
 
-New fixes and changes are offered through [Pull Requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests). This lets you to review and test the changes before they are promoted to the master branch. 
+New fixes and changes are offered through [Pull Requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests). This allows us to review and test the changes before they are promoted to the master branch.
 
-When a developer opens or amends a Pull Request, a test build is created. In order to download this build, you need to be logged in with your GitHub account. Then do the following: 
+When a developer opens or amends a Pull Request, a test build is created. This enables you to run their code without having to compile it yourself. But don't forget, their code hasn't been approved yet, so only do this if you trust the developer in question.
 
-1. Navigate to the web page of the Pull Request. Here, we will use PR [#13774](https://github.com/musescore/MuseScore/pull/13774) as an example.
+In order to download the test build:
+ 
+1. [Sign in](https://github.com/login) to your GitHub account (it's free to [create one](https://github.com/signup) if you need to).
 
-2. Switch to the "Checks" tab at the top of the page:  
+2. Navigate to the web page of the Pull Request. Here, we will use PR [#13774](https://github.com/musescore/MuseScore/pull/13774) as an example.
+
+3. Switch to the "Checks" tab at the top of the page:  
     <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 31 31" src="https://user-images.githubusercontent.com/48658420/196006457-fe55087f-d6af-4f52-80a9-737043f31413.png">
 
-3. In the side bar, you should see among others:
-    - CI_MacOS MU4
-    - CI_Linux MU4
-    - CI_Windows MU4
+4. In the side bar, you should see among others:
+
+    - CI_MacOS
+    - CI_Linux
+    - CI_Windows
 
     Click the one corresponding to your OS. (Click on the name itself; _not_ on the little '>' icon in front of it.
 
     Example for Windows:  
     <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 37 09" src="https://user-images.githubusercontent.com/48658420/196006620-5f0e76c3-a6eb-41e4-aa8f-53e3e24acdc4.png">
 
-4. This should bring you to a page like this:  
+5. This should bring you to a page like this:  
     <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 39 36" src="https://user-images.githubusercontent.com/48658420/196006681-109ac092-80fc-4000-8dc9-962bd2310bf5.png">
 
-5. At the bottom of this page, in the "Artifacts" section, you should find a download link to download the test build:  
+6. At the bottom of this page, in the "Artifacts" section, you should find a download link to download the test build:  
     <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 42 24" src="https://user-images.githubusercontent.com/48658420/196006803-6b93de22-633c-49f0-9ce6-83ed5330a93b.png">
+
+    If you can't click the artifact link then either the artifact has expired (they are deleted after a month or so) or you are not signed in to GitHub.
 
 
 ## Running Test Builds
 [Running Test Builds]: #running-test-builds
+
+Remember, test builds contain code that has not yet been checked and approved by our internal team. Only run test builds if you trust the developer in question. Always keep an external backup of important files.
 
 ### macOS
 0. For Pull Request builds only: if the downloaded file is a .zip file, unpack it (for example using macOS's built-in Archive Utility). Otherwise, your browser has already unpacked it for you. Open the resulting folder.
