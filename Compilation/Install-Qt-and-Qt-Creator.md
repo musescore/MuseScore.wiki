@@ -1,12 +1,23 @@
 ## Summary
 
-- [Installing via the online installer (recommended)]
-- [Installing via a package manager (not recommended)]
-- [Fixing the "Qt not found" CMake error]
-- [Workaround for Qt Creator scaling issue on Linux]
+- __[Install via the online installer (recommended)]__
+    1. [Download the online installer]
+    2. [Run the online installer]
+    3. [Sign in to your Qt Account]
+    4. [Agree to the open source license]
+    5. [Perform a custom installation]
+    6. [Select Qt components]
+        - [Choosing the prebuilt component]
+    7. [Finish installation]
+    8. [Qt Maintenance Tool]
+- __[Install via a package manager (not recommended)]__
+    - [Debian-based systems]
+- __[Errors and workarounds]__
+    - [Qt not found]
+    - [Small icons in Qt Creator on Linux]
 
-## Installing via the online installer (recommended)
-[Installing via the online installer (recommended)]: #Installing-via-the-online-installer-recommended
+## Install via the online installer (recommended)
+[Install via the online installer (recommended)]: #Install-via-the-online-installer-recommended
 
 __This method requires creating an account with Qt. Use the other method if this bothers you.__
 
@@ -15,12 +26,14 @@ The advantage of having a Qt Account is that you can use it to report bugs in Qt
 [Qt Bug Reports]: https://bugreports.qt.io/secure/BrowseProjects.jspa?sortColumn=projectCategoryId&sortOrder=ascending
 
 ### Download the online installer
+[Download the online installer]: #Download-the-online-installer
 
 Visit https://www.qt.io/download-qt-installer and click "Download" to save the installer on your machine.
 
 You'll only use the installer file once and never again, so there's no need to save it anywhere special.
 
 ### Run the online installer
+[Run the online installer]: #Run-the-online-installer
 
 __Windows__
 
@@ -49,6 +62,7 @@ sudo apt install libxcb-xinerama0
 ```
 
 ### Sign in to your Qt Account
+[Sign in to your Qt Account]: #Sign-in-to-your-Qt-Account
 
 The installer will ask you to log in and you can't skip this part (boo!).
 
@@ -62,27 +76,30 @@ If you don't have a Qt Account you'll need to create one now. You'll be asked fo
 You will then be asked to check your inbox for a verification email, and given the option to fill in some account details on the Qt website. (They ask for a phone number but you don't have to give this.)
 
 ### Agree to the open source license
+[Agree to the open source license]: #Agree-to-the-open-source-license
 
 Read the license terms (go on!) and tick the box to say you approve (if you do).
 
 - If you are being paid to use Qt on behalf of a company then you should enter the company's name here.
 - Otherwise tick the box to say you are an individual.
 
-### Custom installation
+### Perform a custom installation
+[Perform a custom installation]: Perform-a-custom-installation
 
-Use the default installation folder (unless you have a reason not to), but make sure you do a __custom installation__. Don't choose a default installation option.
+Use the default installation folder (unless you have a good reason not to), but make sure you select __custom installation__. Don't choose a default installation option.
 
 ### Select Qt components
+[Select Qt components]: #Select-Qt-components
 
 1. Use the __Select Categories__ filter to display only __LTS__ (Long Term Support) releases.
 
 2. In the tree view, expand the component group named __Qt__.
 
-3. Expand (don't select) the __latest Qt LTS release__ in the Qt 5 series (currently __Qt 5.15.2__).
+3. Expand (don't select) the __latest LTS release in the Qt 5 series__ (currently __Qt 5.15.2__).
 
 4. From this release, select only *two* things:
-    1. The main __prebuilt component__ for your compiler (more details [below][Choosing the prebuilt component]).
-    2. __Qt Network Authorization__ (and also __Qt WebEngine__ if building on the 3.x branch)
+    1. The main __prebuilt component__ for your compiler (see [Choosing the prebuilt component] below).
+    2. __Qt Network Authorization__ (and also __Qt WebEngine__ if building on the 3.x branch).
 
 5. At the bottom of the tree view, expand __Developer and Designer Tools__.
 
@@ -109,12 +126,14 @@ __Windows:__ Select *one* of the following:
 If you pick the prebuilt component for MinGW then remember to install MinGW itself from the "Developer and Designer Tools" section at the bottom of the tree view. It's around 500 MB, but it's much smaller than Visual Studio.
 
 ### Finish installation
+[Finish installation]: #Finish-installation
 
 Click Next, accept some more licenses, and then wait while the selected components are downloaded and installed.
 
 Once this is all finished you can delete the online installer (`.exe`/`.dmg`/`.run` file) because you won't need it again.
 
 ### Qt Maintenance Tool
+[Qt Maintenance Tool]: #Qt-Maintenance-Tool
 
 In future, if you need to update or remove Qt or Qt Creator, or if you want to install different Qt components, this can be done using the Maintenance Tool program located in the Qt installation folder. The default location is:
 
@@ -124,64 +143,89 @@ __macOS:__ `~/Qt/MaintenanceTool`
 
 __Windows:__ `C:\Qt\MaintenanceTool.exe`
 
-The tool should show up in a search for "Maintenance Tool" on Linux or macOS. On Windows, you might want to put a shortcut in your Start Menu. To do this, right-click on the file and choose "copy", then go to *one* of these folders, right-click and choose "Paste shortcut":
+The tool should show up in a search for "Maintenance Tool" on Linux or macOS. On Windows, you might want to put a shortcut in your Start menu. To do this, right-click on the file and choose "copy", then go to *one* of these folders, right-click and choose "Paste shortcut":
 
 - Start menu for all users: `%ProgramData%\Microsoft\Windows\Start Menu\Programs`
 - Start menu just for you: `%APPDATA%\Microsoft\Windows\Start Menu\Programs`
 
 
-## Installing via a package manager (not recommended)
-[Installing via a package manager (not recommended)]: #Installing-via-a-package-manager-not-recommended
+## Install via a package manager (not recommended)
+[Install via a package manager (not recommended)]: #Install-via-a-package-manager-not-recommended
 
-Using a package manager may seem quicker and easier than using the online installer, but most package managers don't allow you to pick the version of the things you install, so it's pot-luck whether it gives you the right one.
+Installing via package manger can be quick and easy. However, the Qt provided by your package manager might be:
+
+- The wrong version of Qt (MuseScore uses Qt 5.15).
+- Updated at any time, breaking a build that was previously working.
+- Patched (modified) to behave slightly differently compared to upstream Qt.
+    - You might encounter bugs not present in the upstream version, which can be hard to pin down.
+
+For these reasons, we recommend that you install Qt [via the online installer][Install via the online installer (recommended)] rather than via a package manager.
 
 ### Debian-based systems
+[Debian-based systems]: #Debian-based-systems
 
-If your repository has Qt 5.15 or later, install Qt by (as root):
-
-```
-apt install qtbase5-dev qttools5-dev qttools5-dev-tools qtwebengine5-dev \
-qtscript5-dev libqt5xmlpatterns5-dev libqt5svg5-dev libqt5webkit5-dev \
-qtbase5-private-dev libqt5x11extras5-dev qtdeclarative5-dev qtquickcontrols2-5-dev \
-qml-module-qtquick-controls2 qml-module-qtquick-window2 qml-module-qtquick2 \
-qml-module-qtgraphicaleffects qml-module-qtqml-models2 libqt5quicktemplates2-dev \
-qtquickcontrols2-5-dev libqt5x11extras5 libqt5x11extras5-dev libqt5networkauth5 \
-libqt5networkauth5-dev qtbase5-private-dev
-```
-
-To run MuseScore, you will also need (as root):
+You can check the available Qt version with:
 
 ```
-apt install qml-module-qtquick-dialogs qml-module-qtquick-controls \
-qml-module-qtquick-layouts
-qml-module-qtquick-window2
+apt show qtbase5-dev
+```
+
+If your repository has Qt 5.15 or later (not Qt 6), you can install these packages needed to compile MuseScore:
+
+```
+sudo apt install qtbase5-dev qttools5-dev qttools5-dev-tools qtwebengine5-dev \
+    qtscript5-dev libqt5xmlpatterns5-dev libqt5svg5-dev libqt5webkit5-dev \
+    qtbase5-private-dev libqt5x11extras5-dev qtdeclarative5-dev qtquickcontrols2-5-dev \
+    qml-module-qtquick-controls2 qml-module-qtquick-window2 qml-module-qtquick2 \
+    qml-module-qtgraphicaleffects qml-module-qtqml-models2 libqt5quicktemplates2-dev \
+    qtquickcontrols2-5-dev libqt5x11extras5 libqt5x11extras5-dev libqt5networkauth5 \
+    libqt5networkauth5-dev qtbase5-private-dev
+```
+
+To run MuseScore, you will also need:
+
+```
+sudo apt install qml-module-qtquick-dialogs qml-module-qtquick-controls \
+    qml-module-qtquick-layouts qml-module-qtquick-window2
 ```
 
 TODO: Cover also other distributions which uses different package manager systems. Also give the `info` command for each package manager so that users can see which version would be installed before actually installing it.
 
-## Fixing the "Qt not found" CMake error
-[Fixing the "Qt not found" CMake error]: #Fixing-the-Qt-not-found-CMake-error
+## Errors and workarounds
+[Errors and workarounds]: #Errors-and-workarounds
+
+### Qt not found
+[Qt not found]: #Qt-not-found
 
 If Qt is installed but you get "Qt not found" errors during the build then make sure that you have added Qt's `bin` directory to your `PATH` environment variable. If you are compiling with the [`build.cmake`] script then please read the subsection [Locating Qt].
 
 [`build.cmake`]: https://github.com/musescore/MuseScore/wiki/Compile-on-the-command-line#using-buildcmake-recommended
 [Locating Qt]: https://github.com/musescore/MuseScore/wiki/Compile-on-the-command-line#locating-qt
 
-## Workaround for Qt Creator scaling issue on Linux
-[Workaround for Qt Creator scaling issue on Linux]: #Workaround-for-Qt-Creator-scaling-issue-on-Linux
+### Small icons in Qt Creator on Linux
+[Small icons in Qt Creator on Linux]: #Small-icons-in-Qt-Creator-on-Linux
 
-If you use the Qt Creator IDE on an HDPI display, you may notice that icons are very small or the interface is the incorrect scale. To fix this,open the file `~/.local/share/applications/org.qt-project.qtcreator.desktop` in a text editor and look for the line starting `Exec`. It will look something like this:
+If you have an HDPI display, you may find that Qt Creator's icons are too small or the interface is the wrong scale.
 
-```INI
-Exec="/full/path/to/qtcreator" %F
-```
+To fix this:
 
-Edit that line and also add a `TryExec` as follows, keeping the path the same as before:
+1. Open the Qt Creator launcher file for editing (here I use the `nano` editor):
+    ```Bash
+    nano ~/.local/share/applications/org.qt-project.qtcreator.desktop
+    ```
 
-```INI
-TryExec=/full/path/to/qtcreator
-Exec=env QT_AUTO_SCREEN_SCALE_FACTOR=1 "/full/path/to/qtcreator" %F
-```
-Careful! You can use quotation marks (`"`) on the `Exec` line but not the `TryExec` line.
+2. In that file, locate the line starting `Exec`. It will look something like this:
+    ```INI
+    Exec="/full/path/to/qtcreator" %F
+    ```
 
-Save the `.desktop` file and try opening Qt Creator again.
+3. Edit the `Exec` line and also add a `TryExec` as follows, using the same path as before:
+    ```INI
+    TryExec=/full/path/to/qtcreator
+    Exec=env QT_AUTO_SCREEN_SCALE_FACTOR=1 "/full/path/to/qtcreator" %F
+    ```
+    Careful! You can use quotation marks (`"`) on the `Exec` line but not the `TryExec` line.
+
+4. Save the file (in `nano`, press `Ctrl+O` to "output", then `Enter` to confirm the file name).
+
+5. Try launching Qt Creator. If it worked and the icons are the right size, you can close the launcher file (press `Ctrl+X` to exit in `nano`).
