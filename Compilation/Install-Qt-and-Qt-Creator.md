@@ -135,13 +135,10 @@ Once this is all finished you can delete the online installer (`.exe`/`.dmg`/`.r
 ### Qt Maintenance Tool
 [Qt Maintenance Tool]: #Qt-Maintenance-Tool
 
-In future, if you need to update or remove Qt or Qt Creator, or if you want to install different Qt components, this can be done using the Maintenance Tool program located in the Qt installation folder. The default location is:
+In future, if you need to update or remove Qt or Qt Creator, or if you want to install different Qt components, this can be done using a program called "Maintenance Tool" that lives in the Qt installation folder. The default location of this tool is:
 
-__Linux:__ `~/Qt/MaintenanceTool`
-
-__macOS:__ `~/Qt/MaintenanceTool`
-
-__Windows:__ `C:\Qt\MaintenanceTool.exe`
+- __Linux and macOS:__ `~/Qt/MaintenanceTool`
+- __Windows:__ `C:\Qt\MaintenanceTool.exe`
 
 The tool should show up in a search for "Maintenance Tool" on Linux or macOS. On Windows, you might want to put a shortcut in your Start menu. To do this, right-click on the file and choose "copy", then go to *one* of these folders, right-click and choose "Paste shortcut":
 
