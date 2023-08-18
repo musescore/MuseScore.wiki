@@ -18,8 +18,6 @@
 
 - **hooks:** [Git Hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks), including a script to install/uninstall them.
 
-- **mtest:** Old unit tests, currently not in use, but some of them may still need to be ported.
-
 - **sandbox:** Test directory for testing certain parts of the project in isolation.
 
 - **share:** Resource files, most of which are installed with the app.
