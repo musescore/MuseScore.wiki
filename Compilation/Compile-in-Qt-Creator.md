@@ -45,7 +45,8 @@ To change the default value of `CMAKE_INSTALL_PREFIX` in Qt Creator:
 2. In the __Kits__ tab, select one of the kits you have installed.
     - These will most likely appear under the "Auto-detected" heading with names like `Desktop Qt <version> <compiler>`. You may only have one.
 3. At the bottom of the __Kits__ tab, locate __CMake Configuration__ and click __Change__.
-4. In the dialog that appears, add a new definition line: `-DCMAKE_INSTALL_PREFIX:FILEPATH=install`.
+4. In the dialog that appears, add a new definition line: `-DCMAKE_INSTALL_PREFIX:FILEPATH=%{buildDir}/install`.
+    - Qt Creator will expand `%{buildDir}` into the path to the build folder.
 5. Repeat steps 2-4 for any other kits you have installed, and any new ones you install in the future via Qt's Maintenance Tool.
 
 This will put installed files in folders named like `builds/Desktop_Qt_5_15_2_MSVC2019_64bit-Debug/install`, assuming you followed the change to [default build directory] we recommended above.
