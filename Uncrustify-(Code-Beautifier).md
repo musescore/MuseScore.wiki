@@ -6,6 +6,7 @@ Something to note is that you are supposed to use only **Uncrustify v0.73**
 * For Windows, you can download Uncrustify from [here](https://sourceforge.net/projects/uncrustify/files/uncrustify-0.73.0/)
 * For Linux, even though you can download it using `apt-get`, it might not offer v0.73. Therefore, you might have to download it from [here](https://s3.amazonaws.com/utils.musescore.org/uncrustify/uncrustify_0.73/uncrustify)
 * Or just download source code (https://github.com/uncrustify/uncrustify/releases/tag/uncrustify-0.73.0) and build ([instruction](https://github.com/uncrustify/uncrustify/tree/uncrustify-0.73.0)). It's very easy to do
+* Note there is a potential bug in Uncrustify 0.73 when building on MacOS. If you're getting build errors relating to `std::map`, it is likely you need to move `#include <map>` outside the WIN32 `#ifdef` at the top of `src/output.cpp`
 
 ## Extract
 After extracting the contents, you would want to move it to a better place, say Program Files (if you are on Windows)   
