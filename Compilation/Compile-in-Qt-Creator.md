@@ -5,10 +5,10 @@
     2. [Default CMAKE_INSTALL_PREFIX]
 2. [Open the project]
 3. [Configure the project]
-4. [Change Project install settings]
-    1. [Edit Build settings]
-    2. [Edit Run settings]
-5. [Start Debugging]
+4. [Change project install settings]
+    1. [Edit build settings]
+    2. [Edit run settings]
+5. [Start debugging]
 
 You must have followed the steps to [[install Qt and Qt Creator]] and [[get MuseScore's source code]]. You are also encouraged to [[compile on the command line]] before you attempt to compile in Qt Creator or other IDEs.
 
@@ -80,8 +80,8 @@ As a developer using an IDE, it only really makes sense to use **Debug** or **Re
 
 Once you have made a selection, Qt Creator will begin performing the initial configuration. Note that if you did not follow the [dependencies portion](https://github.com/musescore/MuseScore/wiki/Get-MuseScore%27s-source-code#adding-required-dependencies) of getting the source code, QT will say you have a "cmake" error.
 
-## Change Project install settings
-[Change Project install settings]: #Change-Project-install-settings
+## Change project install settings
+[Change project install settings]: #Change-project-install-settings
 
 By default, Qt Creator will compile the project but not install it. This gives you a program that basically works, but it will be missing certain features that rely on external resources such as fonts, sounds, and score templates for the New Score Wizard. If you want access to these things (recommended) then it is necessary to install the program.
 
@@ -93,8 +93,8 @@ Enabled kits look like this:
     - 🔨 Build
     - ▶ Run
 
-### Edit Build settings
-[Edit Build settings]: #Edit-Build-settings
+### Edit build settings
+[Edit build settings]: #Edit-build-settings
 
 From the __Projects__ screen, click **Build** under your chosen kit. This takes you to the **Build Settings** page for that kit.
 
@@ -108,7 +108,7 @@ In the **CMake** section on the right:
 
 _Tip:_ Another variable you might want to change here is `MUE_BUILD_UNIT_TESTS`. See [[Fix the unit tests]].
 
-### Edit Run settings
+### Edit run settings
 [Edit Run settings]: #Edit-Run-settings
 
 From the __Projects__ screen, click **Run** under your chosen kit. This takes you to the **Run Settings** page for that kit.
@@ -134,8 +134,8 @@ In the **Run** section:
     - __Working directory:__
         - `%{sourceDir}`
 
-## Start Debugging
-[Start Debugging]: #Start-Debugging
+## Start debugging
+[Start debugging]: #Start-debugging
 
 To compile the program, click the large green arrow with the bug symbol in the bottom left of the screen. Click the "Compile Output" tab at the bottom of the screen to follow the progress of the build and check for errors if it fails.
 
