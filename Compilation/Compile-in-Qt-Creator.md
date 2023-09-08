@@ -20,7 +20,7 @@ These changes are optional but recommended for a more convenient development exp
 ### Default build directory
 [Default build directory]: #Default-build-directory
 
-By default, Qt Creator creates build directories outside of the source folder, which isn't very tidy. Instead, we'll ask it to create builds in a subdirectory of the source folder called `builds`.
+By default, Qt Creator creates build directories outside of the source folder, which isn't very tidy. Instead, we'll ask it to create builds in a new subdirectory of the source folder called `builds`.
 
 To change the default build directory in Qt Creator:
 
@@ -37,7 +37,7 @@ The `builds` folder is mentioned in [MuseScore's `.gitignore` file], which preve
 ### Default CMAKE_INSTALL_PREFIX
 [Default CMAKE_INSTALL_PREFIX]: #Default-CMAKE_INSTALL_PREFIX
 
-By default, CMake installs files to `/usr/local` on Linux and macOS and `C:\Program Files` on Windows. However, this requires root or Administrator privileges, which is not safe for developmental code. Instead, we will install to a subdirectory of the build folder called `install`.
+By default, CMake installs files to `/usr/local` on Linux and macOS, or to `C:\Program Files` on Windows. However, installing to these locations requires root or Administrator privileges, which is not safe for developmental code. Instead, we will install to a new subdirectory of the build folder called `install`.
 
 To change the default value of `CMAKE_INSTALL_PREFIX` in Qt Creator:
 
