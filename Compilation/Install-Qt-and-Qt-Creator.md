@@ -28,16 +28,14 @@ The advantage of having a Qt Account is that you can use it to report bugs in Qt
 ### Download the online installer
 [Download the online installer]: #download-the-online-installer
 
-Visit https://www.qt.io/download-qt-installer and click "Download" to save the installer on your machine.
-
-You'll only use the installer file once and never again, so there's no need to save it anywhere special.
+Visit https://www.qt.io/download-qt-installer and download the installer file. It doesn't matter where you save it. You won't need it again after the installation is complete.
 
 ### Run the online installer
 [Run the online installer]: #run-the-online-installer
 
 __Windows__
 
-Double-click the installer executable in File Explorer. (You might even be able run or "open" it directly from your web browser.)
+Double-click on the installer executable in File Explorer. You might even be able to run (or "open") it directly from your web browser.
 
 __macOS__
 
@@ -45,35 +43,41 @@ Double-click the `.dmg` file to open it, then double-click the `.app` that's ins
 
 __Linux__
 
-You need to grant execute permission (a security measure) and then run the installer. You can do this via Terminal:
+To run the installer via Terminal:
 
 ```Bash
-cd ~/Downloads
-chmod +x qt-unified-linux-*-online.run  # grant execute permission
-./qt-unified-linux-*-online.run         # execute (run)
-```
+cd ~/Downloads             # Or wherever you saved the installer file.
+chmod +x qt-unified-linux-*-online.run  # Grant execute permission.
+./qt-unified-linux-*-online.run         # Execute (run) the installer.
 
-Alternatively, right-click on the installer file and go to Properties. Look for Permissions and "Allow file to run as a program" (or similar). Enable that option, then close the Properties dialog and double-click the installer file or run it.
+# You may see an error message along the lines of:
+"Error while loading shared libraries: libxcb-xinerama.so.0: cannot open shared object file: No such file or directory"
 
-If you get an error along the lines of `./qt-unified-linux-x64-4.4.1-online.run: error while loading shared libraries: libxcb-xinerama.so.0: cannot open shared object file: No such file or directory`, you have to install the libxcb-xinerama package:
-
-```Bash
+# If so, you need to install the missing library and then run the installer again.
 sudo apt install libxcb-xinerama0
 ```
+
+To run the installer via your file manager:
+
+1. Right-click on the installer file and choose __Properties__.
+2. Look for __Permissions__ and *Allow file to run as a program* (or similar).
+3. Enable that option then close the Properties dialog.
+4. Double-click on the installer file to run it.
+    - If nothing happens, try running it from Terminal instead.
 
 ### Sign in to your Qt Account
 [Sign in to your Qt Account]: #sign-in-to-your-qt-account
 
 The installer will ask you to log in and you can't skip this part (boo!).
 
-If you don't have a Qt Account you'll need to create one now. You'll be asked for:
+If you don't have a Qt Account you need to create one now. You'll be asked for:
 
 - Your email address (must be a real address but not necessarily your primary email)
-- A new password to use for your account (write this down or save it in a password manager like [Bitwarden])
+- A new password (write this down or save it in a password manager like [Bitwarden])
 
 [Bitwarden]: https://bitwarden.com/
 
-You will then be asked to check your inbox for a verification email, and given the option to fill in some account details on the Qt website. (They ask for a phone number but you don't have to give this.)
+You'll have to check your inbox for a verification email and fill in some extra details on the Qt website. (They ask for your phone number but you don't have to give it.)
 
 ### Agree to the open source license
 [Agree to the open source license]: #agree-to-the-open-source-license
@@ -86,7 +90,13 @@ Read the license terms (go on!) and tick the box to say you approve (if you do).
 ### Perform a custom installation
 [Perform a custom installation]: #perform-a-custom-installation
 
-Use the default installation folder (unless you have a good reason not to), but make sure you select __custom installation__. Don't choose a default installation option.
+Pick the directory where Qt will be installed (best use the default one unless you have a good reason not to).
+
+Make sure you select __custom installation__ (don't use a default option).
+
+We don't use Qt Design Studio, so you don't need that or anything else Qt offers you on this screen.
+
+You probably don't want to associate common file types with Qt Creator. Normally you will open files from within Qt Creator, which doesn't require association. If you're opening files directly from your file manager then you're not getting the benefits of the IDE, so you might as well use an ordinary text editor (it'll be faster too).
 
 ### Select Qt components
 [Select Qt components]: #select-qt-components
@@ -140,7 +150,7 @@ In future, if you need to update or remove Qt or Qt Creator, or if you want to i
 - __Linux and macOS:__ `~/Qt/MaintenanceTool`
 - __Windows:__ `C:\Qt\MaintenanceTool.exe`
 
-The tool should show up in a search for "Maintenance Tool" on Linux or macOS. On Windows, you might want to put a shortcut in your Start menu. To do this, right-click on the file and choose "copy", then go to *one* of these folders, right-click and choose "Paste shortcut":
+The tool should show up in a search for "Maintenance Tool" on Linux or macOS. On Windows, you might want to put a shortcut in your Start menu. To do this, right-click on the file and choose "copy", then go to one of these folders, right-click and choose "Paste shortcut":
 
 - Start menu for all users: `%ProgramData%\Microsoft\Windows\Start Menu\Programs`
 - Start menu just for you: `%APPDATA%\Microsoft\Windows\Start Menu\Programs`
@@ -206,7 +216,7 @@ If you have an HDPI display, you may find that Qt Creator's icons are too small 
 
 To fix this:
 
-1. Open the Qt Creator launcher file for editing (here I use the `nano` editor):
+1. Open the Qt Creator launcher file for editing (here we use the `nano` editor):
     ```Bash
     nano ~/.local/share/applications/org.qt-project.qtcreator.desktop
     ```
