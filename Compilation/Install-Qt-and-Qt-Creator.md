@@ -21,7 +21,7 @@
 
 __This method requires creating an account with Qt. Use the other method if this bothers you.__
 
-The advantage of having a Qt Account is that you can use it to report bugs in Qt and leave comments on [their tracker][Qt Bug Reports]. The disadvantage is that you get occasional marketing emails and newsletters, but you can unsubscribe via the link at the bottom of each email.
+The advantage of having a Qt Account is that you can use it to report bugs in Qt and leave comments on [their tracker][Qt Bug Reports]. The disadvantage is that you get occasional marketing emails and newsletters, but you can unsubscribe via the link at the bottom of the emails.
 
 [Qt Bug Reports]: https://bugreports.qt.io/secure/BrowseProjects.jspa?sortColumn=projectCategoryId&sortOrder=ascending
 
@@ -91,39 +91,39 @@ Use the default installation folder (unless you have a good reason not to), but 
 ### Select Qt components
 [Select Qt components]: #select-qt-components
 
-1. Use the __Select Categories__ filter to display only __LTS__ (Long Term Support) releases.
+1. Use the __Categories__ filter to display only __LTS__ (Long Term Support) releases.
 
 2. In the tree view, expand the component group named __Qt__.
 
 3. Expand (don't select) the __latest LTS release in the Qt 5 series__ (currently __Qt 5.15.2__).
 
-4. From this release, select only *two* things:
+4. From this release, select only these things:
     1. The main __prebuilt component__ for your compiler (see [Choosing the prebuilt component] below).
-    2. __Qt Network Authorization__ (and also __Qt WebEngine__ if building on the 3.x branch).
+        - Make a note of the one you used so that you can install the matching compiler later on.
+    2. __Qt Network Authorization__ (or __Qt WebEngine__ if you want to compile MuseScore 3).
 
 5. At the bottom of the tree view, expand __Developer and Designer Tools__.
 
 6. From this component group, select only these things:
-    1. __Qt Creator__ (cannot be unselected)
+    1. __Qt Creator__ (cannot be deselected)
     2. __CMake__
     3. __Ninja__
-    4. *Windows only:* If you chose MinGW as the prebuilt component in (4i), select the __matching MinGW version__ here too.
+    4. *Windows only:* Depending on the prebuilt component chosen in 4i:
+        - *MSVC only:* __Qt Creator CDB Debugger Support__ and __Debugging tools for Windows__.
+        - *MinGW only:* __MinGW__ itself (version must match that chosen in 4i).
 
 #### Choosing the prebuilt component
 [Choosing the prebuilt component]: #choosing-the-prebuilt-component
 
-The "prebuilt component" is the actual Qt library. You must choose the one that matches the compiler you will use to build MuseScore.
+The "prebuilt component" is the actual Qt library. You must select the one that matches the compiler you will use to build MuseScore.
 
-__Linux:__ Select __Desktop gcc 64-bit__.
+Platform | Recommended compiler | Name of prebuilt component in the tree view
+:---|:---|:---
+Linux | GNU Compiler Collection (gcc) | Desktop gcc 64-bit
+macOS | Clang | macOS
+Windows | Microsoft Visual C++ (MSVC) | MSVC 2019 64-bit
 
-__macOS:__ Select __macOS__ (uses the Clang compiler).
-
-__Windows:__ Select *one* of the following:
-
-- __MSVC__ (recommended if you already have Visual Studio installed, not VS Code)
-- ~__MinGW__ (recommended if you don't have Visual Studio)~ At least currently, compiling with MinGW is not possible, you will need to install Visual Studio and use MSVC.
-
-If you pick the prebuilt component for MinGW then remember to install MinGW itself from the "Developer and Designer Tools" section at the bottom of the tree view. It's around 500 MB, but it's much smaller than Visual Studio.
+Other compilers (e.g. MinGW, WebAssembly) are not recommended for compiling MuseScore. They should work but we don't have CI builds for them, so compilation is liable to break from time to time. If it does break and you manage to fix it, feel free to send us your fix in a pull request.
 
 ### Finish installation
 [Finish installation]: #finish-installation
@@ -149,7 +149,7 @@ The tool should show up in a search for "Maintenance Tool" on Linux or macOS. On
 ## Install via a package manager (not recommended)
 [Install via a package manager (not recommended)]: #install-via-a-package-manager-not-recommended
 
-Installing via package manger can be quick and easy. However, the Qt provided by your package manager might be:
+Installing via package manager can be quick and easy. However, the Qt provided by your package manager might be:
 
 - The wrong version of Qt (MuseScore uses Qt 5.15).
 - Updated at any time, breaking a build that was previously working.
