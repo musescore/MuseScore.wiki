@@ -6,15 +6,15 @@ Occasionally, some tests may fail to complete at all due to a segmentation fault
 
 ## Building the unit tests locally
 
-You need to make sure that the CMake option [`BUILD_UNIT_TESTS`](https://github.com/musescore/MuseScore/blob/c0c2dd5bcdd6507d2e091d9dd1840a767a67e98d/CMakeLists.txt#L87) is set to `ON` (which is currently the default). The exact method of doing this depends on how you are compiling the program.
+You need to make sure that the CMake option [`MUE_BUILD_UNIT_TESTS`](https://github.com/musescore/MuseScore/blob/f4b6b1b309013c7eeec5979a5c0e5b51af212a65/CMakeLists.txt#L108) is set to `ON` (which is currently the default). The exact method of doing this depends on how you are compiling the program.
 
 ### Compiling on the command line
 
-You must pass the option `-DBUILD_UNIT_TESTS=ON` to CMake when you compile. If you are compiling with the `build.cmake` script then you can do this by adding the following to `build_overrides.cmake`:
+You must pass the option `-DMUE_BUILD_UNIT_TESTS=ON` to CMake when you compile. If you are compiling with the `build.cmake` script then you can do this by adding the following to `build_overrides.cmake`:
 
 ```CMake
 # somewhere in file build_overrides.cmake
-list(APPEND CONFIGURE_ARGS "-DBUILD_UNIT_TESTS=ON")
+list(APPEND CONFIGURE_ARGS "-DMUE_BUILD_UNIT_TESTS=ON")
 ```
 
 Delete the CMake cache (or run `cmake -P build.cmake clean`) and run the build again.
@@ -25,7 +25,7 @@ Go to __Projects > Build__ (for selected kit), type "tests" in the Filter box.
 
 ![image](https://user-images.githubusercontent.com/11011881/132331614-bf7d973f-d772-4b93-9f20-09d383b23230.png)
 
-Check the box next to `BUILD_UNIT_TESTS` and click __"Apply Configuration Changes"__. Run the build again.
+Check the box next to `MUE_BUILD_UNIT_TESTS` and click __"Apply Configuration Changes"__. Run the build again.
 
 ## Running the tests
 
@@ -56,7 +56,7 @@ In Qt Creator it is easy to debug tests individually. Go to __Projects > Run__ (
 
 ![image](https://user-images.githubusercontent.com/11011881/132337199-ec8256c0-7a16-49a8-be4f-8e0a89001a30.png)
 
-If you configured with `BUILD_UNIT_TESTS` set to `ON` then the tests will be available in this dropdown.
+If you configured with `MUE_BUILD_UNIT_TESTS` set to `ON` then the tests will be available in this dropdown.
 
 ![image](https://user-images.githubusercontent.com/11011881/132339038-f1800f5f-8955-498e-80a5-44571da533bd.png)
 
