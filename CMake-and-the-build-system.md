@@ -11,6 +11,8 @@
         - [Build tree / binary tree]
     - [CMake modules and *.cmake files]
         - [build.cmake]
+- [CMake variables]
+    - [Built-in variables]
 - [Common tasks]
     - [Adding new C++ files to the build system]
     - [Running external commands]
@@ -173,10 +175,12 @@ Our [`build.cmake`](https://github.com/musescore/MuseScore/blob/master/build.cma
 Essentially, all the script does is execute the commands outlined in [Building a CMake project]. Many projects create `build.sh`, `build.bat` or `Makefile` wrapper scripts for their CMake code, but such scripts only work on a limited number of platforms. By writing our wrapper script in the CMake language, we can ensure it will work on all of the platforms that CMake itself supports.
 
 ## CMake variables
+[CMake variables]: #CMake-variables
 
-### Path variables
+### Built-in variables
+[Built-in variables]: #Built-in-variables
 
-CMake provides variables that allow you to keep track of where you are in each tree.
+CMake provides variables that allow you to keep track of where you are in the source and binary trees.
 
 Variable | Meaning
 :---|:---
@@ -205,6 +209,8 @@ Variable | Meaning
 [`CMAKE_PARENT_LIST_FILE`]: https://cmake.org/cmake/help/latest/variable/CMAKE_PARENT_LIST_FILE.html
 [`CMAKE_CURRENT_FUNCTION_LIST_FILE`]: https://cmake.org/cmake/help/latest/variable/CMAKE_CURRENT_FUNCTION_LIST_FILE.html
 [`CMAKE_CURRENT_FUNCTION_LIST_DIR`]: https://cmake.org/cmake/help/latest/variable/CMAKE_CURRENT_FUNCTION_LIST_DIR.html
+
+See the [full list](https://cmake.org/cmake/help/latest/manual/cmake-variables.7.html) of built-in variables.
 
 ## Common tasks
 [Common tasks]: #Common-tasks
