@@ -163,7 +163,7 @@ set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/path/to")
 include(file) # load instructions from path/to/file.cmake
 ```
 
-Please note that [MuseScore's modules](../Modularity) are completely unrelated to CMake modules. Excluding the specific case of the `CMAKE_MODULE_PATH` variable, if you see the word "module" in our CMake or C++ files it's probably referring to one of MuseScore's modules.
+Please note that [MuseScore's modules](Modularity) are completely unrelated to CMake modules. Excluding the specific case of the `CMAKE_MODULE_PATH` variable, if you see the word "module" in our CMake or C++ files it's probably referring to one of MuseScore's modules.
 
 #### build.cmake
 [build.cmake]: #buildcmake
