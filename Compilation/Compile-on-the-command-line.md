@@ -1,6 +1,7 @@
 ## Summary
 
-1. [Running CMake manually (not recommended)]
+1. [Prerequisites]
+2. [Running CMake manually (not recommended)]
 2. [Using build.cmake (recommended)]
     1. [Locating Qt]
     2. [Passing options to CMake]
@@ -13,9 +14,17 @@
     - [MuseScore fails to run]
     - [Failures in general]
 
-You must have Qt installed and a copy of MuseScore's repository on your machine (see [[Get MuseScore's source code]]).
+## Prerequisites
+[Prerequisites]: #Prerequisites
 
-*Tip: New contributors are encouraged to compile on the command line before they attempt to setup an IDE.*
+You must have followed the required steps in previous articles in this guide:
+
+1. [[Set up developer environment]]
+2. [[Install Qt and Qt Creator]]
+3. [[Get MuseScore's source code]]
+4. [[Install dependencies]]
+
+New contributors are encouraged to compile on the command line before they attempt to set up an IDE. This will help you learn how to distinguish general compilation errors, which would occur with any method of compilation, from errors that are specific to your IDE.
 
 ## Running CMake manually (not recommended)
 [Running CMake manually (not recommended)]: #Running-CMake-manually-not-recommended
