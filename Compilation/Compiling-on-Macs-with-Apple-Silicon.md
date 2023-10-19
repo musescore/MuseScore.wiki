@@ -36,6 +36,7 @@ If you have not yet installed Qt, we recommend building natively (ARM64 mode) as
 Experimental support for arm64 mode has been added for Apple Silicon macs.
 1.  Install Qt5: `brew install qt@5`
 2.  Install libsndfile: `brew install libsndfile`
+3.  Install pkg-config: `brew install pkg-config`
 
 You are ready to build! See [Compiling from the Command Line].
 
