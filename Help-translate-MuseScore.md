@@ -28,10 +28,10 @@ Many source strings contain special characters that have a particular meaning to
 
 Character(s) in source string | Purpose / meaning
 :---|:---
-`%1`, `%2`, `%3`, ... | [Replacement markers]
+`%1`, `%2`, `%3`, … | [Replacement markers]
 `%n` or `%Ln` | [Plural forms]
 `&` or `&&` surrounded by spaces | [The word "and"][& and]
-`&a`, `&b`, `&c`, ... or `&1`, `&2`, `&3`, ... | [Mnemonic access key][& mnemonics]
+`&a`, `&b`, `&c`, … or `&1`, `&2`, `&3`, … | [Mnemonic access key][& mnemonics]
 
 These characters must be handled appropriately in translations as explained below.
 
@@ -59,11 +59,13 @@ The percent sign followed by the lowercase letter 'N' (i.e. `%n`) is a special r
 - `Last modified %n day(s) ago`
 - `%n error(s) found`
 
-In these source strings, `%n` will be replaced by a number (e.g. `7`), so it is important that the marker also appears in the translation.
+In these source strings, `%n` will be replaced by a number (e.g. `7`), so it’s important that the marker also appears in the translation.
 
-_Translator hint:_ Use `%Ln` instead of `%n` in the translation if you want the number to be localised so that it appears correctly in your language.
+_Aside: In theory you can use `%Ln` instead of `%n` in the translation if you want the number to be localised so that it appears correctly in your language. However, it doesn't make much difference in practice since `n` is always an integer, and almost always less than 1000. Presumably `%Ln` would group digits in higher numbers based on thousands (e.g. one billion would be `1,000,000,000` in English, or `1.000.000.000` in other European languages)._
 
-In the source strings above, the first noun after the `%n` marker is written ending `(s)` for grammatical reasons, but we don't want it to appear that way in MuseScore. Here is how the source string `%n error(s) found` should appear in MuseScore's UI:
+In the source strings above, the first noun after the `%n` marker is written ending `(s)` for grammatical reasons (e.g. `element(s)`). However, we **don't** want the strings to appear that way in MuseScore.
+
+Here is how the source string `%n error(s) found` should appear in MuseScore’s UI:
 
 `n =` | English (US) | French | Polish | Chinese (China)
 :---:|:---|:---|:---|:---
@@ -74,32 +76,44 @@ In the source strings above, the first noun after the `%n` marker is written end
 4 | _4 error**s** found_ | _4 erreur**s** trouvée**s**_ | _Znaleziono 4 błęd**y**_ | 发现 4 个错误
 5 | _5 error**s** found_ | _5 erreur**s** trouvée**s**_ | _Znaleziono 5 błęd**ów**_ | 发现 5 个错误
 6 | _6 error**s** found_ | _6 erreur**s** trouvée**s**_ | _Znaleziono 6 błęd**ów**_ | 发现 6 个错误
-...|...|...|...
+…|…|…|…|…
 22 | _22 error**s** found_ | _22 erreur**s** trouvée**s**_ | _Znaleziono 22 błęd**y**_ | 发现 22 个错误
-...|...|...|...
+…|…|…|…|…
 25 | _25 error**s** found_ | _25 erreur**s** trouvée**s**_ | _Znaleziono 25 błęd**ów**_ | 发现 25 个错误
-...|...|...|...
+…|…|…|…|…
+1 000 000 | _1 000 000 error**s** found_ | _1 000 000 <strong>d’</strong>erreur**s** trouvée**s**_ | _Znaleziono 1 000 000 błęd**ów**_ | 发现 1 000 000 个错误
+1 000 001 | _1 000 001 error**s** found_ | _1 000 001 erreur**s** trouvée**s**_ | _Znaleziono 1 000 001 błęd**ów**_ | 发现 1 000 000 个错误
+…|…|…|…|…
 
-As you can see, the translation of `%n error(s) found` in any particular language can vary depending on the value of `n`. These variations are known as the **plural forms**.
+As the table shows, in many languages the translation of `%n error(s) found` varies depending on the value of `n`. These variations are known as the **plural forms**.
 
-_Translator hint:_ You must provide a translation for each of the plural forms available in your language.
+_Translator hint:_ You must provide a translation for every plural form that is available in your language.
 
 English has two plural forms: _singular_ (`n = 1`) and _plural_ (all other values of `n`), hence we maintain two English "translations" of each pluralised string. These are identified on Transifex by the labels `1` and `other` respectively.
 
 Source string | Plural label | `n =` | English (US)
 :---|:---:|:---:|:---
-`%n error(s) found` | `1` | `1` | _%n error found_
-`%n error(s) found` | `other` | `0, 2, 3, 4...` | _%n error**s** found_
+`%n error(s) found` | `1` | 1 | _%n error found_
+`%n error(s) found` | `other` | 0 or 2, 3, 4… | _%n error**s** found_
 
-French is similar but it uses the singular form for the `n = 0` case as well as for `n = 1`.
+French is similar but it uses the singular form for `n = 0` as well as `n = 1`, and it has a special case for when `n` is a multiple of a million.
+
+Source string | Plural label | `n =` | French
+:---|:---:|:---:|:---
+`%n error(s) found` | `1` | 0 or 1 | _%n erreur trouvée_
+`%n error(s) found` | `many` | 1 000 000, 2 000 000, 3 000 000, … | _%n <strong>d’</strong>erreur**s** trouvée**s**_
+`%n error(s) found` | `other` | 2, 3, 4…999 999, 1 000 001…1 999 999, … | _%n erreur**s** trouvée**s**_
 
 Chinese only has one plural form, which is labelled on Transifex as `other` and is used for all values of `n`.
 
 Source string | Plural label | `n =` | Chinese (China)
 :---|:---:|:---:|:---
-`%n error(s) found` | `other` | `0, 1, 2, 3...` | 发现 %n 个错误
+`%n error(s) found` | `other` | 0, 1, 2, 3… | 发现 %n 个错误
 
-Polish has several plural forms and more complicated rules for when each is to be used. Arabic has six forms labelled `0`, `1`, `2`, `few`, `many` and `other`.
+Polish has several plural forms and more complicated rules for when each is to be used. Arabic has six forms labelled `0`, `1`, `2`, `few`, `many` and `other`. The labels, and the rules for when to use them, are defined by the [Unicode Common Locale Data Repository (CLDR)][CLDR Plurals]. See [Language Plural Rules] for the full list.
+
+[CLDR Plurals]: https://cldr.unicode.org/index/cldr-spec/plural-rules
+[Language Plural Rules]: https://www.unicode.org/cldr/charts/43/supplemental/language_plural_rules.html
 
 _Translator hint:_ Transifex will not allow you to save the translation of a pluralised string until you have provided all of the plural forms needed in your language.
 
