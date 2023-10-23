@@ -81,8 +81,8 @@ Here is how the source string `%n error(s) found` should appear in MuseScore’s
 …|…|…|…|…
 25 | _25 error**s** found_ | _25 erreur**s** trouvée**s**_ | _Znaleziono 25 błęd**ów**_ | 发现 25 个错误
 …|…|…|…|…
-1 000 000 | _1 000 000 error**s** found_ | _1 000 000 <strong>d’</strong>erreur**s** trouvée**s**_ | _Znaleziono 1 000 000 błęd**ów**_ | 发现 1 000 000 个错误
-1 000 001 | _1 000 001 error**s** found_ | _1 000 001 erreur**s** trouvée**s**_ | _Znaleziono 1 000 001 błęd**ów**_ | 发现 1 000 000 个错误
+1 000 000 | _1 000 000 error**s** found_ | _1 000 000 <strong>d’</strong>erreur**s** trouvée**s**_ | _Znaleziono 1 000 000 błęd**ów**_ | 发现 1 000 000 个错误
+1 000 001 | _1 000 001 error**s** found_ | _1 000 001 erreur**s** trouvée**s**_ | _Znaleziono 1 000 001 błęd**ów**_ | 发现 1 000 000 个错误
 …|…|…|…|…
 
 As the table shows, in many languages the translation of `%n error(s) found` varies depending on the value of `n`. These variations are known as the **plural forms**.
@@ -101,8 +101,8 @@ French is similar but it uses the singular form for `n = 0` as well as `n = 1`, 
 Source string | Plural label | `n =` | French
 :---|:---:|:---:|:---
 `%n error(s) found` | `1` | 0 or 1 | _%n erreur trouvée_
-`%n error(s) found` | `many` | 1 000 000, 2 000 000, 3 000 000, … | _%n <strong>d’</strong>erreur**s** trouvée**s**_
-`%n error(s) found` | `other` | 2, 3, 4…999 999, 1 000 001…1 999 999, … | _%n erreur**s** trouvée**s**_
+`%n error(s) found` | `many` | 1 000 000, 2 000 000, 3 000 000, … | _%n <strong>d’</strong>erreur**s** trouvée**s**_
+`%n error(s) found` | `other` | 2, 3, 4…999 999, 1 000 001…1 999 999, … | _%n erreur**s** trouvée**s**_
 
 Chinese only has one plural form, which is labelled on Transifex as `other` and is used for all values of `n`.
 
