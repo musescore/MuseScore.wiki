@@ -81,8 +81,8 @@ Here is how the source string `%n error(s) found` should appear in MuseScore’s
 …|…|…|…|…
 25 | _25 error**s** found_ | _25 erreur**s** trouvée**s**_ | _Znaleziono 25 błęd**ów**_ | 发现 25 个错误
 …|…|…|…|…
-1 000 000 | _1 000 000 error**s** found_ | _1 000 000 <strong>d’</strong>erreur**s** trouvée**s**_ | _Znaleziono 1 000 000 błęd**ów**_ | 发现 1 000 000 个错误
-1 000 001 | _1 000 001 error**s** found_ | _1 000 001 erreur**s** trouvée**s**_ | _Znaleziono 1 000 001 błęd**ów**_ | 发现 1 000 000 个错误
+1 000 000 | _1000000 error**s** found_ | _1000000 <strong>d’</strong>erreur**s** trouvée**s**_ | _Znaleziono 1000000 błęd**ów**_ | 发现 1000000 个错误
+1 000 001 | _1000001 error**s** found_ | _1000001 erreur**s** trouvée**s**_ | _Znaleziono 1000001 błęd**ów**_ | 发现 1000000 个错误
 …|…|…|…|…
 
 As the table shows, in many languages the translation of `%n error(s) found` varies depending on the value of `n`. These variations are known as the **plural forms**.
