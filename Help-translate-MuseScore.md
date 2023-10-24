@@ -104,18 +104,54 @@ Source string | Plural label | `n =` | French
 `%n error(s) found` | `many` | 1 000 000, 2 000 000, 3 000 000, … | _%n <strong>d’</strong>erreur**s** trouvée**s**_
 `%n error(s) found` | `other` | 2, 3, 4…999 999, 1 000 001…1 999 999, … | _%n erreur**s** trouvée**s**_
 
-Chinese only has one plural form, which is labelled on Transifex as `other` and is used for all values of `n`.
+All languages have the `other` form. For some languages, such as Chinese, this is the only plural form, and it is used for all values of `n`.
 
 Source string | Plural label | `n =` | Chinese (China)
 :---|:---:|:---:|:---
 `%n error(s) found` | `other` | 0, 1, 2, 3… | 发现 %n 个错误
 
-Polish has several plural forms and more complicated rules for when each is to be used. Arabic has six forms labelled `0`, `1`, `2`, `few`, `many` and `other`. The labels, and the rules for when to use them, are defined by the [Unicode Common Locale Data Repository (CLDR)][CLDR Plurals]. See [Language Plural Rules] for the full list.
-
-[CLDR Plurals]: https://cldr.unicode.org/index/cldr-spec/plural-rules
-[Language Plural Rules]: https://www.unicode.org/cldr/charts/43/supplemental/language_plural_rules.html
+Polish has several plural forms and more complicated rules for when each is to be used. Arabic has six forms, which is the maximum currently required by any language.
 
 _Translator hint:_ Transifex will not allow you to save the translation of a pluralised string until you have provided all of the plural forms needed in your language.
+
+The plural labels, and the rules for when to use them, are defined by the [Unicode Common Locale Data Repository (CLDR)][CLDR Plurals].
+
+[CLDR Plurals]: https://cldr.unicode.org/index/cldr-spec/plural-rules
+[CLDR Guidelines]: https://cldr.unicode.org/index/cldr-spec/plural-rules#h.m2v80lrdfvr9
+[CLDR Language Plural Rules]: https://www.unicode.org/cldr/charts/43/supplemental/language_plural_rules.html
+
+Transifex<br>label | CLDR<br>label / abbr. | [CLDR guidelines] (values of `n` the label is commonly used for,<br>in order of precedence, decreasing) _[grammatical name]_
+:---:|:---:|:---
+`other` | `other` / `x` | Most integers *[plural]*, or all values of `n` not covered by a more specific rule. Required.
+`1` | `one` / `o` | `n` is 1 *[singular]*, or ends in 1 (e.g. 11, 21, 31, etc.).
+`2` | `two` / `t` | `n` is 2 *[dual]*, or ends in 2 (e.g. 12, 22, 32, etc.).
+`0` | `zero` / `z` | `n` is 0, or ends in 0 (e.g. 10, 20, 30, etc.).
+`few` | `few` / `f` | `n` is 3 *[trial]*, is small *[paucal]*, or small numbers are involved (e.g. ends in 3, 4, or 5, etc.).
+`many` | `many` / `m` | `n` is large, is fractional (e.g. 0.5), or large numbers are involved (e.g. multiples of 1 000 000).
+
+The full [CLDR Language Plural Rules] are more complicated than the above guidelines (e.g. Russian uses the `one` form for numbers ending in '1' but not those ending in '11'). Also, rules are merged wherever possible, with the highest rule taking priority (e.g. in French the `n = 0` case always matches the `n = 1` case, hence the `one` label can be used for both cases and there is no need for a separate `zero` form).
+
+_Translator hint:_ If you're not sure when a particular rule applies, you can use trial and error to work it out — for example, by changing the initial number of measures in MuseScore's _New Score_ dialog — to see which translation is used with each value of `n`.
+
+It's worth noting that, while the plural _labels_ are standardized, the _rules_ for when to apply them are not the same in each language (e.g. French uses the `one` form for `n = 0`, whereas English uses the `other` form, as mentioned above). Also, the rules say nothing about *how* the string is to be modified for each form. Even in English, the plural form isn't always the singular noun with an 's' on the end. Counter-examples include:
+
+Singular | Plural | Comment
+:---|:---|:---
+1 fish | 2 fish
+1 man | 2 men
+1 child | 2 children
+1 baby | 2 babies
+1 ox | 2 oxen
+1 antenna | 2 antennae
+1 staff (US), or 1 stave (UK) | 2 staves
+1 penny | 2 pennies | Counting coins
+"A pound and a penny" | "Two pounds and two pence" | Prices in sterling
+
+However, all of these can be represented with two forms, _singular_ and _plural_, even if the two forms are sometimes the same (as in "1 fish", "2 fish", which can both be translated as "%n fish").
+
+Historically, English had "tuppence" (two pence) and "thruppence" (three pence), as well as "onepence", "twopence", "threepence", "fourpence", etc., although such terms are no longer in common use. CLDR is only really designed to cope with numeric digits (i.e. 2 pence) rather than numeric words.
+
+It is possible to translate a number as word, but you must be careful when doing this. For example, you could translate the `n = 1` version of `%n day(s) ago` as "yesterday" in English, but you can't translate the `n = 0` case as "today" because that translation will also be used for the `other` case. Meanwhile, in French the `n = 0` and `n = 1` cases share a translation, which rules out both "yesterday" and "today". For this reason, it's usually safer to handle such cases manually in the code rather than abusing the CLDR system.
 
 ### Ampersand in action labels
 [Ampersand in action labels]: #Ampersand-in-action-labels
