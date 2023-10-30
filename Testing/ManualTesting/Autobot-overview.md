@@ -3,13 +3,13 @@
 Status: Alpha
 
 An autobot is a system for performing automated tests that simulate user behavior, thereby testing a large number of subsystems.
-Objectives to increase crash-free, to identify functional and drawing regressions, make easy manual testing.
+The objectives are to reduce crashes, identify functional and drawing regressions, and make manual testing easy.
 Autobot can be used both for writing automated tests that can be run on thousands of files automatically, comparing with a known result (prepared in advance), and for writing scripts that can facilitate manual testing, passing smoke tests, automate routine tasks.
 Test cases are written in js scripts
 
 ## Configuration
-We supply some scripts with the distribution, they are located in `$APPDATA/autobotscripts`. We can add self scripts by placing them in `$USERDATA/AutobotScripts`. 
-We can also set the environment variable `MU_AUTOBOT_SCRIPTS_PATH`, then scripts will be searched only in the given path.  
+We supply some scripts with the distribution. They are located in `$APPDATA/autobotscripts`. We can add self scripts by placing them in `$USERDATA/AutobotScripts`. 
+We can also set the environment variable `MU_AUTOBOT_SCRIPTS_PATH`. Then, scripts will be searched only in the given path.  
   
 If in the test we need to load a previously created file (`.mscz`, `.musicxml`, etc.), then by default the files will be searched in `$USERDATA/AutobotTestingFiles`. We can also set the environment variable `MU_AUTOBOT_FILES_PATH`, then the specified path will be searched.  
   
@@ -19,7 +19,7 @@ We can also set the environment variable `MU_AUTOBOT_DATA_PATH`, then the specif
 See [Resources](Resources.md).      
 
 ## Manual testing automation
-For run scripts, go to menu `Diagnostic->Autobot->Show scripts...`, will be opened a dialog with scripts list (which were found in the given paths).  
+For run scripts, go to menu `Diagnostic->Autobot->Show scripts...`. This will open a dialog with a scripts list (which were found in the given paths).  
     
 Click on the script to run it.  
   
