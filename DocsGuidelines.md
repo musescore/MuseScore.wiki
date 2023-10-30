@@ -3,7 +3,8 @@
 Documentation is very important in development, because it helps developers coordinate efforts, gain knowledge, and be effective.  
 Treat documentation with the same responsibility as code.
 
-## Where and what documents
+## Documents
+### Which to use and how to use them.
 
 If you want to know where to start, or how to build, or how to translate and much more, then look at the [Developers' handbook](https://musescore.org/en/handbook/developers-handbook).
 
