@@ -5,11 +5,11 @@ Treat documentation with the same responsibility as code.
 
 ## Where and what documents
 
-If you want to know where to start, or how to build, or how to translate and much more, then look at the [Developers' handbook](https://musescore.org/en/handbook/developers-handbook)
+If you want to know where to start, or how to build, or how to translate and much more, then look at the [Developers' handbook](https://musescore.org/en/handbook/developers-handbook).
 
 This is the place for code documentation - code style, architecture, patterns, etc.
 
-When writing code documentation prefer to create new directories for new sections and new files for separate topics so that the documentation structure is clear and one aspect is described in each file.
+When writing code documentation, it is preferred that the writer create new directories for new sections and new files for separate topics so that the documentation structure is clear and one aspect is described in each file.
 Each directory (section) must contain a `README.md` file, which is the root of this section.
 
 ## Text
@@ -22,10 +22,10 @@ You can write markdown text in any text editor, in addition, you can use useful 
 For creating diagrams we use [draw.io](https://www.draw.io)  
 To add a diagram, you need to export the diagram in two formats:
 
-* XML (__not compresed__) - used to store the original diagram so that we can edit it in the future. The diagram should be like uncompressed xml in order to be able to resolve conflicts.
-* PNG - used to view the diagram in the documentation
+* XML (__not compresed__) - used to store the original diagram so that we can edit it in the future. The diagram should be in uncompressed xml format in order to be able to resolve conflicts.
+* PNG - used to view the diagram in the documentation.
 
-The name of both files should be the same and contain the suffix `.drawio`, for example
+The name of both files should be the same and contain the suffix `.drawio`. For example:
 
 ```text
 some_name.drawio.xml
