@@ -46,7 +46,7 @@ Source string | Romanian | Japanese
 `File "%1" is corrupted.` | _Fișierul „%1” este corupt._ | ファイル "%1" が壊れています
 `Start measure: %1; Start beat: %2` | _Măsură început: %1; Timp început: %2_ | 開始小節: %1; 開始拍: %2
 
-The markers in the above strings will be replaced with a note name, a file name, and numeric digits respectively. Hopefully you were able to work this out for yourself just be looking at the strings, but sometimes it isn't so obvious.
+The markers in the above strings will be replaced with a note name, a file name, and numeric digits respectively.
 
 _Translator hint:_ Look out for **developer notes** on Transifex that tell you what the markers mean in cases where it isn't obvious. Information in the **Context** tab may also provide clues.
 
