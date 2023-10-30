@@ -5,7 +5,7 @@ Treat documentation with the same responsibility as code.
 
 ## Where and what documents
 
-If you want to know where to start, or how to build, or how to translate and much more, then look [Developers' handbook](https://musescore.org/en/handbook/developers-handbook)
+If you want to know where to start, or how to build, or how to translate and much more, then look at the [Developers' handbook](https://musescore.org/en/handbook/developers-handbook)
 
 This is the place for code documentation - code style, architecture, patterns, etc.
 
