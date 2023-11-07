@@ -103,7 +103,7 @@ In the **CMake** section on the right:
 1. Select the **Current Configuration** tab.
 2. Type "install" in the **Filter** box.
 3. Locate the variable `CMAKE_INSTALL_PREFIX`. What value does it have?
-    - If you followed our recommendation to change the [default CMAKE_INSTALL_PREFIX] then you should see that value here (i.e. `install`).
+    - If you followed our recommendation to change the [default CMAKE_INSTALL_PREFIX] then you should see that value here (i.e. `%{buildDir}/install`).
     - If you didn't follow our recommendation then you can change the value here, but note that the changes made here apply to the current configuration only, so you'll need to make the same change if you create a new configuration or re-configure the project with initial parameters.
 
 _Tip:_ Another variable you might want to change here is `MUE_BUILD_UNIT_TESTS`. See [[Fix the unit tests]].
