@@ -60,6 +60,7 @@ Engraving
 - [[Style settings]]  
 - [[Style Parameter changes between 3.6 and 4.0]]
 - [[Style Parameter changes between 4.0 and 4.1]]
+- [[Style Parameter changes between 4.1 and 4.2]]
 
 References
 - [[Resources]]
