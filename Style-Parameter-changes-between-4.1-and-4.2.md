@@ -1,0 +1,31 @@
+This page lists style settings that were added or had their default values changed between the releases of MuseScore 4.1 and 4.2.
+
+## Settings with updated defaults
+
+Setting | XML Name | 4.1 Default | 4.2 Default | Reference PR
+--- | --- | --- | --- | ---
+| | `hairpinLinePosAbove` | (0, -3) | (0, -1.5) | [#18501](https://github.com/musescore/MuseScore/pull/18501)
+| | `hairpinLinePosBelow` | (0, -3) | (0, 2.5) | [#18501](https://github.com/musescore/MuseScore/pull/18501)
+| | `pedalText` | "" | "\<sym\>keyboardPedalPed\</sym\>" | [#19666](https://github.com/musescore/MuseScore/pull/19666)
+| | `pedalContinueText` | "" | "\<sym\>keyboardPedalPed\</sym\>" | [#19666](https://github.com/musescore/MuseScore/pull/19666)
+| | `ArpeggioNoteDistance` | 0.5sp | 0.4sp | [#19734](https://github.com/musescore/MuseScore/pull/19734)
+| | `ArpeggioAccidentalDistance` | 0.5sp | 0.3sp | [#19734](https://github.com/musescore/MuseScore/pull/19734)
+
+## Added settings
+
+Setting | XML Name | Default | Description | Reference PR
+--- | --- | --- | --- | ---
+| | `pedalHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
+| | `pedalContinueHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
+| | `pedalRosetteEndText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
+Tie placement on single notes | `tiePlacementSingleNote` | Outside | 'Outside' or 'Inside' | [#19127](https://github.com/musescore/MuseScore/pull/19127)
+Tie placement on chords | `tiePlacementChord` | Outside | 'Outside' or 'Inside' | [#19127](https://github.com/musescore/MuseScore/pull/19127)
+| | `tieMinShoulderHeight` | 0.3sp | | [#19127](https://github.com/musescore/MuseScore/pull/19127)
+| | `tieMaxShoulderHeight` | 2.0sp | | [#19127](https://github.com/musescore/MuseScore/pull/19127)
+Bend line thickness | `guitarBendLineWidth` | 0.15sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
+| | `guitarBendHeightAboveTABStaff` | 1.5 | in units of TAB line distance | [#19746](https://github.com/musescore/MuseScore/pull/19746)
+| | `guitarBendPartialBendHeight` | 1.5sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
+Label for full bends | `guitarBendUseFull` | false | 'full' if true, '1' if false | [#19746](https://github.com/musescore/MuseScore/pull/19746)
+Bend arrow width | `guitarBendArrowWidth` | 1.0sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
+Bend arrow height | `guitarBendArrowHeight` | 1.0sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
+Use cue sized fret numbers for grace note bends | `useCueSizeFretForGraceBends` | false | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
