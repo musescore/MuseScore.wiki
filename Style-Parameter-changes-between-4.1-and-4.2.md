@@ -30,3 +30,4 @@ Label for full bends | `guitarBendUseFull` | false | 'full' if true, '1' if fals
 Bend arrow width | `guitarBendArrowWidth` | 1.0sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
 Bend arrow height | `guitarBendArrowHeight` | 1.0sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
 Use cue sized fret numbers for grace note bends | `useCueSizeFretForGraceBends` | false | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
+| | `stringTuningsFontSize` | 9pt | [#20253](https://github.com/musescore/MuseScore/pull/20253)
