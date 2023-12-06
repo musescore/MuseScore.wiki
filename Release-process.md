@@ -3,7 +3,7 @@
 Example: 4.0.0-alpha < 4.0.0-alpha.1 < 4.0.0-alpha.beta < 4.0.0-beta < 4.0.0-beta.2 < 4.0.0-beta.11 < 4.0.0-rc.1 < 4.0.0
 
 1. Create a branch with the name of the current release or pre-release. See the example above. 
-2. Go to <MuseScore project>/config.cmake and correct major, minor, patch, and label. For example, for '4.0.1-beta.11': major '4', minor '0', patch '1', label 'beta.11'. 
+2. Go to <MuseScore project>/version.cmake and correct major, minor, patch, and label. For example, for '4.0.1-beta.11': major '4', minor '0', patch '1', label 'beta.11'. 
 
 ## Prepare builds
 
