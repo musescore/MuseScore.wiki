@@ -1,7 +1,7 @@
 
 ## Summary
 
-1. [Create a projects folder]
+1. [Create a Projects folder]
 2. [Fork MuseScore's repository]
 3. [Clone the repository]
 4. [Set the remotes]
@@ -9,42 +9,42 @@
 
 You must have Git installed on your computer (see [[Set up Developer Environment]]).
 
-## Create a projects folder
-[Create a projects folder]: #Create-a-projects-folder
+## Create a Projects folder
+[Create a Projects folder]: #Create-a-Projects-folder
 
 Before you download any source code, it's a good idea to create a folder called `Projects`, `code` or `src` that you can use to store code projects on your machine.
 
-<details><summary><em>Tips for creating the projects folder (click to show/hide)</em></summary><table><tr><td>
+<details><summary><em>Tips for creating the Projects folder (click to show/hide)</em></summary><table><tr><td>
 
 General advice for all operating systems:
 
-- For best performance, make sure the projects folder is located on a modern filesystem that is native to your operating system.
+- For best performance, make sure the Projects folder is located on a modern filesystem that is native to your operating system.
     - Native filesystems: NTFS on Windows, APFS on macOS, BTRFS or EXT4 on Linux.
-- Don't try to share the same project folder between different operating systems (e.g. Windows, macOS, Linux) as this can cause corruptions.
+- Don't try to share the same Projects folder between different operating systems (e.g. Windows, macOS, Linux) as this can cause corruptions.
     - Sharing between different versions of the same operating system should be OK providing a similar version of Git is used on each.
-- Avoid having spaces, special characters, or non-ASCII characters in any component of the project folder's file path.
+- Avoid having spaces, special characters, or non-ASCII characters in any component of the Projects folder's file path.
     - These characters make life difficult on the command line and may cause errors during compilation.
-- Make sure you have read and write permission to the projects folder and its contents.
+- Make sure you have read and write permission to the Projects folder and its contents.
     - Never use `sudo` or "Run as administrator" privileges when compiling code.
 - Don't put Git repositories in a location that is backed up or synced by other software (e.g. Dropbox, OneDrive, Syncthing, etc.).
     - Instead, make commits regularly and push them to a remote repository (your fork) to create a backup.
 
-Windows users should create the projects folder at the root of a drive, such as the `C:` drive. Code projects often include subfolders nested many levels deep, particularly inside build folders after compilation. Placing projects at the root of a drive means that you are less likely to exceed the 260 character limit that Windows places on the length of file paths.
+Windows users should create the Projects folder at the root of a drive, such as the `C:` drive. Code projects often include subfolders nested many levels deep, particularly inside build folders after compilation. Placing projects at the root of a drive means that you are less likely to exceed the 260 character limit that Windows places on the length of file paths.
 
 </td></tr></table></details>
 
 __Linux and macOS__
 
-You could create the projects folder inside your Home directory:
+You could create the Projects folder inside your Home directory:
 
 ```Bash
-cd ~                # change (go) to your home directory
-mkdir src           # create new directory for source projects
+cd ~                # Change (go) to your home directory.
+mkdir src           # Create new directory for source projects.
 ```
 
 __Windows__
 
-Create the projects folder at the root of an NTFS-formatted drive, such as your `C:` drive:
+Create the Projects folder at the root of an NTFS-formatted drive, such as your `C:` drive:
 
 ```Bash
 # Change (go) to the C: drive's root directory:
@@ -77,10 +77,10 @@ Your fork exists at `https://github.com/USERNAME/MuseScore` where `USERNAME` is 
 
 A clone is a local (offline) copy of a repository. It's basically a folder on your computer that contains the code for you to edit and/or compile.
 
-If you [made a fork][Fork MuseScore's repository] then you should clone it here, otherwise clone the official repository. Make the clone inside your [projects folder][Create a projects folder].
+If you [made a fork][Fork MuseScore's repository] then you should clone it here, otherwise clone the official repository. Make the clone inside your [Projects folder][Create a Projects folder].
 
 ```Bash
-# Go to your source code projects folder. For example:
+# Go to your source code Projects folder. For example:
 cd ~/src            # Linux and macOS
 cd C:\src           # Windows - PowerShell or CMD
 cd /c/src           # Windows - Git Bash
@@ -92,9 +92,9 @@ git clone https://github.com/USERNAME/MuseScore  # replace USERNAME with your Gi
 git clone https://github.com/musescore/MuseScore
 ```
 
-*Tip:* If you have a fork, consider using its SSH URL `git@github.com:USERNAME/MuseScore.git` instead of the HTTPS URL with the `git clone` command. This requires [additional setup](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh), but it means that you don't have to enter your password every time you push code changes to GitHub.
+*Tip:* If you have a fork and you're on Linux or macOS, consider using its SSH URL `git@github.com:USERNAME/MuseScore.git` instead of the HTTPS URL with the `git clone` command. This requires [additional setup](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh), but it means that you don't have to enter your password every time you push code changes to GitHub. On Windows it's better to use the HTTPS URL if you want the password to be remembered.
 
-The `git clone` command puts the code in a new folder called "MuseScore". You should change to it now:
+The `git clone` command put the code in a new folder called "MuseScore". You should change to it now:
 
 ```Bash
 cd MuseScore
@@ -112,10 +112,12 @@ Run these commands to set the remotes for your local repository:
 ```Bash
 # If you cloned your fork earlier:
 git remote add upstream https://github.com/musescore/MuseScore.git
-git remote set-url upstream --push disabled  # prevent accidental push to official repo (team members only)
+git remote set-url upstream --push disabled  # Prevent accidental push to official repo (team members only)
+git pull upstream master                     # Get latest code from official repo.
+git branch -u upstream/master                # Track the official master branch instead of your fork's master branch
 
 # If you cloned the official repo:
-git remote set-url origin --push disabled    # prevent accidental push to official repo (team members only)
+git remote set-url origin --push disabled    # Prevent accidental push to official repo (team members only)
 ```
 
 <details><summary><em>Explanation (click to show/hide)</em></summary><table><tr><td>
@@ -125,6 +127,8 @@ Earlier, when you cloned the repository, a default remote called `origin` was au
 When `origin` is a fork, the convention is to create another remote called `upstream` that points to the official repository. This is useful later when you want to pull new code from the official repository to keep your fork up to date.
 
 The official repository should only ever be used with `pull` commands, hence pushing must be disabled on whichever remote represents the official repository. However, it is only necessary for team members to disable it explicitly because GitHub will refuse pushes from users who are not team members anyway.
+
+Tracking the upstream master branch means that `git status` will show how many commits your local master branch is ahead or behind the upstream master branch.
 
 </td></tr></table></details>
 
@@ -138,6 +142,11 @@ git remote -v
 
 ## Adding required dependencies
 [Adding required dependencies]: #Adding-required-dependencies
+
+**NOTICE:** This section is being moved to a separate page: [[Install dependencies]].
+
+TODO: Confirm whether these instructions are still needed. If so, move them to the new page. If not, delete them. Feel free to help us with this task.
+
 #### Windows
 
 For Windows, download the required dependencies [here](https://s3.amazonaws.com/utils.musescore.org/dependencies.7z). After you extract the contents, put it inside the `MuseScore` folder, between the other folders such as `assets`, `share`, `src`, etc. If you followed the earlier instructions exactly, it will be located at `~/src/MuseScore`. Additionally, to prevent certain compilation errors, you may need to download and install a recent version of Windows SDK:
