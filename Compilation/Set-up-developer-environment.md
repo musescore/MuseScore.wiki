@@ -133,16 +133,6 @@ The [CMake PyPI package] (the one installed via `pip`) is an official method of 
 [CMake PyPI package]: https://pypi.org/project/cmake/
 [CMake downloads page]: https://cmake.org/download/
 
-## Further dependencies for Linux
-
-You might need to install libasound2-dev on your system in order to build MuseScore on a Linux system. Use for example:
-
-```bash
-
-sudo apt-get install libasound2-dev
-
-```
-
 ## Set up advanced developer environment (optional)
 [Set up advanced developer environment (optional)]: #Set-up-advanced-developer-environment-optional
 
