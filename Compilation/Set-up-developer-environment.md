@@ -4,6 +4,10 @@
 2. [Install a package manager]
 3. [Install CMake and Git]
 4. [Set up advanced developer environment (optional)]
+    1. [All platforms]
+    2. [Advanced Linux environment]
+    3. [Advanced macOS environment]
+    4. [Advanced Windows environment]
 
 ## Running the commands in this guide
 [Running the commands in this guide]: #Running-the-commands-in-this-guide
@@ -18,11 +22,11 @@ Use your terminal of choice. The built-in Terminal application is fine.
 
 __Windows__
 
-Use PowerShell to start with. Later, after you've [installed Git][Install CMake and Git], consider using Git Bash instead of PowerShell (see [Set up advanced developer environment (optional)] below).
+Use PowerShell to start with. Later, after you've [installed Git][Install CMake and Git], consider using Git Bash instead of PowerShell. See [Set up advanced developer environment (optional)].
 
 CMD (Command Prompt) will usually work but some commands require a slightly different syntax.
 
-Please __do not__ use WSL or WSL2 (Windows Subsystem for Linux) as compiling in that environment would create Linux binaries rather than Windows executables.
+You probably don't want to use WSL (Windows Subsystem for Linux) or WSL2 since compiling in those environments would create Linux binaries rather than Windows executables.
 
 ## Install a package manager
 [Install a package manager]: #Install-a-package-manager
@@ -66,7 +70,7 @@ If you picked Chocolatey, it is recommended that you install [gsudo] (`sudo`) to
 choco install gsudo
 
 # In future, from non-Admin prompts:
-sudo choco install [program]  # spawns UAC dialog to request permission
+sudo choco install [program]  # Spawns UAC dialog to request permission
 ```
 
 Scoop can be used from non-Admin prompts by default, but you might want to install gsudo anyway for use with other commands that require administrator privileges.
@@ -136,59 +140,87 @@ The [CMake PyPI package] (the one installed via `pip`) is an official method of 
 ## Set up advanced developer environment (optional)
 [Set up advanced developer environment (optional)]: #Set-up-advanced-developer-environment-optional
 
-This section is **not required** to compile and run MuseScore. However, it may be required if you want to run scripts in the repository that are supplementary to the build, such as scripts to generate assets, templates, translations, or other resources. It will also give you a **_much_ nicer experience** on the command line!
+This section is **not required** to compile and run MuseScore. However, it may be required to run certain scripts in the repository that are supplementary to the build, such as scripts to generate assets, templates, translations, or other resources. It will also give you a **_much_ nicer experience** on the command line!
 
-__All platforms__
+### All platforms
+[All platforms]: #All-platforms
 
-On all platforms, if you need to install a Python program or module (e.g. `requests`), use your regular package manager to install Python's own package manager `pip`, then use `pip` to install the program/module. Don't use your regular package manager to install the program/module because it may not give you the latest version, and this method of installation won't be tested as thoroughly as via `pip`.
+Some programming languages have dedicated package managers that can be used to install libraries, modules, or programs written in that language.
+
+Programming language | Package manager
+:---:|:---:
+Python | `pip` or `pip3`
+Node | `npm`
+Rust | `cargo`
+Ruby | `gem`
+
+Sometimes the same libraries, modules, or programs will also be available via your regular package manager (`apt`, `choco`, `brew`, etc.).
+
+When installing software written in one of the above languages, you should always prefer to install it from the language-specific package manager rather than a generic package manager. Language-specific packages tend to be better supported and have a more recent version of the thing you are trying to install.
+
+For example, when installing the [Python Requests](https://pypi.org/project/requests/) module:
 
 ```Bash
 # Don't do this:
-sudo apt install python3-requests  # installs outdated version
+sudo apt install python3-requests  # installs outdated version of Requests
 
 # Do this instead:
-sudo apt install python3-pip
-pip3 install requests  # notice no 'sudo' and pip name ends with '3' to distinguish from the Python 2 version
+sudo apt install python3-pip       # install pip
+pip3 install requests              # install latest version of Requests (notice no 'sudo')
 ```
 
-Do the same in other languages that have package managers, such as Rust (`cargo`), Node (`npm`), and Ruby (`gem`).
-
-__Linux__
+### Advanced Linux environment
+[Advanced Linux environment]: #Advanced-Linux-environment
 
 Congratulations, you already have an advanced developer environment!
 
-__macOS__
+### Advanced macOS environment
+[Advanced macOS environment]: #Advanced-macOS-environment
 
 For licensing reasons, macOS only provides Bash version 3 by default. Version 3 is ancient, so use these commands to install a more recent version:
 
 ```Bash
-brew install bash  # install newer Bash
-which bash | sudo tee -a /etc/shells  # allow it to run as login shell in Terminal
-chsh -s "$(which bash)"  # optional: use it as your default login shell in Terminal
+brew install bash                     # Install newer Bash
+which bash | sudo tee -a /etc/shells  # Allow it to run as login shell in Terminal
+chsh -s "$(which bash)"               # Optional: use it as your default login shell instead of Zsh
+brew install bash-completion@2        # Optional: Install Bash tab completions for common commands (e.g. Git)
 ```
 
-When writing shell scripts for macOS, it's a good idea to make the script check the Bash version before doing anything else.
+For tab completion to work you must also add the following to `~/.bash_profile`:
+
+```Bash
+if [[ -r "/usr/local/etc/profile.d/bash_completion.sh" ]]; then
+    source "/usr/local/etc/profile.d/bash_completion.sh"
+fi
+```
+
+When writing shell scripts for macOS, it's a good idea to check the Bash version before doing anything else.
 
 ```Bash
 #!/usr/bin/env bash
 
-((${BASH_VERSION%%.*} >= 4)) || { echo >&2 "$0: Error: Please upgrade Bash."; exit 1; }
+((${BASH_VERSION%%.*} >= 5)) || { echo >&2 "$0: Error: Please upgrade Bash."; exit 1; }
 
 # Commands from this point onwards can safely use modern Bash syntax
 ```
 
-As well as an outdated Bash, macOS also uses the BSD variants of the standard Unix tools (`ls`, `find`, `grep`, `sed`, etc.) rather than the more popular GNU variants used by Linux and Git Bash. The BSD and GNU variants are very similar, but syntax and features do vary slightly between them, so you should bear this in mind if you need to write shell scripts that are portable across platforms. It is possible to install the GNU variants of Unix tools on macOS but it is probably best to not do this because you'll end up writing shell scripts that won't work properly without them.
+As well as an outdated Bash, macOS uses the BSD variants of the standard Unix tools (`ls`, `find`, `grep`, `sed`, etc.) rather than the more popular GNU variants used by Linux and most Unix-like environments on Windows (including Git Bash). Syntax and features vary slightly between the BSD and GNU variants, so bear this in mind if you need to write shell scripts that are portable across platforms.
 
-__Windows__
+It is possible to install the GNU variants of Unix tools on macOS, but it's probably best to avoid doing this otherwise you'll end up writing shell scripts that won't work properly without them.
 
-Now that you have [installed Git][Install CMake and Git], you also have access to Git Bash. This is a full Bash shell plus a core set of familiar Unix tools (`ls`, `find`, `grep`, `sed`, etc.) all compiled to work natively on Windows. Unless stated otherwise, Git Bash can be used for all subsequent commands instead of PowerShell or CMD.
+### Advanced Windows environment
+[Advanced Windows environment]: #Advanced-Windows-environment
 
-You can access Git Bash from the Start Menu and it will launch inside [MinTTY], but we recommend using it inside [Windows Terminal] instead. Windows Terminal is installed by default in Windows 11. Windows 10 users can install for free it from the Microsoft Store.
+Now that you have [installed Git][Install CMake and Git], you also have access to [Git Bash]. This is a full Bash shell plus a core set of familiar Unix tools (`ls`, `find`, `grep`, `sed`, etc.) compiled to work natively on Windows. Unless stated otherwise, Git Bash can be used instead of PowerShell and CMD for all subsequent commands in this guide.
+
+[Git Bash]: https://gitforwindows.org/#bash
+
+You can access Git Bash via the Start Menu and it will launch inside [MinTTY], but we recommend using it inside [Windows Terminal] instead. Windows Terminal is installed by default in Windows 11. Windows 10 users can install for free it from the Microsoft Store.
 
 [MinTTY]: https://github.com/mintty/mintty
 [Windows Terminal]: https://github.com/Microsoft/Terminal#installing-and-running-windows-terminal
 
-Launch Windows Terminal and open its Settings. Add a new profile with the following information:
+Launch **Windows Terminal**, open its **Settings**, and **add a new profile** with the following information:
 
 - **Name:** `Bash`
 - **Starting directory:** `%USERPROFILE%`
@@ -201,4 +233,4 @@ Or if you installed Git via Scoop:
 - **Command line:** `"%UserProfile%\scoop\apps\git\current\usr\bin\bash.exe" -i`
 - **Icon:** `%UserProfile%\scoop\apps\git\current\mingw64\share\git\git-for-windows.ico`
 
-Git Bash will now appear in the dropdown list of profiles within Windows Terminal. You can optionally make it the default profile via Windows Terminal's Settings > Startup.
+Bash will now appear in the dropdown list of profiles within Windows Terminal. You can optionally make it the default profile via Windows Terminal's **Settings > Startup**.
