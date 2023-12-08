@@ -22,7 +22,7 @@ Use your terminal of choice. The built-in Terminal application is fine.
 
 __Windows__
 
-Use PowerShell to start with. Later, after you've [installed Git][Install CMake and Git], consider using Git Bash instead of PowerShell. See [Set up advanced developer environment (optional)].
+Use PowerShell to start with. Later, after you've [installed Git][Install CMake and Git], consider [using Git Bash][Advanced Windows environment] instead of PowerShell.
 
 CMD (Command Prompt) will usually work but some commands require a slightly different syntax.
 
@@ -225,12 +225,80 @@ Launch **Windows Terminal**, open its **Settings**, and **add a new profile** wi
 - **Name:** `Bash`
 - **Starting directory:** `%USERPROFILE%`
 
-And if you installed Git via Chocolatey or the EXE installer:
+If you installed Git via Chocolatey or the EXE installer:
 - **Command line:** `"%ProgramFiles%\Git\bin\bash.exe" -i`
 - **Icon:** `%ProgramFiles%\Git\mingw64\share\git\git-for-windows.ico`
 
-Or if you installed Git via Scoop:
+If you installed Git via Scoop:
 - **Command line:** `"%UserProfile%\scoop\apps\git\current\usr\bin\bash.exe" -i`
 - **Icon:** `%UserProfile%\scoop\apps\git\current\mingw64\share\git\git-for-windows.ico`
 
 Bash will now appear in the dropdown list of profiles within Windows Terminal. You can optionally make it the default profile via Windows Terminal's **Settings > Startup**.
+
+Add the following to `~/.bashrc` to make the command line experience even more similar to other platforms:
+
+```Bash
+# Open new Windows Terminal tabs in the same directory as the current tab.
+# https://learn.microsoft.com/en-us/windows/terminal/tutorials/new-tab-same-directory#mingw
+PROMPT_COMMAND=${PROMPT_COMMAND:+"$PROMPT_COMMAND; "}'printf "\e]9;9;%s\e\\" "`cygpath -w "$PWD" -C ANSI`"'
+
+# Display current directory in the shell prompt and window title like on Ubuntu Linux.
+PS1="\[\e]0;Bash: \w\a\]\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ "
+
+if [[ -d "${HOME}/.local/bin" ]]; then
+    export PATH="${HOME}/.local/bin:${PATH}"
+fi
+
+if [[ -d "${HOME}/bin" ]]; then
+    export PATH="${HOME}/bin:${PATH}"
+fi
+
+export EDITOR="nano"  # Use Nano as the default editor for `git commit` and `git rebase -i`
+
+# Force `ln` to create proper symlinks instead of copying files (requires permission)
+export MSYS="winsymlinks:nativestrict"
+
+# Python
+export PYTHONUTF8=1 # https://peps.python.org/pep-0540/#proposal
+export PYTHONIOENCODING="utf-8" # https://stackoverflow.com/a/12834315
+unset PYTHONLEGACYWINDOWSFSENCODING
+
+function killall()
+{
+    taskkill //F //IM "$1.exe" //T
+}
+
+# No man pages on Windows :( https://stackoverflow.com/a/77485966
+function man()
+(
+    exec 2>&1
+    for t in $(type -at "$1"); do
+        case "${t}" in
+        alias)
+            alias "$1"
+            ;;
+        keyword)
+            echo "$1 is a shell keyword"
+            help -m "$1"  # Show Bash help.
+            break
+            ;;
+        function)
+            echo "function $(declare -f "$1")"
+            ;;
+        builtin)
+            echo "$1 is a shell builtin"
+            help -m "$1"  # Show Bash help.
+            break
+            ;;
+        file|*)
+            echo "$1 is $(which "$1")"
+            command "$1" --help  # Show command's help.
+            break
+            ;;
+        esac
+        echo
+    done | less
+)
+```
+
+*Hint:* Use the `cygpath` command to convert between Windows-style (`C:\`) and Unix-style (`/c/`) file paths when you need to. Normally Git Bash does this automatically so you don't need to think about it, but sometimes you have to do it yourself, for example when using environment variables like `${LOCALAPPDATA}` that were set by Windows.
