@@ -13,8 +13,8 @@ Setting | XML Name | 4.1 Default | 4.2 Default | Reference PR
 
 Setting | XML Name | Default | Description | Reference PR
 --- | --- | --- | --- | ---
-| | `hairpinLinePosAbove` | (0, -1.5) | [#18501](https://github.com/musescore/MuseScore/pull/18501)
-| | `hairpinLinePosBelow` | (0, 2.5) | [#18501](https://github.com/musescore/MuseScore/pull/18501)
+| | `expressionPosAbove` | (0, -1.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
+| | `expressionPosBelow` | (0, 2.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
 | | `pedalHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 | | `pedalContinueHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 | | `pedalRosetteEndText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
