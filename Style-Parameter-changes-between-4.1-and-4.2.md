@@ -20,13 +20,6 @@ Setting | XML Name | Default | Description | Reference PR
 --- | --- | --- | --- | ---
 | | `expressionPosAbove` | (0, -1.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
 | | `expressionPosBelow` | (0, 2.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
-| | `pedalHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
-| | `pedalContinueHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
-| | `pedalRosetteEndText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
-Tie placement on single notes | `tiePlacementSingleNote` | Outside | 'Outside' or 'Inside' | [#19127](https://github.com/musescore/MuseScore/pull/19127)
-Tie placement on chords | `tiePlacementChord` | Outside | 'Outside' or 'Inside' | [#19127](https://github.com/musescore/MuseScore/pull/19127)
-| | `tieMinShoulderHeight` | 0.3sp | | [#19127](https://github.com/musescore/MuseScore/pull/19127)
-| | `tieMaxShoulderHeight` | 2.0sp | | [#19127](https://github.com/musescore/MuseScore/pull/19127)
 | | `glissandoStyle` | 0 | | 
 | | `glissandoStyleHarp` | 2 | | 
 Bend line thickness - standard stave | `guitarBendLineWidth` | 0.13sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746), [#20242](https://github.com/musescore/MuseScore/pull/20242)
@@ -36,5 +29,12 @@ Bend line thickness - tablature | `guitarBendLineWidthTab` | 0.15sp | | [#20242]
 Label for full bends | `guitarBendUseFull` | false | 'full' if true, '1' if false | [#19746](https://github.com/musescore/MuseScore/pull/19746)
 Bend arrow width | `guitarBendArrowWidth` | 1.0sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
 Bend arrow height | `guitarBendArrowHeight` | 1.0sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
-Use cue sized fret numbers for grace note bends | `useCueSizeFretForGraceBends` | false | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
+| | `pedalHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
+| | `pedalContinueHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
+| | `pedalRosetteEndText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 | | `stringTuningsFontSize` | 9pt | | [#20253](https://github.com/musescore/MuseScore/pull/20253)
+Tie placement on single notes | `tiePlacementSingleNote` | Outside | 'Outside' or 'Inside' | [#19127](https://github.com/musescore/MuseScore/pull/19127)
+Tie placement on chords | `tiePlacementChord` | Outside | 'Outside' or 'Inside' | [#19127](https://github.com/musescore/MuseScore/pull/19127)
+| | `tieMinShoulderHeight` | 0.3sp | | [#19127](https://github.com/musescore/MuseScore/pull/19127)
+| | `tieMaxShoulderHeight` | 2.0sp | | [#19127](https://github.com/musescore/MuseScore/pull/19127)
+Use cue sized fret numbers for grace note bends | `useCueSizeFretForGraceBends` | false | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
