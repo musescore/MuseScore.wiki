@@ -7,11 +7,8 @@ Setting | XML Name | 4.1 Default | 4.2 Default | Reference PR
 | | `ArpeggioNoteDistance` | 0.5sp | 0.4sp | [#19734](https://github.com/musescore/MuseScore/pull/19734)
 | | `ArpeggioAccidentalDistance` | 0.5sp | 0.3sp | [#19734](https://github.com/musescore/MuseScore/pull/19734)
 | | `defaultsVersion` | 400 | 420 |
-| | `footerAlign` | center, center | center, bottom |
-| | `headerAlign` | center, center | center, top |
 | | `hairpinLinePosAbobve` | (0, -3) | (0, -1.5) | [#18416](https://github.com/musescore/MuseScore/pull/18416)
 | | `hairpinLinePosAbobve` | (0, 4) | 0, 2.5) | [#18416](https://github.com/musescore/MuseScore/pull/18416)
-| | `measureNumberPosBelow` | (0, 1) | (0, 2) |
 | | `pedalText` | "" | "\<sym\>keyboardPedalPed\</sym\>" | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 | | `pedalContinueText` | "" | "(\<sym\>keyboardPedalPed\</sym\>)" | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 
