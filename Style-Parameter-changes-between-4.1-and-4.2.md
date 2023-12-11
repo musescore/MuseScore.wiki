@@ -18,8 +18,8 @@ Setting | XML Name | 4.1 Default | 4.2 Default | Reference PR
 
 Setting | XML Name | Default | Description | Reference PR
 --- | --- | --- | --- | ---
-| | `expressionPosAbove` | (0, -1.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
-| | `expressionPosBelow` | (0, 2.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
+| | `expressionPosAbove` | (0, -1.5) | added in 4.1 | [#18501](https://github.com/musescore/MuseScore/pull/18501)
+| | `expressionPosBelow` | (0, 2.5) | added in 4.1 | [#18501](https://github.com/musescore/MuseScore/pull/18501)
 | | `glissandoStyle` | 0 | | 
 | | `glissandoStyleHarp` | 2 | | 
 Bend line thickness - standard stave | `guitarBendLineWidth` | 0.13sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746), [#20242](https://github.com/musescore/MuseScore/pull/20242)
