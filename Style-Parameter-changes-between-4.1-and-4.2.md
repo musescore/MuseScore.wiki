@@ -31,7 +31,7 @@ Bend arrow width | `guitarBendArrowWidth` | 1.0sp | | [#19746](https://github.co
 Bend arrow height | `guitarBendArrowHeight` | 1.0sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
 | | `pedalHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 | | `pedalContinueHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
-| | `pedalRosetteEndText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
+| | `pedalRosetteEndText` | "&lt;sym&gt;keyboardPedalUp&lt;" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 | | `stringTuningsFontSize` | 9pt | | [#20253](https://github.com/musescore/MuseScore/pull/20253)
 Tie placement on single notes | `tiePlacementSingleNote` | Outside | 'Outside' or 'Inside' | [#19127](https://github.com/musescore/MuseScore/pull/19127)
 Tie placement on chords | `tiePlacementChord` | Outside | 'Outside' or 'Inside' | [#19127](https://github.com/musescore/MuseScore/pull/19127)
