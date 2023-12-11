@@ -9,8 +9,8 @@ Setting | XML Name | 4.1 Default | 4.2 Default | Reference PR
 | | `defaultsVersion` | 400 | 420 |
 | | `footerAlign` | center, center | center, bottom |
 | | `headerAlign` | center, center | center, top |
-| | `hairpinLinePosAbobve` | (0, -3) | (0, -1.5) | da14f31f
-| | `hairpinLinePosAbobve` | (0, 4) | 0, 2.5) | da14f31f
+| | `hairpinLinePosAbobve` | (0, -3) | (0, -1.5) | [#18416](https://github.com/musescore/MuseScore/pull/18416)
+| | `hairpinLinePosAbobve` | (0, 4) | 0, 2.5) | [#18416](https://github.com/musescore/MuseScore/pull/18416)
 | | `measureNumberPosBelow` | (0, 1) | (0, 2) |
 | | `pedalText` | "" | "\<sym\>keyboardPedalPed\</sym\>" | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 | | `pedalContinueText` | "" | "(\<sym\>keyboardPedalPed\</sym\>)" | [#19666](https://github.com/musescore/MuseScore/pull/19666)
