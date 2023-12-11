@@ -4,6 +4,11 @@ This page lists style settings that were added or had their default values chang
 
 Setting | XML Name | 4.1 Default | 4.2 Default | Reference PR
 --- | --- | --- | --- | ---
+| | `articulationAnchorLuteFingering` | 4 | 1 |
+| | `defaultsVersion` | 400 | 420 |
+| | `footerAlign` | center, center | center, bottom |
+| | `headerAlign` | center, center | center, top |
+| | `measureNumberPosBelow` | (0, 1) | (0, 2) |
 | | `pedalText` | "" | "\<sym\>keyboardPedalPed\</sym\>" | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 | | `pedalContinueText` | "" | "(\<sym\>keyboardPedalPed\</sym\>)" | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 | | `ArpeggioNoteDistance` | 0.5sp | 0.4sp | [#19734](https://github.com/musescore/MuseScore/pull/19734)
@@ -22,6 +27,8 @@ Tie placement on single notes | `tiePlacementSingleNote` | Outside | 'Outside' o
 Tie placement on chords | `tiePlacementChord` | Outside | 'Outside' or 'Inside' | [#19127](https://github.com/musescore/MuseScore/pull/19127)
 | | `tieMinShoulderHeight` | 0.3sp | | [#19127](https://github.com/musescore/MuseScore/pull/19127)
 | | `tieMaxShoulderHeight` | 2.0sp | | [#19127](https://github.com/musescore/MuseScore/pull/19127)
+| | `glissandoStyle` | 0 | | 
+| | `glissandoStyleHarp` | 2 | | 
 Bend line thickness - standard stave | `guitarBendLineWidth` | 0.13sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746), [#20242](https://github.com/musescore/MuseScore/pull/20242)
 Bend line thickness - tablature | `guitarBendLineWidthTab` | 0.15sp | | [#20242](https://github.com/musescore/MuseScore/pull/20242)
 | | `guitarBendHeightAboveTABStaff` | 1.5 | in units of TAB line distance | [#19746](https://github.com/musescore/MuseScore/pull/19746)
