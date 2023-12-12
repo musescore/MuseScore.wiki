@@ -36,6 +36,7 @@ Combined articulations | `articulationKeepTogether` | true | Prefer keeping arti
 | | `pedalText` | "" | |
 | | `pedalContinueText` | "" | |
 | | `pedalEndText` | "" | |
+| | `preferSameStringForTranspose` | 0 (false) | |
 
 ## Removed settings
 
