@@ -28,7 +28,7 @@ Scale | `dynamicsSize` | 1.0 | Scaling factor for size of dynamics | [#17001](ht
 Avoid bar lines | `avoidBarLines` | true | Dynamics should avoid barlines | [#17001](https://github.com/musescore/MuseScore/pull/17001)
 Snap to dynamic | `snapToDynamics` | true | Expression marks on same note as a dynamic should snap to the dynamic | [#17001](https://github.com/musescore/MuseScore/pull/17001)
 Alignment with notehead | `centerOnNotehead` | true | Dynamics item with additional text should center the dynamic on the notehead | [#17001](https://github.com/musescore/MuseScore/pull/17001)
-Articulation alignment when positioned at the stem | `articulationStemHAlign` | Average | Options: stem, notehead, average | [#17303](https://github.com/musescore/MuseScore/pull/17303)
+Articulation alignment when positioned at the stem | `articulationStemHAlign` | 2 (average) | Options: stem, notehead, average | [#17303](https://github.com/musescore/MuseScore/pull/17303)
 Combined articulations | `articulationKeepTogether` | true | Prefer keeping articulations close together where some are inside stave and some outside | [#17303](https://github.com/musescore/MuseScore/pull/17303)
 | | `minStraightGlissandoLength` | 1.2sp | Minimum length for a straight glissando line | [#17744](https://github.com/musescore/MuseScore/pull/17744)
 | | `minWigglyGlissandoLength` | 2.0sp | Minimum length for a wiggly glissando line | [#17744](https://github.com/musescore/MuseScore/pull/17744)
