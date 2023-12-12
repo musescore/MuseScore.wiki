@@ -6,6 +6,7 @@ The following setting is always reset to the new defaults when migrating a score
 
 Setting | XML Name | 4.0 Default | 4.1 Default | Reference PR
 --- | --- | --- | --- | ---
+| | `articulationAnchorLuteFingering` | 4 | 1 | |
 Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6sp | [#15778](https://github.com/musescore/MuseScore/pull/15778)
 | | `chordLineThickness` | 0.006sp (!) | 0.16sp | [#16292](https://github.com/musescore/MuseScore/pull/16292)
 | | `palmMutePosAbove` | (0, -4) | (0, 0) | |
@@ -15,8 +16,9 @@ Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6sp | [#15778](https
 
 Setting | XML Name | Default | Description | Reference PR
 --- | --- | --- | --- | ---
+| | `articulationStemHAlign` | 2 | | 
+| | `articulationKeepTogether` | 1 | | 
 | | `expressionPosAbove` | (0, -1.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
-| | `expressionPosBelow` | (0, 2.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
 | | `expressionMinDistance` | 0.5) | |
 | | `harpPedalDiagram*` | - | Font, frame and placement settings for harp pedal diagrams | [#12597](https://github.com/musescore/MuseScore/pull/12597)
 | | `harpPedalTextDiagram*` | - | Font frame and placement settings for harp pedal text diagrams | [#12597](https://github.com/musescore/MuseScore/pull/12597)
