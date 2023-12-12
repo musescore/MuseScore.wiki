@@ -29,7 +29,7 @@ Bend arrow width | `guitarBendArrowWidth` | 1.0sp | | [#19746](https://github.co
 Bend arrow height | `guitarBendArrowHeight` | 1.0sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
 | | `pedalHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 | | `pedalContinueHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
-| | `pedalRosetteEndText` | "\<sym\>keyboardPedalPed\</sym\>" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
+| | `pedalRosetteEndText` | "\<sym\>keyboardPedalUp\</sym\>" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
 | | `stringTuningsFontSize` | 9pt | | [#20253](https://github.com/musescore/MuseScore/pull/20253)
 Tie placement on single notes | `tiePlacementSingleNote` | "outside" | "outside" or "inside" | [#19127](https://github.com/musescore/MuseScore/pull/19127)
 Tie placement on chords | `tiePlacementChord` | "outside" | "outside" or "inside" | [#19127](https://github.com/musescore/MuseScore/pull/19127)
