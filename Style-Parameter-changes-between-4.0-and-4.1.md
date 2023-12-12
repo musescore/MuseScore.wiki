@@ -17,6 +17,7 @@ Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6sp | [#15778](https
 Setting | XML Name | Default | Description | Reference PR
 --- | --- | --- | --- | ---
 | | `expressionPosAbove` | (0, -1.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
+| | `expressionPosBelow` | (0, 2.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
 | | `expressionMinDistance` | 0.5) | |
 | | `harpPedalDiagram*` | - | Font, frame and placement settings for harp pedal diagrams | [#12597](https://github.com/musescore/MuseScore/pull/12597)
 | | `harpPedalTextDiagram*` | - | Font frame and placement settings for harp pedal text diagrams | [#12597](https://github.com/musescore/MuseScore/pull/12597)
