@@ -1,6 +1,6 @@
 This page lists style settings that were added, removed, or had their default values changed between the releases of MuseScore 3.6 and 4.0.
 
-The following settings are always reset to the new defaults when migrating a score to 4.0: `bracketDistance`, `measureSpacing`, `propertyDistance`, `propertyDistanceHead`, `propertyDistanceStem`, `articulationDistance`.
+The following settings are always reset to the new defaults when migrating a score to 4.0: `bracketDistance`, `measureSpacing`, `propertyDistance`, `propertyDistanceHead`, `propertyDistanceStem`, `articulationMinDistance`.
 
 ## Settings with updated defaults
 
