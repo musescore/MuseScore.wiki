@@ -19,7 +19,7 @@ Setting | XML Name | Default | Description | Reference PR
 | | `expressionPosAbove` | (0, -1.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
 | | `expressionPosBelow` | (0, 2.5) | | [#18501](https://github.com/musescore/MuseScore/pull/18501)
 | | `glissandoStyle` | 0 | | 
-| | `glissandoStyleHarp` | 2 | | 
+| | `glissandoStyleHarp` | 3 | | 
 Bend line thickness - standard stave | `guitarBendLineWidth` | 0.13sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746), [#20242](https://github.com/musescore/MuseScore/pull/20242)
 Bend line thickness - tablature | `guitarBendLineWidthTab` | 0.15sp | | [#20242](https://github.com/musescore/MuseScore/pull/20242)
 | | `guitarBendHeightAboveTABStaff` | 1.5 | in units of TAB line distance | [#19746](https://github.com/musescore/MuseScore/pull/19746)
