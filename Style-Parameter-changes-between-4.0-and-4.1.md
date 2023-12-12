@@ -22,7 +22,7 @@ Setting | XML Name | Default | Description | Reference PR
 | | `harpPedalDiagram*` | - | Font, frame and placement settings for harp pedal diagrams | [#12597](https://github.com/musescore/MuseScore/pull/12597)
 | | `harpPedalTextDiagram*` | - | Font frame and placement settings for harp pedal text diagrams | [#12597](https://github.com/musescore/MuseScore/pull/12597)
 | | `tempoChange*` | - | Comprehensive text style settings for the new gradual tempo change type | [#15822](https://github.com/musescore/MuseScore/pull/15822)
-| Default vertical offset | `multiVoiceRestTwoSpaceOffset` | false | Offset rests in multiple voices vertically by 2sp if true, by 1sp if false | [#16719](https://github.com/musescore/MuseScore/pull/16719)
+| Default vertical offset | `multiVoiceRestTwoSpaceOffset` | 0 (false) | Offset rests in multiple voices vertically by 2sp if true, by 1sp if false | [#16719](https://github.com/musescore/MuseScore/pull/16719)
 Override score font | `dynamicsOverrideFont` | false | Use a different font for dynamics than the prevailing music font | [#17001](https://github.com/musescore/MuseScore/pull/17001)
 Font | `dynamicsFont` | "Leland" | Font to use for dynamics, if overridden | [#17001](https://github.com/musescore/MuseScore/pull/17001)
 Scale | `dynamicsSize` | 1.0 | Scaling factor for size of dynamics | [#17001](https://github.com/musescore/MuseScore/pull/17001)
