@@ -24,7 +24,7 @@ Bend line thickness - standard stave | `guitarBendLineWidth` | 0.13sp | | [#1974
 Bend line thickness - tablature | `guitarBendLineWidthTab` | 0.15sp | | [#20242](https://github.com/musescore/MuseScore/pull/20242)
 | | `guitarBendHeightAboveTABStaff` | 1.5 | in units of TAB line distance | [#19746](https://github.com/musescore/MuseScore/pull/19746)
 | | `guitarBendPartialBendHeight` | 1.5sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
-Label for full bends | `guitarBendUseFull` | 0 | 0 == false, 1 == true | [#19746](https://github.com/musescore/MuseScore/pull/19746)
+Label for full bends | `guitarBendUseFull` | 0 | 0 == "1", 1 == "full" | [#19746](https://github.com/musescore/MuseScore/pull/19746)
 Bend arrow width | `guitarBendArrowWidth` | 1.0sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
 Bend arrow height | `guitarBendArrowHeight` | 1.0sp | | [#19746](https://github.com/musescore/MuseScore/pull/19746)
 | | `pedalHookText` | "" | | [#19666](https://github.com/musescore/MuseScore/pull/19666)
