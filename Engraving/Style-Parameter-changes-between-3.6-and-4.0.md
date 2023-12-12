@@ -50,7 +50,7 @@ Setting | XML Name | Description| Reference PR
 --- | --- | --- | ---
 Beam distance | `beamDistance` | Superseded by `useWideBeams` | [#9937](https://github.com/musescore/MuseScore/pull/9937)
 Progression (of stem shortening) | `shortStemProgression` | Fixed at 0.25 | [#12472](https://github.com/musescore/MuseScore/pull/12472)
- | `harmonyPlay` | |
+| | `harmonyPlay` | |
 
 ## Added settings
 Mostly not yet exposed in the UI.
