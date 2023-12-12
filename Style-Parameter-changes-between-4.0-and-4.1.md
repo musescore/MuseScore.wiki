@@ -9,6 +9,7 @@ Setting | XML Name | 4.0 Default | 4.1 Default | Reference PR
 | | `articulationAnchorLuteFingering` | 4 | 1 | |
 Minimum multi-measure rest width | `minMMRestWidth` | 4sp | 6sp | [#15778](https://github.com/musescore/MuseScore/pull/15778)
 | | `chordLineThickness` | 0.006sp (!) | 0.16sp | [#16292](https://github.com/musescore/MuseScore/pull/16292)
+| | `defaultsVersion` | 400 | 410 |
 | | `palmMutePosAbove` | (0, -4) | (0, 0) | |
 | | `palmMutePosBelow` | (0, 4) | (0, 0) | |
 
