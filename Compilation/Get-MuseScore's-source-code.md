@@ -138,7 +138,7 @@ Use this command to view names and URLs of all remote repositories that Git is a
 git remote -v
 ```
 
-*Hint:* You can create additional remotes later on with `git add remote [name] [url]`. This is useful if you ever need to fetch code from another person's fork.
+*Hint:* You can create additional remotes later on with `git remote add [name] [url]`. This is useful if you ever need to fetch code from another person's fork.
 
 ## Adding required dependencies
 [Adding required dependencies]: #Adding-required-dependencies
