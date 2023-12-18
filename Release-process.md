@@ -37,5 +37,10 @@ Go to [Collect release info](https://github.com/musescore/MuseScore/actions/work
 2. If you are sure that everything is working as expected, then select 'stable' as Mode and click 'Run workflow', wait for finish. 
    1. Check that everything works correctly and is displayed. If not, need to check what is wrong. 
 
+## Updating playlists on the Learn page
+If there are new videos related to the upcoming release, then Go to [Collect playlists for Home->Learn page](https://github.com/musescore/MuseScore/actions/workflows/ci_learn_update_paylists.yml), click 'Run workflow', select master branch, and select stable mode.
+
+Check that all videos are displayed on the Learn page. 
+
 ## Other things we shouldn't forget
 - Update the AppStream file in `build/Linux+BSD/org.musescore.MuseScore.appdata.xml.in`
