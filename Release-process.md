@@ -32,7 +32,7 @@ For example:
 Go to [Collect release info](https://github.com/musescore/MuseScore/actions/workflows/ci_release.yml), click 'Run workflow', and select master branch.
 
 1. If you want to test the update before notifying all users and make sure that everything is fine, then select testing mode, click 'Run workflow', and wait for finish. 
-   1. In MuseScore app go to DevTools->Settings, choose application/checkForUpdateTestingMode, and restart application. 
+   1. In MuseScore app go to DevTools->Settings, choose application/allowUpdateOnPreRelease, and restart application. 
    2. After the restart, a dialog about an available update should appear. Check that everything works and is displayed correctly. If not, need to check what is wrong. 
 2. If you are sure that everything is working as expected, then select 'stable' as Mode and click 'Run workflow', wait for finish. 
    1. Check that everything works correctly and is displayed. If not, need to check what is wrong. 
