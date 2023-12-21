@@ -29,6 +29,7 @@ Compilation
 5. [[Compile on the command line]]
     - [[Compiling on Macs with Apple Silicon]]
 6. [[Compile in Qt Creator]]
+7. [[Compile in CLion]]
 
 Beyond compiling
 - [[Find your way around the code]]
