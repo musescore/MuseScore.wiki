@@ -1,7 +1,7 @@
 ## Summary
 
 - [Prerequisites]
-- [IDEs]
+- [IDEs] <!-- List IDEs in alphabetical order please. -->
     - [CLion]
     - [Qt Creator (recommended)]
     - [Visual Studio]
@@ -9,7 +9,7 @@
 
 It's recommended that all developers [[compile in Qt Creator]]: a cross-platform IDE that comes with Qt and is specifically designed for building Qt software. The internal team uses Qt Creator, so you'll find it's better supported than the other options.
 
-Nevertheless, if you prefer to use a different IDE, feel free to add instructions for it below (in alphabetical order by IDE name, please). Note that headings under each IDE must be unique across all IDEs in order for anchor links to work properly on this page.
+Nevertheless, if you prefer to use a different IDE, feel free to add instructions for it below. Note that subheadings under each IDE must be unique across all IDEs for anchor links to work properly on this page.
 
 ## Prerequisites
 [Prerequisites]: #Prerequisites
@@ -23,8 +23,18 @@ Instructions assume you have already completed the required steps in:
 
 If you're a new developer, you should [[compile on the command line]] before you attempt to set up an IDE.
 
+---
+
 # IDEs
 [IDEs]: #IDEs
+
+<!--
+    List IDEs in alphabetical order separated by --- markers.
+    Each IDE should have a __Summary:__ with links to subheadings (see CLion for example).
+    For anchor links to work, subheadings must not match subheadings of other IDEs.
+-->
+
+---
 
 ## CLion
 [CLion]: #CLion
@@ -62,17 +72,25 @@ Set the executable field to `$CMakeCurrentBuildDir$/install/bin/mscore`. Under "
 
 With the new run configuration, debugging should work as normal with CLion.
 
+---
+
 ## Qt Creator (recommended)
 [Qt Creator (recommended)]: #Qt-Creator-recommended
 
 See [[Compile in Qt Creator]].
 
+---
+
 ## Visual Studio
 [Visual Studio]: #Visual-Studio
 
-Instructions are [here](https://musescore.org/en/node/272167) in the old Developer's Handbook. Feel free to transfer them to this page.
+Instructions are [here](https://musescore.org/en/node/272167) in the old Developer's Handbook. Feel free to transfer them to this page (omit anything covered in [Prerequisites]).
+
+---
 
 ## Xcode
 [Xcode]: #Xcode
 
-Instructions are [here](https://musescore.org/en/node/280135) in the old Developer's Handbook. Feel free to transfer them to this page.
+Instructions are [here](https://musescore.org/en/node/280135) in the old Developer's Handbook. Feel free to transfer them to this page (omit anything covered in [Prerequisites]).
+
+---
