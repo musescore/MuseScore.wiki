@@ -1,9 +1,9 @@
-
 ## Summary
 
 1. [Create a Projects folder]
 2. [Fork MuseScore's repository]
 3. [Clone the repository]
+    - [Working directory]
 4. [Set the remotes]
 5. [Adding required dependencies]
 
@@ -16,8 +16,6 @@ Before you download any source code, it's a good idea to create a folder called 
 
 <details><summary><em>Tips for creating the Projects folder (click to show/hide)</em></summary><table><tr><td>
 
-General advice for all operating systems:
-
 - For best performance, make sure the Projects folder is located on a modern filesystem that is native to your operating system.
     - Native filesystems: NTFS on Windows, APFS on macOS, BTRFS or EXT4 on Linux.
 - Don't try to share the same Projects folder between different operating systems (e.g. Windows, macOS, Linux) as this can cause corruptions.
@@ -28,8 +26,6 @@ General advice for all operating systems:
     - Never use `sudo` or "Run as administrator" privileges when compiling code.
 - Don't put Git repositories in a location that is backed up or synced by other software (e.g. Dropbox, OneDrive, Syncthing, etc.).
     - Instead, make commits regularly and push them to a remote repository (your fork) to create a backup.
-
-Windows users should create the Projects folder at the root of a drive, such as the `C:` drive. Code projects often include subfolders nested many levels deep, particularly inside build folders after compilation. Placing projects at the root of a drive means that you are less likely to exceed the 260 character limit that Windows places on the length of file paths.
 
 </td></tr></table></details>
 
@@ -55,7 +51,9 @@ cd /c               # Git Bash
 mkdir src
 ```
 
-It's best to keep code projects near the root of the drive to avoid encountering the 260 character limit Windows places on the length of file paths.
+Code projects often contain many layers of subdirectories, so it's best to keep them near the root of the drive to avoid encountering the 260 character [`MAX_PATH`] limit Windows places on the length of file paths.
+
+[`MAX_PATH`]: https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation
 
 ## Fork MuseScore's repository
 [Fork MuseScore's repository]: #Fork-MuseScores-repository
@@ -93,6 +91,9 @@ git clone https://github.com/musescore/MuseScore
 ```
 
 *Tip:* If you have a fork and you're on Linux or macOS, consider using its SSH URL `git@github.com:USERNAME/MuseScore.git` instead of the HTTPS URL with the `git clone` command. This requires [additional setup](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh), but it means that you don't have to enter your password every time you push code changes to GitHub. On Windows it's better to use the HTTPS URL if you want the password to be remembered.
+
+### Working directory
+[Working directory]: #Working-directory
 
 The `git clone` command put the code in a new folder called "MuseScore". You should change to it now:
 
