@@ -43,4 +43,8 @@ If there are new videos related to the upcoming release, then Go to [Collect pla
 Check that all videos are displayed on the Learn page. 
 
 ## Other things we shouldn't forget
-- Update the AppStream file in `build/Linux+BSD/org.musescore.MuseScore.appdata.xml.in`
+
+These must be done in the run-up to the release so they are included in the release commit:
+
+- Run [`tools/translations/tx_pull.sh`](https://github.com/musescore/MuseScore/blob/master/tools/translations/tx_pull.sh) to fetch latest translations from Transifex.
+- Update the `<releases>` section at the bottom of the [AppStream file](https://github.com/musescore/MuseScore/blob/master/build/Linux+BSD/org.musescore.MuseScore.appdata.xml.in).
