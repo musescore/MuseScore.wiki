@@ -23,7 +23,7 @@ For example:
 2. Create a new release. 
    1. On GitHub go to [Releases page](https://github.com/musescore/MuseScore/releases) and click [Draft a new release](https://github.com/musescore/MuseScore/releases/new). 
    2. Choose a newly created tag, select a release branch as a target, and fill in a release title and description. Markdown style is available (Useful [service](https://euangoddard.github.io/clipboard2markdown/) for converting formatted text to markdown). 
-   3. Attach .msi, .dmg, .AppImage, .AppImage.zsync from step 3. 
+   3. Attach .msi, .paf.exe, .dmg, .AppImage (also for arm/aarch64), .AppImage.zsync (also for arm/aarch64) from step 3. 
    4. For alpha, beta, rc choose 'Set as a pre-release'. For release select 'Set as the latest release'. 
    5. Publish release. 
 
