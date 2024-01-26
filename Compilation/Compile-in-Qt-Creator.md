@@ -122,7 +122,7 @@ Configuration&nbsp;variable | Recommended&nbsp;value
 :---|:---
 `CMAKE_INSTALL_PREFIX` | `%{buildDir}/install`. It should have this value already if you [changed the default setting][CMAKE_INSTALL_PREFIX] as recommended earlier.
 `MUE_BUILD_UNIT_TESTS` | `ON` so you can [[run unit tests\|Fix the unit tests]] locally. Set to `OFF` for a faster initial build, but if the tests fail (or fail to compile) on GitHub Actions it's a pain to debug them remotely.
-`MUE_COMPILE_USE_UNITY` | `OFF`. [Unity builds] are faster for the initial build but slower for subsequent, incremental builds. Also, Qt Creator's internal C++ model is broken for unity builds, so you wouldn't be able to use advanced IDE features like "Find references to this symbol".
+`MUE_COMPILE_USE_UNITY` | *At this moment, ignore this option and leave it `ON`; when it is turned `OFF`, the build currently fails.* <br/><br/>`OFF`. [Unity builds] are faster for the initial build but slower for subsequent, incremental builds. Also, Qt Creator's internal C++ model is broken for unity builds, so you wouldn't be able to use advanced IDE features like "Find references to this symbol".
 
 [unity builds]: https://en.wikipedia.org/wiki/Unity_build
 
