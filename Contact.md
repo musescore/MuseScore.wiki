@@ -75,7 +75,7 @@ The [issue tracker][Report problems] is not to be used for extended discussion. 
 ***
 
 ## MuseScore's Discord server
-[MuseScore's Discord server]: #MuseScore's-Discord-server
+[MuseScore's Discord server]: #MuseScores-Discord-server
 [Discord server]: #MuseScore's-Discord-server
 
 Join the Discord server to get the latest news and hang out with the contributor community! The Discord server replaces the Telegram chats, IRC channel, and email mailing list that were previously used for coordinating MuseScore's development.
