@@ -126,13 +126,22 @@ Firstly, we need to find the path to Qt.
 # In the root directory of the project, run:
 PATH_TO_QT=~/Qt/5.15.2/clang_64/bin # Your Qt location (see above)
 ```
-The `PATH=$PATH_TO_QT:` prefix of the command ensures that the `$PATH` variable is set correctly. When CMake searches for a package, it will look in the directories mentioned in `$PATH` one by one, starting by finding Qt.
 
 ### Compiling:
-  - If you are compiling in ARM64 mode, run `PATH=$PATH_TO_QT:$PATH ./build.cmake -DMUE_COMPILE_BUILD_MACOS_APPLE_SILICON=ON`. The last part of the command enables the flag for experimental Apple Silicon support.
-  - If you are compiling in x86_64 mode, run `PATH=$PATH_TO_QT:/usr/local/bin:$PATH ./build.cmake` to build. The reason to include `/usr/local/bin` at the start of `$PATH` is so that when CMake searches for `pkg-config` and `libsndfile`, it will find them in `/usr/local/bin` first, where they are installed from using x86_64 Homebrew.
+  - If you are compiling in ARM64 mode, run: 
+    ```sh
+    PATH=$PATH_TO_QT:$PATH ./build.cmake -DMUE_COMPILE_BUILD_MACOS_APPLE_SILICON=ON
+    ```
+    The last part of the command enables the flag for experimental Apple Silicon support.
+  - If you are compiling in x86_64 mode, run: 
+    ```sh
+    PATH=$PATH_TO_QT:/usr/local/bin:$PATH ./build.cmake
+    ``` 
+    The reason to include `/usr/local/bin` at the start of `$PATH` is so that when CMake searches for `pkg-config` and `libsndfile`, it will find them in `/usr/local/bin` first, where they are installed from using x86_64 Homebrew.
 
-Note that the body of the command is just `./build.cmake`. See [[Compile on the command line]] for information about this script. 
+Note that the body of the command is in both cases just `./build.cmake`. See [[Compile on the command line]] for information about this script. 
+
+The `PATH=…` prefix of the command ensures that the `$PATH` variable is set correctly. When CMake searches for a package, it will look in the directories mentioned in `$PATH` one by one, starting by finding Qt.
 
 You probably don't want to specify those PATHs every time you run the script. As described on the page about `build.cmake`, you can also specify these things in a `build_overrides.cmake` file:
 ```cmake
@@ -149,7 +158,7 @@ After installing the required packages using one of the methods above, you shoul
 
 If you are compiling in x86_64 mode, you may need to set the value of `CMAKE_PREFIX_PATH` to `/usr/local/bin;%{Qt:QT_INSTALL_PREFIX}` (the default is `%{Qt:QT_INSTALL_PREFIX}`) in the CMake Options section. This is so that the x86_64 mode packages are found correctly.
 
-Unofficial information added by a community member:
+Unofficial information added by a community member: (you should skip this unless you run into problems that suggest that doing this is necessary)
 
 > Normally if you build MuseScore from the terminal, you should be able to open the project in Qt Creator following the above instructions. You may need to add a couple of environment variables in QT Creator:
 > 
