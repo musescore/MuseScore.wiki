@@ -3,6 +3,7 @@
 - [[CodeGuidelines]]
 - [[CodeStructure]]
 - [[DocsGuidelines]]
+- [[Contact]]
 
 Testing
 - Manual testing
