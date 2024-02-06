@@ -64,6 +64,12 @@ Engraving
 - [[Style parameter changes for 4.1]]
 - [[Style parameter changes for 4.2]]
 
+Google Summer of Code
+
+- [[GSoC with MuseScore]]
+- [[Project ideas for GSoC]]
+- [[GSoC Proposals]]
+
 References
 - [[Resources]]
 
