@@ -1,3 +1,5 @@
+<!-- IMPORTANT: Don't rename this page! The URL was sent to Google as https://github.com/musescore/MuseScore/wiki/Project-ideas-for-GSoC -->
+
 - [Suggesting a new idea]
 - [Approved ideas]
     - [Accessibility profiles]
