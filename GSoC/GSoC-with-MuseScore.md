@@ -3,6 +3,8 @@
 - [Contributing outside GSoC]
 - [Applying for GSoC with MuseScore]
 - [Resources]
+    - [MuseScore resources]
+    - [Google resources]
 
 ## About Google Summer of Code
 [About Google Summer of Code]: #About-Google-Summer-of-Code
@@ -66,10 +68,10 @@ If you'd like to participate in GSoC as a contributor for MuseScore:
     - Fix an issue and send us your code. We don't expect massive changes, but we want to see interesting code samples that demonstrate you know what you're doing. This might be a neat algorithm in 10 lines of code, or a single line in an obscure part of the program. Trivial fixes don't count.
     - It doesn't matter what the PR does, or whether it ultimately gets merged or rejected, as long as it demonstrates a good understanding.
     - Your first PR must be submitted before the GSoC application deadline. You may continue to make minor edits to your PR after the deadline (e.g. to implement changes requested by reviewers), and you may continue to submit other PRs before or after the deadline.
-5. __Choose a project__
-    - See [[Project ideas]]. Remember to discuss new ideas with us _before_ you write a proposal.
-6. __Write a draft proposal__
-    - See [[Proposals]]. Write it in Google Docs and share a link with the mentor so they can comment on it and suggest improvements.
+5. __[[Choose a project|Project ideas for GSoC]]__
+    - Remember to discuss new ideas with us _before_ you write a proposal.
+6. __[[Write a draft proposal|GSoC Proposals]]__
+    - Write it in Google Docs and share a link with the mentor so they can comment on it and suggest improvements.
 7. __Submit your application__
     - Applications must be submitted via the [GSoC website][GSoC] before the deadline. No exceptions.
 
@@ -92,7 +94,18 @@ Once you've applied, you might want to:
 
 If you're interested in becoming a GSoC contributor, you should familiarize yourself with the information on these pages.
 
-Page | Content
+### MuseScore resources
+[MuseScore resources]: #MuseScore-resources
+
+|||
+:---|:---
+__[[Project ideas for GSoC]]__ | Project ideas that have been approved by the internal team
+__[[GSoC Proposals]]__ | Proposal template and tips for writing a proposal
+
+### Google resources
+[Google resources]: #Google-resources
+
+|||
 :---|:---
 __[GSoC Timeline]__ | Deadlines for applications and projects
 __[Contributor Guide]__ | How to apply and participate
