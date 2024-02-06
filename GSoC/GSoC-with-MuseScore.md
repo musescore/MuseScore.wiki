@@ -1,3 +1,5 @@
+<!-- IMPORTANT: Don't rename this page! The URL was sent to Google as https://github.com/musescore/MuseScore/wiki/GSoC-with-MuseScore -->
+
 - [About Google Summer of Code]
 - [What's involved]
 - [Contributing outside GSoC]
