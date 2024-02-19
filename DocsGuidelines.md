@@ -15,7 +15,7 @@ Each directory (section) must contain a `README.md` file, which is the root of t
 
 ## Text
 
-For writing documentation we use standard [markdown](https://daringfireball.net/projects/markdown/) syntax (see [Markdown Cheatsheet](#markdown_cheatsheet))  
+For writing documentation we use standard [markdown](https://daringfireball.net/projects/markdown/) syntax (see [Markdown Cheatsheet](https://www.markdownguide.org/cheat-sheet/))  
 You can write markdown text in any text editor, in addition, you can use useful tools, for example: VS Code + markdownlint + Github Markdown Preview
 
 ## Diagrams
