@@ -36,7 +36,7 @@ Beyond compiling
 - [[Find your way around the code]]
 - [[CMake and the build system]]
 - [[Submit a Pull Request]]
-- [[Fix the unit tests]]
+- [[Fix the CI checks]]
 - [[Uncrustify (Code Beautifier)]]
 
 Architecture general
