@@ -10,6 +10,8 @@
     1. [Build settings]
     2. [Run settings]
 6. [Start debugging]
+7. [Common issues]
+    1. [macOS asks "MuseScore would like to access files in your Desktop folder" too often]
 
 Qt Creator is a cross-platform IDE (integrated development environment) that comes with Qt and is specifically designed for building Qt software.
 
