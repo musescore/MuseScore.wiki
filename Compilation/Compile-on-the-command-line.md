@@ -78,21 +78,21 @@ If you get an error about Qt not being found then you need to tell `build.cmake`
 
 ```CMake
 # build_overrides.cmake
-set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/gcc_64") # or wherever Qt is located
+set(ENV{QTDIR} "$ENV{HOME}/Qt/6.2.4/gcc_64") # or wherever Qt is located
 ```
 
 #### macOS
 
 ```CMake
 # build_overrides.cmake
-set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/clang_64") # or wherever Qt is located
+set(ENV{QTDIR} "$ENV{HOME}/Qt/6.2.4/macos") # or wherever Qt is located
 ```
 
 #### Windows - MSVC
 
 ```CMake
 # build_overrides.cmake
-set(ENV{QTDIR} "C:/Qt/5.15.2/msvc2019_64") # or wherever Qt is located
+set(ENV{QTDIR} "C:/Qt/6.2.4/msvc2019_64") # or wherever Qt is located
 ```
 
 We use forward slashes (`/`) in the path because backward slash (`\`) is an escape character in CMake. You can use it if you double it though (`\\`).
@@ -103,7 +103,7 @@ You must add MinGW's binary directory to your PATH environment variable. Doing t
 
 ```CMake
 # build_overrides.cmake
-set(ENV{QTDIR} "C:/Qt/5.15.2/mingw81_64") # or wherever Qt is located
+set(ENV{QTDIR} "C:/Qt/6.2.4/mingw81_64") # or wherever Qt is located
 set(ENV{PATH} "C:/Qt/Tools/mingw810_64/bin;$ENV{PATH}") # or wherever MinGW's binary directory is located
 ```
 
