@@ -163,3 +163,29 @@ In the **Run** section:
 To compile the program, click the large green arrow with the bug symbol in the bottom left of the screen. Click the __Compile Output__ tab at the bottom of the screen to follow the progress of the build and check for errors if it fails.
 
 If the code compiles successfully then MuseScore will launch automatically as soon as the build is complete. Click the __Application Output__ tab at the bottom of the screen to view MuseScore's command line output and debug messages.
+
+## Common issues
+[Common issues]: #common-issues
+
+### macOS asks "MuseScore would like to access files in your Desktop folder" too often
+[macOS asks "MuseScore would like to access files in your Desktop folder" too often]: #macos-asks-musescore-would-like-to-access-files-in-your-desktop-folder-too-often
+
+Every time that you have compiled MuseScore, macOS should ask this one time (one time per folder: Desktop, Documents, Downloads). But on Apple Silicon Macs, the security is a bit more strict; this causes macOS to ask permission again and again, for every single operation MuseScore does with the file system. So, also when loading the list of recent files, macOS will ask it for each recent file again. This is annoying and not workable. The solution is to codesign the compiled MuseScore app. That means running the following command:
+```
+codesign --force --deep --sign - /path/to/install/directory/mscore.app
+```
+where `/path/to/install/directory` is the path specified in `CMAKE_INSTALL_PREFIX`.
+
+In Qt Creator, this can be done too:
+
+1. Go to Projects mode
+2. Go to "Run"
+3. Under Deployment, click "Add Deploy Step" and then "Custom Process Step"
+4. Enter the following information:
+    - Command: `codesign`
+    - Arguments: `--force --deep --sign - /path/to/install/directory/mscore.app` where `/path/to/install/directory` is the path specified in `CMAKE_INSTALL_PREFIX`.
+    - (Working directory does not matter.)
+
+If the install directory is `/Users/casper/Desktop/MuseScore/MuseScore4_Qt6.install`, then the result should look like this:
+
+<img width="1440" alt="Setting up the codesign step in Qt Creator" src="https://github.com/musescore/MuseScore/assets/48658420/434048ac-1b0d-4f1e-83bb-a6ac32c44eaa">
