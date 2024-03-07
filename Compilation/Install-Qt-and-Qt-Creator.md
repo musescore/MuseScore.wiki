@@ -142,7 +142,8 @@ macOS | Clang | macOS
 Windows | Microsoft Visual C++ (MSVC) | MSVC 2019 64-bit
 
 Other compilers (e.g. MinGW, WebAssembly) are not recommended for compiling MuseScore. They may work but we don't have CI builds for them, so compilation is liable to break from time to time. If it does break and you manage to fix it, feel free to send us your fix in a pull request.
-MinGW is known to not build 4.0 and later anymore, due to the new WASAPI sound system.
+
+MinGW is known to not build 4.0 and later anymore, due to the new WASAPI sound system, even with `MUE_BUILD_CRASHPAD_CLIENT`, `MUE_BUILD_MUSESAMPLES_MODULE` set to `OFF` (those don't build with MinGW either).
 
 ### Finish installation
 [Finish installation]: #finish-installation
