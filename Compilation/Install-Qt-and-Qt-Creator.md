@@ -21,7 +21,7 @@
 
 __This method requires creating an account with Qt. Use the other method if this bothers you.__
 
-The advantage of having a Qt Account is that you can use it to report bugs in Qt and leave comments on [their tracker][Qt Bug Reports]. The disadvantage is that you get occasional marketing emails and newsletters, but you can unsubscribe via the link at the bottom of the emails.
+The advantage of having a Qt Account is that you can use it to report bugs in Qt and leave comments on [their tracker][Qt Bug Reports]. The disadvantage is that you might receive occasional marketing emails and newsletters, but you can unsubscribe via the link at the bottom of the emails.
 
 [Qt Bug Reports]: https://bugreports.qt.io/secure/BrowseProjects.jspa?sortColumn=projectCategoryId&sortOrder=ascending
 
@@ -101,16 +101,24 @@ You probably don't want to associate common file types with Qt Creator. Normally
 ### Select Qt components
 [Select Qt components]: #select-qt-components
 
-1. Use the __Categories__ filter to display only __LTS__ (Long Term Support) releases.
+1. At the right hand side, under __Categories__, select __Archive__ and click __Filter__.
 
 2. In the tree view, expand the component group named __Qt__.
 
-3. Expand (don't select) the __latest LTS release in the Qt 5 series__ (currently __Qt 5.15.2__).
+3. Expand (don't select) the desired Qt version: __Qt 6.2.4__ for the master branch, and/or Qt 5.15.2 if you want to build a MuseScore version older than 4.4.
 
-4. From this release, select only these things:
-    1. The main __prebuilt component__ for your compiler (see [Choosing the prebuilt component] below).
-        - Make a note of the one you used so that you can install the matching compiler later on.
-    2. __Qt Network Authorization__ (or __Qt WebEngine__ if you want to compile MuseScore 3).
+4. From this version, select only these things:
+    - In the case of Qt 6:
+        1. The main __prebuilt component__ for your compiler (see [Choosing the prebuilt component] below).
+            - Make a note of the one you used so that you can install the matching compiler later on.
+        2. __Qt 5 Compatibility Module__
+        3. From __Additional Libraries__:
+            1. __Qt Network Authorization__
+            2. __Qt State Machines__
+    - In the case of Qt 5:
+        1. The main __prebuilt component__ for your compiler (see [Choosing the prebuilt component] below).
+            - Make a note of the one you used so that you can install the matching compiler later on.
+        2. __Qt Network Authorization__ (or __Qt WebEngine__ if you want to compile MuseScore 3).
 
 5. At the bottom of the tree view, expand __Developer and Designer Tools__.
 
@@ -133,7 +141,7 @@ Linux | GNU Compiler Collection (gcc) | Desktop gcc 64-bit
 macOS | Clang | macOS
 Windows | Microsoft Visual C++ (MSVC) | MSVC 2019 64-bit
 
-Other compilers (e.g. MinGW, WebAssembly) are not recommended for compiling MuseScore. They should work but we don't have CI builds for them, so compilation is liable to break from time to time. If it does break and you manage to fix it, feel free to send us your fix in a pull request.
+Other compilers (e.g. MinGW, WebAssembly) are not recommended for compiling MuseScore. They may work but we don't have CI builds for them, so compilation is liable to break from time to time. If it does break and you manage to fix it, feel free to send us your fix in a pull request.
 
 ### Finish installation
 [Finish installation]: #finish-installation
@@ -161,7 +169,7 @@ The tool should show up in a search for "Maintenance Tool" on Linux or macOS. On
 
 Installing via package manager can be quick and easy. However, the Qt provided by your package manager might be:
 
-- The wrong version of Qt (MuseScore uses Qt 5.15).
+- The wrong version of Qt (MuseScore's latest master branch uses Qt 6.2.4, while MuseScore 4.3.x and older use Qt 5.15).
 - Updated at any time, breaking a build that was previously working.
 - Patched (modified) to behave slightly differently compared to upstream Qt.
     - You might encounter bugs not present in the upstream version, which can be hard to pin down.
@@ -170,6 +178,8 @@ For these reasons, we recommend that you install Qt [via the online installer][I
 
 ### Debian-based systems
 [Debian-based systems]: #debian-based-systems
+
+TODO: Add information about Qt 6 (the info below is only about installing Qt 5)
 
 You can check the available Qt version with:
 
