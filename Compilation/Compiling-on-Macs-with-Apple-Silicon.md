@@ -1,6 +1,11 @@
+**Note:** if you are _not_ using a Mac with Apple Silicon, please ignore the contents of this page.
+
 If you have a Mac with Apple Silicon, you have several options for compiling MuseScore. You can compile either in ARM64 mode ("native mode") or x86_64 mode ("Intel mode"; will use Rosetta 2 when running on Apple Silicon Mac). Soon, it will also be possible to create a Universal build, combining both architectures in one executable.
 
+**Update:** Since we switched to Qt 6 for the master branch, compiling on ARM64 Macs _just works_, exactly the same as on Intel Macs. So you can basically ignore this page. We will still keep it though, in case anyone ever needs it.
+
 If you already have Qt installed, you should choose the method that matches your Qt installation:
+- If you have installed Qt 6, you should compile in ARM64 mode.
 - If you have installed Qt 5.15.x via Homebrew (or otherwise have an ARM64 version of Qt), you should compile in ARM64 mode.
 - If you have installed Qt 5.15.x via the Qt Online Installer (or otherwise have an x86_64 version of Qt), you should compile in x86_64 mode. 
 - If you have a Universal version of Qt 5.15.9 or higher, for example self-built, then you can create a Universal build of MuseScore.
@@ -33,8 +38,10 @@ If you have not yet installed Qt, we recommend building natively (ARM64 mode) as
 
 ## Compiling in ARM64 mode
 [Compiling in ARM64 mode]: #compiling-in-arm64-mode
-Experimental support for arm64 mode has been added for Apple Silicon macs.
-1.  Install Qt5: `brew install qt@5`
+Experimental support for arm64 mode has been added for Apple Silicon Macs.
+1.  Install Qt:
+    - When building the latest master branch, install Qt 6 as described in https://github.com/musescore/MuseScore/wiki/Install-Qt-and-Qt-Creator
+    - When building MuseScore 4.3.x or older, install Qt 5 via HomeBrew using the command `brew install qt@5`.
 2.  Install libsndfile: `brew install libsndfile`
 3.  Install pkg-config: `brew install pkg-config`
 
@@ -119,12 +126,14 @@ Now that we have these things installed, we can start building MuseScore.
 Important: if using x86_64 Method 2, the following commands need to be run in the Rosetta Iterm2 as well.
 
 Firstly, we need to find the path to Qt.
-  - If installed using Homebrew (ARM64), this is usually found at `/opt/homebrew/Cellar/qt@5/5.15.x/bin`.
-  - If installed using the Qt Online Installer (x86_64), this is usually found at `~/Qt/5.15.x/clang_64/bin`.
+  - If you installed Qt 6.2.4 using the Qt Online Installer, it is usually found at `~/Qt/6.2.4/macos/bin`.
+  - If you installed Qt 6.2.4 using HomeBrew (ARM64), it is usually found at `/opt/homebrew/Cellar/qt/6.2.4/bin`.
+  - If you installed Qt 5.15.x using the Qt Online Installer (x86_64), it is usually found at `~/Qt/5.15.x/clang_64/bin`.
+  - If you installed Qt 5.15.x using Homebrew (ARM64), it is usually found at `/opt/homebrew/Cellar/qt@5/5.15.x/bin`.
 
 ```zsh
 # In the root directory of the project, run:
-PATH_TO_QT=~/Qt/5.15.2/clang_64/bin # Your Qt location (see above)
+PATH_TO_QT=~/Qt/6.2.4/macos/bin # Your Qt location (see above)
 ```
 
 ### Compiling:
@@ -145,7 +154,7 @@ The `PATH=…` prefix of the command ensures that the `$PATH` variable is set co
 
 You probably don't want to specify those PATHs every time you run the script. As described on the page about `build.cmake`, you can also specify these things in a `build_overrides.cmake` file:
 ```cmake
-set(ENV{QTDIR} "$ENV{HOME}/Qt/5.15.2/clang_64") # or wherever Qt is located; note that we are not adding "/bin" to the path
+set(ENV{QTDIR} "$ENV{HOME}/Qt/6.2.4/macos") # or wherever Qt is located; note that we are not adding "/bin" to the path
 set(ENV{PATH} "/usr/local/bin:$ENV{PATH}") # only include this line if building for x86_64
 ```
 
@@ -157,23 +166,6 @@ If your build is failing, this is often due to corrupted configuration files fro
 After installing the required packages using one of the methods above, you should also be able to compile MuseScore in Qt Creator using these instructions: [[Compile in Qt Creator]].
 
 If you are compiling in x86_64 mode, you may need to set the value of `CMAKE_PREFIX_PATH` to `/usr/local/bin;%{Qt:QT_INSTALL_PREFIX}` (the default is `%{Qt:QT_INSTALL_PREFIX}`) in the CMake Options section. This is so that the x86_64 mode packages are found correctly.
-
-Unofficial information added by a community member: (you should skip this unless you run into problems that suggest that doing this is necessary)
-
-> Normally if you build MuseScore from the terminal, you should be able to open the project in Qt Creator following the above instructions. You may need to add a couple of environment variables in QT Creator:
-> 
-> 1. Navigate to the Project view
-> 2. Under "Project Settings", click "Environment"
-> 3. Use the "Add" Button to add the following environment variables. If Qt is installed somewhere differently for you, make sure to change these entries to the proper location. Note that we are not adding `/lib` to the path.
-> 
-> `DYLD_FRAMEWORK_PATH` => `{HOME}/Qt/5.15.2/clang_64/lib`
-> 
-> `DYLD_LIBRARY_PATH` => `{HOME}/Qt/5.15.2/clang_64/lib`
->
-> Ensure that the two environment variables we just set show up in "Environment" under "Run Settings". If not, ensure it is set to "Build Environment". This is important for dynamic library loading at runtime.
->
-> At this point, you should be done! Go ahead and run in debug mode and see if there are any errors.
-
 
 ## Common issues
 [Common issues]: #common-issues
