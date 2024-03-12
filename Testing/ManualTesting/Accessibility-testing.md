@@ -2,7 +2,7 @@
 
 - [Screen reader support]
     - [Popular screen readers]
-    - [Modifier key]
+    - [Screen reader modifier key]
     - [JAWS and NVDA]
     - [Development]
     - [Controlling speech output]
@@ -37,14 +37,15 @@ __JAWS__<br>*(Windows)* | [Paid][JAWS download]<br>*(proprietary)* | Off only: <
 [NVDA source repository]: https://github.com/nvaccess/nvda
 [JAWS download]: https://support.freedomscientific.com/Downloads/JAWS
 
-- Some laptop keyboards don't have an <kbd>Insert</kbd> key but allow you to simulate it by pressing <kbd>fn</kbd>+<kbd>Return</kbd> instead.
-    - <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> can be simulated with <kbd>fn</kbd> and <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Left</kbd> or <kbd>Right</kbd> respectively.
-- On Linux, <kbd>Super</kbd> means either the <kbd>Windows</kbd> or <kbd>Cmd</kbd> key depending on whether you have a Windows or Mac style keyboard.
+- On laptops and small keyboards, the <kbd>fn</kbd> modifier may be required to simulate missing keys:
+    - <kbd>Insert</kbd> is usually <kbd>fn</kbd>+<kbd>Return</kbd> or <kbd>fn</kbd>+<kbd>Delete</kbd>.
+    - <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> are usually <kbd>fn</kbd> and <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Left</kbd> and <kbd>Right</kbd> respectively.
+- On Linux, <kbd>Super</kbd> means either the <kbd>Windows</kbd> or <kbd>Cmd</kbd> key depending on whether you have a Windows- or Mac-style keyboard.
 
-### Modifier key
-[Modifier key]: #Modifier-key
+### Screen reader modifier key
+[Screen reader modifier key]: #Screen-reader-modifier-key
 
-All screen readers have a special "override" or "escape" modifier key named after themself (VoiceOver's key is abbreviated to just "VO"). This modifier simply refers to an actual key on your keyboard (often <kbd>Insert</kbd> or <kbd>Caps Lock</kbd> by default) that must be pressed in order to send subsequent keystrokes to the screen reader instead of the application (e.g. to NVDA instead of MuseScore). So when you see <kbd>NVDA</kbd>+<kbd>N</kbd> in the table above, that actually means to press <kbd>Insert</kbd>+<kbd>N</kbd> unless you have chosen to use a different key as modifier in NVDA's settings.
+All screen readers have a special "override" or "escape" modifier key named after themself (VoiceOver's key is abbreviated to just "VO"). This modifier simply refers to an actual key on your keyboard (often <kbd>Insert</kbd> or <kbd>Caps Lock</kbd> by default) that must be pressed in order to send subsequent keystrokes to the screen reader instead of the focussed application. So when you see <kbd>NVDA</kbd>+<kbd>N</kbd> in the table above, that actually means to press <kbd>Insert</kbd>+<kbd>N</kbd> unless you have chosen to use a different key as modifier in NVDA's settings.
 
 All screen readers provide an option to use <kbd>Caps Lock</kbd> as the modifier key (Orca and JAWS refer to this setting as "Laptop mode" or "Keyboard layout: Laptop" respectively). If you do lots of testing with different screen readers then you might want to consider using <kbd>Caps Lock</kbd> as the modifier for all of them. If you need <kbd>Caps Lock</kbd>'s regular functionality (i.e. to type capital letters), press it twice in quick succession, or use <kbd>Shift</kbd> and a letter key instead. Alternatively, simply turn off the screen reader because the modifier is only active while the screen reader is running.
 
