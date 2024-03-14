@@ -42,25 +42,41 @@ GitHub only searches the default branch (i.e. [`master`]). If you want to search
 [rg]: https://github.com/BurntSushi/ripgrep#installation
 [.gitignore]: https://github.com/musescore/MuseScore/blob/master/.gitignore
 
-The command line program [ripgrep][rg] (`rg`) is like Unix `grep` but faster and more powerful. It enables you to search for strings and regular expressions in lots of files very quickly. By default, ripgrep ignores binary files and files that are [ignored by Git][.gitignore], such as those in the `builds` directory created by `build.cmake`.
+The command line utility [ripgrep][rg] (`rg`) is like Unix `grep` but faster and more powerful. It enables you to search for strings and regular expressions in lots of files very quickly. By default, ripgrep ignores binary files and files that are [ignored by Git][.gitignore], such as those in the `builds` directory created by `build.cmake`.
 
 Here's an example of how to use ripgrep:
 
 ```Bash
-rg -Fi "note input"
+rg -i "note.?input"
 ```
 
-This performs a case-insensitive search for *"note input"* in all files in the repository.
+This performs a case-insensitive search for the [regular expression] `note.?input` in all files in the repository.
+
+[regular expression]: https://docs.rs/regex/1.10.3/regex/#syntax
+
+This would match all occurrences of:
+
+- `note input`
+- `Note Input`
+- `noteInput`
+- `NOTE_INPUT`
+- `note-input`
+- etc.
 
 Useful options for ripgrep:
 
-- Omit `-F` to search for a **regular expression** instead of a fixed string.
-- Omit `-i` to make the search **case-sensitive** (i.e. to avoid matching *"Note Input"* and *"NOTE INPUT"*).
-- Add `src` to the end of the command to restrict the search to the [src] directory instead of the whole repository.
+Argument | Action
+:---|:---
+`-F`, `--fixed-strings` | Search for a **fixed string** instead of a regular expression (e.g. `-F "Note input"`).
+`-i`, `--ignore-case` | Perform a **case-insensitive** search.
+`-C[num]`, `--context=[num]` | Show this many lines of **context** _before_ (`-B[num]`) and _after_ (`-A[num]`) the matching line.
+`-l`, `--files-with-matches` | **List** names of **matching files** but don't show the matching lines.
+`-v`, `--invert-match` | Show lines/files that **do not match** the given pattern.
+`[path]` | Restrict the search to a single file or directory tree (e.g. [`src/`][src]).
 
 [src]: https://github.com/musescore/MuseScore/tree/master/src
 
-Install ripgrep using the [command for your package manager][rg] and see `rg --help` for more options.
+Install ripgrep using the [command][rg] for your package manager. See `rg --help` for more options.
 
 ## IDEs
 [IDEs]: #IDEs
@@ -70,14 +86,14 @@ IDEs often have useful shortcuts to make it easier to navigate code.
 ### Qt Creator
 [Qt Creator]: #Qt-Creator
 
-#### <kbd>F4</kbd> - Switch between source and header files
+#### Switch between source and header files
 
 Press <kbd>F4</kbd> in any `.cpp` file to be taken to the corresponding `.h` file, if there is one, and vice versa.
 
-#### <kbd>F2</kbd> - Follow symbol under cursor
+#### Follow symbol under cursor
 
 Click on the name of any symbol (variable, function, class, etc.) and press <kbd>F2</kbd> to be taken to where the symbol is declared/defined.
 
-#### Right click > Find references to symbol under cursor
+#### Find references to symbol under cursor
 
 Right-click on the name of any symbol and choose this option to see a list of other places the symbol occurs (basically an intelligent search facility).
