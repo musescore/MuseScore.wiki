@@ -103,11 +103,13 @@ You probably don't want to associate common file types with Qt Creator. Normally
 
 1. At the right hand side, under __Categories__, select __Archive__ and click __Filter__.
 
-2. In the tree view, expand the component group named __Qt__.
+2. Next to __Categories__, click __Information__. The box below will display details about things you select in subsequent steps.
 
-3. Expand (don't select) the desired Qt version: __Qt 6.2.4__ for the master branch, and/or Qt 5.15.2 if you want to build a MuseScore version older than 4.4.
+3. In the tree view, expand the component group named __Qt__.
 
-4. From this version, select only these things:
+4. Expand (don't select) the desired Qt version: __Qt 6.2.4__ for the master branch, and/or Qt 5.15.2 if you want to build a MuseScore version older than 4.4.
+
+5. From this version, select only these things:
     - In the case of Qt 6:
         1. The main __prebuilt component__ for your compiler (see [Choosing the prebuilt component] below).
             - Make a note of the one you used so that you can install the matching compiler later on.
@@ -120,9 +122,9 @@ You probably don't want to associate common file types with Qt Creator. Normally
             - Make a note of the one you used so that you can install the matching compiler later on.
         2. __Qt Network Authorization__ (or __Qt WebEngine__ if you want to compile MuseScore 3).
 
-5. At the bottom of the tree view, expand __Developer and Designer Tools__.
+6. At the bottom of the tree view, expand __Developer and Designer Tools__.
 
-6. From this component group, select only these things:
+7. From this component group, select only these things:
     1. __Qt Creator__ (cannot be deselected)
     2. __CMake__
     3. __Ninja__
@@ -143,7 +145,7 @@ Windows | Microsoft Visual C++ (MSVC) | MSVC 2019 64-bit
 
 Other compilers (e.g. MinGW, WebAssembly) are not recommended for compiling MuseScore. They may work but we don't have CI builds for them, so compilation is liable to break from time to time. If it does break and you manage to fix it, feel free to send us your fix in a pull request.
 
-MinGW is known to not build 4.0 and later anymore, due to the new WASAPI sound system, even with `MUE_BUILD_CRASHPAD_CLIENT`, `MUE_BUILD_MUSESAMPLES_MODULE` set to `OFF` (those don't build with MinGW either), see https://github.com/musescore/MuseScore/pull/19349#issuecomment-1717220670 ff.
+MinGW is known to not build 4.0 and later anymore, due to the new WASAPI sound system, even with `MUE_BUILD_CRASHPAD_CLIENT`, `MUE_BUILD_MUSESAMPLES_MODULE` set to `OFF` (those don't build with MinGW either), see [comment](https://github.com/musescore/MuseScore/pull/19349#issuecomment-1717220670).
 
 ### Finish installation
 [Finish installation]: #finish-installation
