@@ -83,7 +83,7 @@ The steps are different for each job. Here are the steps for the **run_tests** j
 
 Seeing which step failed should narrow down the possible causes of failure.
 
-For example, the check in the image failed at the **Run tests** step. This rules out any compilation errors or network problems, because nothing is compiled, downloaded, or uploaded during this step. It also wasn't a timeout because there are no timeouts set for this workflow, and the total elapsed time of 26 minutes is well below the GitHub limit. The most likely cause is failed tests, but we can't rule out a runtime crash, script error, or server error.
+For example, the check in the image failed at the **Run tests** step. This rules out any compilation errors or network problems, because nothing is compiled, downloaded, or uploaded during this step. It also wasn't a timeout because there are no timeouts set for this workflow, and the total elapsed time of 26 minutes is well below the GitHub limit. The most likely cause is failed tests, but we can't yet rule out a runtime crash, script error, or server error.
 
 ### What was the final error message?
 [What was the final error message?]: #What-was-the-final-error-message
@@ -216,7 +216,7 @@ To fix this check, edit the diffed file. You want to add lines starting with `+`
 
 Download the artifact from the summary page and extract the files inside. One of the files is an HTML file, which you can open in a web browser. It shows images of MuseScore's engraving with and without your changes applied.
 
-If all of the changes are desirable, leave a comment on your PR to say so. If any of the changes are undesirable, you need to fix your code to remove those changes, then run the check again.
+If all of the changes are desirable, leave a comment on your PR to say so. If any of the changes are undesirable, you need to fix your code to prevent those changes from being produced, then run the check again.
 
 The **vtests** check is sensitive to slight differences between before and after images, so it breaks quite regularly for reasons that are nothing to do with your code. It's always worth making sure the **vtests** check is working on other PRs before you spend too much time investigating why it is broken on yours.
 
@@ -229,7 +229,7 @@ If the test output is correct, modify the reference file. You want to remove lin
 
 If the reference file is correct, modify the C++ code. You want to generate lines starting with `+` and avoid generating lines starting with `-`.
 
-You may find it helpful to compile and run the tests locally on your machine. The CI server isn't particularly powerful, and it does a clean build each time, which takes quite a while to complete. Your local machine is probably more powerful, and you can do incremental builds where you only compile the files that changed since the last build.
+You may find it helpful to compile and run the tests locally on your machine. The CI server isn't particularly powerful, and it does a clean build each time, which takes quite a while to complete. Your local machine is probably more powerful, and you can do incremental builds where you only compile the files that changed since the last build. This makes local builds much faster than CI builds.
 
 ## Building the unit tests locally
 [Building the unit tests locally]: #Building-the-unit-tests-locally
