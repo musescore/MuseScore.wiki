@@ -5,6 +5,7 @@
     - [Accessibility profiles]
     - [Rich text formatting]
     - [Woodwind fingerings]
+    - [Dynamics popup]
 - [Suggested ideas]
 
 This page lists project ideas for [[Google Summer of Code (GSoC)|GSoC with MuseScore]].
@@ -133,6 +134,27 @@ In addition to developer mentoring, this project requires working closely with o
 **Skills** | C++, Qt, QML
 **Suggested by** | Rémi Marche (@ecstrema)
 **Possible mentor** | Casper Jeukendrup (@cbjeukendrup)
+
+---
+
+### Dynamics popup
+[Dynamics popup]: #Dynamics-popup
+
+Users frequently need to replace one dynamic marking with another, or enter a sequence of dynamics, such as _mezzo-piano_ that crescendos (via a hairpin) into _forte_.
+
+To facilitate this workflow, this project would implement a new popup widget that would appear whenever a dynamic marking or hairpin is selected in the score. The popup would enable users to swap out a dynamic, or add a new one that closely follows it. If the user chooses a hairpin, it would automatically be snapped to the existing dynamic, and vice versa.
+
+In addition to developer mentoring, this project requires working closely with our design team, who will provide designs and test your implementation.
+
+|||
+:---|:---
+**Size** | Medium (~175 hours)
+**Difficulty** | Medium
+**Skills** | C++, Qt, QML
+**Suggested by** | Bradley Kunda (@bkunda)
+**Possible mentor** | Casper Jeukendrup (@cbjeukendrup)
+
+<img width="2090" alt="dynamic_popup" src="https://github.com/musescore/MuseScore/assets/11011881/bf1a2c1a-688b-4056-b562-bd337eeffda5">
 
 ---
 
