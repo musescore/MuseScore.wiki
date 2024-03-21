@@ -5,7 +5,6 @@
 3. [Clone the repository]
     - [Working directory]
 4. [Set the remotes]
-5. [Adding required dependencies]
 
 You must have Git installed on your computer (see [[Set up Developer Environment]]).
 
@@ -140,41 +139,3 @@ git remote -v
 ```
 
 *Hint:* You can create additional remotes later on with `git remote add [name] [url]`. This is useful if you ever need to fetch code from another person's fork.
-
-## Adding required dependencies
-[Adding required dependencies]: #Adding-required-dependencies
-
-**NOTICE:** This section is being moved to a separate page: [[Install dependencies]].
-
-TODO: Confirm whether these instructions are still needed. If so, move them to the new page. If not, delete them. Feel free to help us with this task.
-
-#### Windows
-
-For Windows, download the required dependencies [here](https://s3.amazonaws.com/utils.musescore.org/dependencies.7z). After you extract the contents, put it inside the `MuseScore` folder, between the other folders such as `assets`, `share`, `src`, etc. If you followed the earlier instructions exactly, it will be located at `~/src/MuseScore`. Additionally, to prevent certain compilation errors, you may need to download and install a recent version of Windows SDK:
-- either select it in the Visual Studio Installer by "modifying your installation" (for example, select version 10.0.22621 or newer)
-- or download it separately from https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/, but for some people the installer from this website doesn't seem to do anything. 
-
-After installing this SDK, you may need to restart your computer before the new one gets picked up by all tools.
-
-#### macOS
-You need to install `libsndfile`:
-```sh
-brew install libsndfile
-```
-
-#### Linux
-You need to install `libsndfile`:
-```sh
-# (one of these, as appropriate for your OS)
-sudo apt-get install libsndfile1-dev
-sudo dnf install libsndfile-devel
-sudo pacman -S libsndfile
-```
-
-##### Ubuntu 22.04: libssl1.1
-Ubuntu 22.04 does not include the packaging reference for libssl1.1, download the appropriate version from http://nz2.archive.ubuntu.com/ubuntu/pool/main/o/openssl/?C=M;O=D and install it with `dpkg`
-For example:
-```sh
-wget http://nz2.archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.17_amd64.deb
-sudo dpkg -i libssl1.1_1.1.1f-1ubuntu2.17_amd64.deb
-```
