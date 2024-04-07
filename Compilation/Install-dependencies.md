@@ -56,17 +56,9 @@ See [build/ci/macos/setup.sh] for clues.
 [build/ci/macos/setup.sh]: https://github.com/musescore/MuseScore/blob/master/build/ci/macos/setup.sh
 
 ```Bash
-dependencies=(
-    # Alphabetical order please!
-    lame
-    libogg
-    libsndfile
-    libvorbis
-    pkg-config
-)
-
-brew install "${dependencies[@]}"
+brew install libsndfile pkg-config
 ```
+(assuming you have [HomeBrew](https://brew.sh/#install) installed.)
 
 ## Windows
 [Windows]: #Windows
