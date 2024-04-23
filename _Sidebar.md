@@ -63,6 +63,7 @@ Engraving
 - [[Style parameter changes for 4.0]]
 - [[Style parameter changes for 4.1]]
 - [[Style parameter changes for 4.2]]
+- [[Style parameter changes for 4.3]]
 
 Google Summer of Code
 
