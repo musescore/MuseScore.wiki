@@ -153,7 +153,7 @@ In the **Run** section:
     - __Executable:__
         - __Linux:__ `%{buildDir}/install/bin/mscore`
         - __macOS:__ `%{buildDir}/install/mscore.app/Contents/MacOS/mscore`
-        - __Windows:__ `%{buildDir}/install/bin/MuseScore4.exe`
+        - __Windows:__ `%{buildDir}/install/bin/MuseScoreStudio4.exe`
     - __Command line arguments:__
         - Leave blank or add any [valid arguments](https://musescore.org/en/node/329750). We recommend using `-F` for development so you always see the program in it's initial state. Remove this option if you are working on Preferences and want to test that your changes are persistent.
     - __Working directory:__
