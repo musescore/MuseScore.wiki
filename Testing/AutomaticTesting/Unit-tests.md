@@ -1,6 +1,1 @@
-To run the suite of unit tests, navigate to the relevant build folder and run ctest. For example
-```
-cmake -P build.cmake test
-cd builds/Linux-Qt6.2.4-gcc_64-Make-Testing
-ctest --output-on-failure
-```
+To run the suite of unit tests locally, see [here](https://github.com/musescore/MuseScore/wiki/Fix-the-CI-checks#building-the-unit-tests-locally)
