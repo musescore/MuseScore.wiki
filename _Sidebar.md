@@ -16,7 +16,7 @@ Testing
     - [[Reporting bugs and issues]]
 - Automatic testing
     - [[Unit Tests]]
-    - [[Visual Tests]]  
+    - [[Visual Tests (VTests)]]  
 
 Translation
 - [[Help translate MuseScore]]
