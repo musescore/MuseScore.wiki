@@ -44,3 +44,12 @@ For convenience, we've created a way to run the VTests in Qt Creator. It's a bit
 1. Build MuseScore.
 2. To generate the current PNGs and compare them to the reference PNGs: In [the Tests panel of Qt Creator](https://doc.qt.io/qtcreator/creator-how-to-build-and-run-tests.html#select-tests-to-run), found in the left or right sidebar, look for `Google Test` > `Engraving_VTest` > `2_GenerateCurrentAndCompare`. Right-click it and select "Run this test".
 3. View the results by opening `comparison/vtest_compare.html` in your browser. (The location of this `comparison` dir depends on the working directory where Qt Creator runs the tests; you'll probably find it either in `vtest` or somewhere in the build directory.)
+
+## The VTests failed on GitHub on my Pull Request, but the differences seem unrelated to my changes
+In that case, make sure you have rebased your PR on top of the latest master branch. GitHub determines the reference and current commit as follows:
+- The reference commit is the commit from the master branch onto which you rebased your PR the last time
+- The current commit is what you would get if your PR would be merged into the latest master
+
+So if your branch is behind the master branch, your changes merged with the latest master branch might be compared to an old version of the master branch, and thus the vtests will detect changes that were not made by your PR. 
+
+Again, to solve this, just rebase your PR. (`git pull --rebase upstream master; git push -f`)
