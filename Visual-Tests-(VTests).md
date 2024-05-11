@@ -26,7 +26,7 @@ The VTests are always run on CI whenever you create or edit a pull request, so n
     - Replace `<path to current MuseScore executable>` with the path to the just-built MuseScore executable (found in the install folder).
 3. Compare the reference and current PNGs by running the following script:
     ```sh
-    $ vtest/vtest-compare-pngs --reference-dir <reference PNGs dir> --current-dir <current PNGs dir> --output-dir <comparison dir>
+    $ vtest/vtest-compare-pngs.sh --reference-dir <reference PNGs dir> --current-dir <current PNGs dir> --output-dir <comparison dir>
     ```
     - Replace `<reference PNGs dir>` and `<current PNGs dir>` with the same values as before.
     - Replace `<comparison dir>` with the folder where you want to store the comparison result. 
