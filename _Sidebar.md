@@ -33,11 +33,13 @@ Compilation
     - [[Compiling in other IDEs]]
 
 Beyond compiling
-- [[Find your way around the code]]
+1. [[Find your way around the code]]
+2. [[Submit a Pull Request]]
+3. [[Fix the CI checks]]
+
+Misc. development
+- [[Formatting the source code]]
 - [[CMake and the build system]]
-- [[Submit a Pull Request]]
-- [[Fix the CI checks]]
-- [[Uncrustify (Code Beautifier)]]
 
 Architecture general
 - [[Architecture overview]]
