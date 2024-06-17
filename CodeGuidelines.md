@@ -1,9 +1,3 @@
-# Code guidelines
-
-To keep the source consistent, readable, modifiable and easy to merge, we use a fairly rigid coding style. All patches will be expected to conform to the style and enforced by a [CI job](https://github.com/musescore/MuseScore/blob/master/.github/workflows/ci_codestyle.yml) checking against [it](https://github.com/musescore/MuseScore/blob/master/tools/codestyle/uncrustify_musescore.cfg). The coding style described here is valid for the master branch (and all branches derived from that), for the 3.x branch (and prior to that) the [old coding style](https://musescore.org/en/handbook/developers-handbook/finding-your-way-around/musescore-coding-rules) is used.
-
-MuseScore code style and conventions are based on the [Qt code style](https://wiki.qt.io/Qt_Coding_Style) and [conventions](https://wiki.qt.io/Coding_Conventions), but there are some differences.
-
 * [C++](#c++)
   * [Indentation](#indentation)
   * [Namespace](#namespace)
@@ -16,8 +10,20 @@ MuseScore code style and conventions are based on the [Qt code style](https://wi
   * [General exceptions](#general-exceptions)
 * [Qml](#qml)
 * [CMake](#cmake)
+* [Bash]
+* [Python]
+
+To keep the source consistent, readable, modifiable, and easy to merge, we use a fairly rigid coding style. All patches are expected to conform to this style, with the exception of third-party modules, or patches to existing files that are already using a different style.
+
+MuseScore's C++ style and conventions are mostly based on the [Qt code style](https://wiki.qt.io/Qt_Coding_Style) and [conventions](https://wiki.qt.io/Coding_Conventions), but there are some differences.
+
+The guidelines for other languages are based on common practice in those languages, defaulting to a similar style to our C++ style when no consensus is available.
 
 ## C++
+
+The style described here is valid for the `master` branch (and all branches derived from it) since MuseScore 4.0. The `3.x` branch (and its derivatives) use the [old coding style](https://musescore.org/en/handbook/developers-handbook/finding-your-way-around/musescore-coding-rules).
+
+On the master branch, this style is enforced in pull requests by the [[codestyle CI check|Fix the CI checks#Codestyle]], which uses [Uncrustify](https://github.com/uncrustify/uncrustify) to format the code according to this [config file](https://github.com/musescore/MuseScore/blob/master/tools/codestyle/uncrustify_musescore.cfg), and gives an error if any style violations were detected.
 
 ### Indentation
 
@@ -516,3 +522,43 @@ Object {
 
 ## CMake
 //! TODO need to write like [this](https://gist.github.com/mbinna/c61dbb39bca0e4fb7d1f73b0d66a4fd1)
+
+## Bash
+[Bash]: #Bash
+
+In general, a mix of our C++ style and [Google's shell style](https://google.github.io/styleguide/shellguide.html), with some modifications.
+
+```Bash
+#!/usr/bin/env bash
+
+((${BASH_VERSION%%.*} >= 4)) || { echo >&2 "$0: Error: Please upgrade Bash."; exit 1; }
+
+set -euxo pipefail          # omit 'x' in most scripts (it's mainly for debugging)
+
+readonly FOO_BAR="Foo Bar"  # global shell constant
+export BAR_BAZ="Bar Baz"    # environment variable
+
+my_num=3                    # global shell variable
+
+if (($# >= 1)); then
+    # Remember to print messages on STDERR.
+    echo >&2 "Do something"
+    my_num=7                # modify the variable
+fi
+
+function print_something()
+{
+    local arg1="$1"     # local shell variable
+    local -r arg2="$2"  # local shell constant
+    shift 2
+    # Prefer 'printf' to 'echo' when arguments are unknown.
+    printf >&2 '%s\n' "${arg1}" "${arg2}" "$@"
+}
+
+print_something "one" "two" "three"
+```
+
+## Python
+[Python]: #Python
+
+Use `PascalCase` for class names and `snake_case` for everything else, including methods and variables within classes, i.e. `FooBar.baz_qux()`.
