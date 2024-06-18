@@ -25,6 +25,8 @@ The style described here is valid for the `master` branch (and all branches deri
 
 On the master branch, this style is enforced in pull requests by the [[codestyle CI check|Fix the CI checks#Codestyle]], which uses [Uncrustify](https://github.com/uncrustify/uncrustify) to format the code according to this [config file](https://github.com/musescore/MuseScore/blob/master/tools/codestyle/uncrustify_musescore.cfg), and gives an error if any style violations were detected.
 
+You can [[run Uncrustify on your own machine|Formatting the source code]] to have your code formatted to this style automatically.
+
 ### Indentation
 
 * 4 spaces are used for indentation
