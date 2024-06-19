@@ -39,6 +39,7 @@ Beyond compiling
 
 Misc. development
 - [[Formatting the source code]]
+- [[Running Python scripts]]
 - [[CMake and the build system]]
 
 Architecture general
