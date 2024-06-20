@@ -121,7 +121,7 @@ If the **utests** or **codestyle** check fails due to failed tests, then you're 
 
 For the **utests** check, lines starting with `+` appear in the reference file but not in the test output. We were expecting your code to produce those lines, but it didn't.
 
-For the **codestyle** check, lines starting with `+` were added by [[Uncrustify|Uncrustify (Code Beautifier)]]. We were expecting your code to be formatted that way, but it wasn't.
+For the **codestyle** check, lines starting with `+` were added by [[Uncrustify|Formatting the source code#c-and-friends]]. We were expecting your code to be formatted that way, but it wasn't.
 
 ### Is it the same for other PRs?
 [Is it the same for other PRs?]: #Is-it-the-same-for-other-PRs
@@ -130,7 +130,9 @@ Now you should have a good idea what the problem is, but before you try to fix i
 
 [pull requests]: https://github.com/musescore/MuseScore/pulls
 
-If other PRs have the exact same problem then the failure isn't your fault, so you can ignore it and wait for someone else to fix it, or try to fix it yourself in a separate PR. Once the check is working again on other PRs, use these commands to rerun the checks on your current PR:
+If other PRs have the exact same problem then the failure isn't your fault, so you can ignore it and wait for someone else to fix it, or try to fix it yourself in a separate PR.
+
+Once the check is working again on other PRs, use these commands to re-run the checks on your current PR:
 
 ```Bash
 # Rebase your local branch to incorporate any fixes.
@@ -150,7 +152,7 @@ Or in [GitHub Desktop](https://desktop.github.com/):
 3. **Repository > Force push**.
     - Updates the PR branch on GitHub.
 
-Sometimes it's obvious that a problem isn't your fault because it occurs in a part of the code that you didn't touch. However, you should be aware that the code is very interconnected. For example, the above MusicXML errors were triggered by editing MuseScore's instrument data. On the face of it, MuseScore's instrument data has nothing to do with MusicXML, but it turns out that this data is included in the export, hence the tests failed.
+Sometimes it's obvious that a problem isn't your fault because it occurs in an area of the code that you didn't touch. However, you should be aware that the code is very interconnected. For example, the above MusicXML errors were triggered by editing MuseScore's instrument data. On the face of it, MuseScore's instrument data has nothing to do with MusicXML, but it turns out that this data is included in the export, hence the tests failed.
 
 ### Could it be a server error?
 [Could it be a server error?]: #Could-it-be-a-server-error
@@ -163,7 +165,7 @@ Just because the check only fails for your PR doesn't necessarily mean it's your
 
 If you think it might be one of these things then you could try running the test again immediately (i.e. without editing the code).
 
-To rerun the build, use the commands above to rebase and force-push. If there isn't any new code in master to rebase on, use these commands instead:
+To re-run the build, use the commands above to rebase and force-push. If there isn't any new code in master to rebase on, use these commands instead:
 
 ```Bash
 # Reset timestamp on last commit to current time (causes SHA to change)
@@ -207,7 +209,7 @@ Run the tests in a debugger and set a breakpoint near to where the crash occurs.
 #### Codestyle
 [Codestyle]: #Codestyle
 
-The build log should contain a diff. Lines starting with `+` were added by [[Uncrustify|Uncrustify (Code Beautifier)]].
+The build log should contain a diff. Lines starting with `+` were added by [[Uncrustify|Formatting the source code#c-and-friends]].
 
 To fix this check, edit the diffed file. You want to add lines starting with `+` and remove lines starting with `-`.
 
@@ -251,9 +253,9 @@ Delete the CMake cache (or run `cmake -P build.cmake clean`) and run the build a
 ### Compiling in Qt Creator
 [Compiling in Qt Creator]: #Compiling-in-Qt-Creator
 
-Go to __Projects > Build__ (for selected kit), type "tests" in the Filter box.
+Go to __Projects > Build__ (for selected kit) and type "tests" in the Filter box.
 
-![image](https://user-images.githubusercontent.com/11011881/132331614-bf7d973f-d772-4b93-9f20-09d383b23230.png)
+<img width="750px" src="https://user-images.githubusercontent.com/11011881/132331614-bf7d973f-d772-4b93-9f20-09d383b23230.png"/>
 
 Check the box next to `MUE_BUILD_UNIT_TESTS` and click __"Apply Configuration Changes"__. Run the build again.
 
@@ -287,10 +289,10 @@ If you want to run the tests in a debugger then (I think) you have to run each t
 
 In Qt Creator it is easy to debug tests individually. Go to __Projects > Run__ (for selected kit), and locate the dropdown __"Run configuration"__.
 
-![image](https://user-images.githubusercontent.com/11011881/132337199-ec8256c0-7a16-49a8-be4f-8e0a89001a30.png)
+<img width="350px" src="https://user-images.githubusercontent.com/11011881/132337199-ec8256c0-7a16-49a8-be4f-8e0a89001a30.png"/>
 
 If you configured with `MUE_BUILD_UNIT_TESTS` set to `ON` then the tests will be available in this dropdown.
 
-![image](https://user-images.githubusercontent.com/11011881/132339038-f1800f5f-8955-498e-80a5-44571da533bd.png)
+<img width="180px" src="https://user-images.githubusercontent.com/11011881/132339038-f1800f5f-8955-498e-80a5-44571da533bd.png"/>
 
 Simply pick the test you want to run, then go to the __Debug__ menu __> Start Debugging > Start Debugging Without Deployment__. Use the normal __Start Debugging__ option instead if you haven't built the project yet, or if you've edited the code since the last build.
