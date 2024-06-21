@@ -109,6 +109,8 @@ You probably don't want to associate common file types with Qt Creator. Normally
 
 4. Expand (don't select) the desired Qt version: __Qt 6.2.4__ for the master branch, and/or Qt 5.15.2 if you want to build a MuseScore version older than 4.4.
 
+    - In case you don't see these versions, click the "Archive" checkbox in the panel at the right, and click "Filter".
+
 5. From this version, select only these things:
     - In the case of Qt 6:
         1. The main __prebuilt component__ for your compiler (see [Choosing the prebuilt component] below).
