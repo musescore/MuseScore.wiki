@@ -47,6 +47,7 @@ dependencies=(
 
 sudo apt install "${dependencies[@]}"
 ```
+On some Ubuntu flavours, you may need to add libgl1-mesa-dev and libxkbcommon-dev for build.cmake to work properly. Also, qtcreator requires libxcb-cursor0
 
 ## macOS
 [macOS]: #macOS
