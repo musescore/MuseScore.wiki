@@ -41,3 +41,7 @@ After you report an issue, team members may edit the title and/or description fo
 <summary>Details <i>(click to show/hide)</i></summary>
 Team members spend a significant amount of time reading issues and comments in order to determine what information is actually pertinent to the task at hand, so it is absolutely necessary for us to highlight that information once we have found it, and hide the other information to save others the time of reading it. However, we understand that it can be difficult for contributors to know what is relevant before posting, so that fact that we edited a comment should not necessarily be interpreted as a sign that the original comment was unwelcome.
 </details>
+
+### 3.3 Diagnostic files
+
+TO DO
