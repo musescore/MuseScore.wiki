@@ -43,5 +43,6 @@ Team members spend a significant amount of time reading issues and comments in o
 </details>
 
 ### 3.3 Diagnostic files
+<!-- watch out: the bug report issue form contains a link to this header -->
 
 TO DO
