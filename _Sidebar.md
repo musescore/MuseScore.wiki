@@ -62,7 +62,8 @@ Audio
 - [[Audio overview]]
 
 Engraving
-- [[Style settings]]  
+- [[Style settings]]
+- [[Working with style files]]
 - [[Style parameter changes for 4.0]]
 - [[Style parameter changes for 4.1]]
 - [[Style parameter changes for 4.2]]
