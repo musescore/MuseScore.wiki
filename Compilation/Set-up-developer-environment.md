@@ -12,9 +12,7 @@
 ## Running the commands in this guide
 [Running the commands in this guide]: #Running-the-commands-in-this-guide
 
-We recommend building on the Intel/AMD 64-bit (`x86_64`) architecture, but we do support [[Compiling on Macs with Apple Silicon]].
-
-Other architectures should work but Qt does not provide binaries for them so you'll need to compile Qt yourself or install it from a third party (e.g. your Linux distribution).
+On macOS, we support compiling on both Intel and Apple Silicon Macs. On other platforms, the supported architecture is at the moment only x86_64. Other architectures should work too, but Qt does not provide binaries for them so you'll need to compile Qt yourself or install it from a third party (e.g. your Linux distribution).
 
 __Linux and macOS__
 
