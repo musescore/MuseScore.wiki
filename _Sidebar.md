@@ -69,6 +69,13 @@ Engraving
 - [[Style parameter changes for 4.2]]
 - [[Style parameter changes for 4.3]]
 
+Extensions
+- [[Extensions overview]]
+- [[Manifest]]
+- [[Forms]]
+- [[Macros]]
+- [[Api]]
+
 Google Summer of Code
 
 - [[GSoC with MuseScore]]
