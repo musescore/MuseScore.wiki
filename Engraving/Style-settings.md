@@ -2,7 +2,7 @@ Engraving style settings determine how the music is displayed (e.g., page height
 
 ## Using settings
 
-If you're working in `/src/engraving/libmscore`, you need to import the style header file:
+If you're working in `/src/engraving`, you need to import the style header file:
 
 ```cpp
 #include "style/style.h"
