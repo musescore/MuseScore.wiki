@@ -20,4 +20,4 @@ Now we have two types of extensions:
 There is also a special type - **complex**. This is an extension that can consist of several forms, or a form and macros.
 
 Each extension consists of a [mainfest.json](Manifest) file that describes the extension - its identifier, type, title, icon, scripts, config and etc.
-Qml is used to create [forms](Forms) interfaces, and javascript is used to write [macros](Macro) scripts. [API](Api) is provided to access the application.     
+Qml is used to create [forms](Forms) interfaces, and javascript is used to write [macros](Macro) scripts. [API](Api) is provided to access the application, and [API UI](ApiUI) is provided UI controls.   
