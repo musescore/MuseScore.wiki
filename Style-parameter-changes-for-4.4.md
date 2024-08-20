@@ -1,5 +1,7 @@
 This page lists style settings that were added, renamed, or had their default values changed between the releases of MuseScore 4.3 and 4.4.
 
+(_work in progress_)
+
 ## Settings with updated defaults
 
 Setting | XML Name | 4.3 Default | 4.4 Default | Reference PR
@@ -81,7 +83,7 @@ Text styles - Page number | `pageNumber*` | (11pt Edwin Bold) | | [#]()
 
 To fix typos and inconsistencies.
 
-Old XML Name | New XM  name | Reference PR
+Old XML Name | New XML name | Reference PR
 --- | --- | ---
 `minSpreadSpread` | `minStaffSpread`| [#]()
 `maxSpreadSpread` | `maxStaffSpread`| [#]()
