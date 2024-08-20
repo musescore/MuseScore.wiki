@@ -71,7 +71,7 @@ Text styles - Harp pedal diagram - Musical symbols scale | `harpPedalDiagramMusi
 | | `mmRestRangeMinDistance` | 0.5sp | | [#]()
 Text styles - Fretboard diagram fingering | `fretDiagramFingering*` | (6pt FreeSans) | | [#]()
 Text styles - Fretboard diagram fret number | `fretDiagramFretNumber*` | (6pt FreeSans) | | [#]()
-Text styles - Repeat text left / right - Musical symbols scale | `` | 100% | | [#]()
+Text styles - Repeat text left / right - Musical symbols scale | `repeatsMusicalSymbolsScale` | 100% | | [#]()
 Text styles - Copyright | `copyright*` | (9pt Edwin) | | [#]()
 Text styles - Page number | `pageNumber*` | (11pt Edwin Bold) | | [#]()
 | | `tabFretPadding` | 0.1sp | | [#22860](https://github.com/musescore/MuseScore/pull/22860)
