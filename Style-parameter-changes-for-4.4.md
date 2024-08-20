@@ -38,7 +38,7 @@ Lyrics - Dash - Restate dash before syllable on first note of system | `lyricsSh
 Lyrics - Extension line - Omit extension line when space is limited | `lyricsMelismaForce` | false | | [#]()
 Lyrics - Extension line - Min. line length | `lyricsMelismaMinLength` | 1.0sp | | [#]()
 Lyrics - Dash - Dash placement at the start of the system | `lyricsDashPosAtStartOfSystem` | **Standard** / Inside the header / Under the first note | matches previous behaviour | [#]()
-Notes - Alignment in chords - Combine voices that share the same stem direction | true | | [#]()
+Notes - Alignment in chords - Combine voices that share the same stem direction | `combineVoice` | true | | [#]()
 Accidentals - Multiple accidentals in chords - Keep accidentals close to offset notes | `accidentalOrderFollowsNoteDisplacement` | false | [#]()
 Accidentals - Multiple accidentals in chords - Align accidentals an octave apart across subchords | `alignAccidentalOctavesAcrossSubChords` | false | | [#]()
 Accidentals - Multiple accidentals in chords - Pair accidentals on seconds | `keepAccidentalSecondsTogether` | false | | [#]()
