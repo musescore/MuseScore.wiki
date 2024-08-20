@@ -30,26 +30,33 @@ In order to download the test build:
 2. Navigate to the web page of the Pull Request. Here, we will use PR [#13774](https://github.com/musescore/MuseScore/pull/13774) as an example.
 
 3. Switch to the "Checks" tab at the top of the page:  
-    <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 31 31" src="https://user-images.githubusercontent.com/48658420/196006457-fe55087f-d6af-4f52-80a9-737043f31413.png">
+    <img width="720" alt="Scherm­afbeelding 2024-08-20 om 14 05 28" src="https://github.com/user-attachments/assets/48892f44-4634-42cd-8dbd-9f62641c7ba8">
 
 4. In the side bar, you should see among others:
 
-    - CI_MacOS
-    - CI_Linux
-    - CI_Windows
+    - Build: macOS
+    - Build: Linux
+    - Build: Windows
 
-    Click the one corresponding to your OS. (Click on the name itself; _not_ on the little '>' icon in front of it.
+    You may need to scroll a bit to see them.
+
+    Click the one corresponding to your OS. (Click on the name itself; _not_ on the little '>' icon in front of it, nor the `build_mu4` line below it.)
 
     Example for Windows:  
-    <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 37 09" src="https://user-images.githubusercontent.com/48658420/196006620-5f0e76c3-a6eb-41e4-aa8f-53e3e24acdc4.png">
+    <img width="720" alt="Scherm­afbeelding 2024-08-20 om 14 52 36" src="https://github.com/user-attachments/assets/476d2b9a-871c-49c5-8479-fae65bc98a08">
+
 
 5. This should bring you to a page like this:  
-    <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 39 36" src="https://user-images.githubusercontent.com/48658420/196006681-109ac092-80fc-4000-8dc9-962bd2310bf5.png">
+    
+    <img width="720" alt="Scherm­afbeelding 2024-08-20 om 14 55 17" src="https://github.com/user-attachments/assets/662af618-c7fd-4420-ab69-c668935c2b5d">
+
 
 6. At the bottom of this page, in the "Artifacts" section, you should find a download link to download the test build:  
-    <img width="600" alt="Scherm­afbeelding 2022-10-15 om 22 42 24" src="https://user-images.githubusercontent.com/48658420/196006803-6b93de22-633c-49f0-9ce6-83ed5330a93b.png">
+    
+    <img width="720" alt="Scherm­afbeelding 2024-08-20 om 14 56 01" src="https://github.com/user-attachments/assets/417d67f1-4646-438a-86df-95dddb20ecea">
 
-    If you can't click the artifact link then either the artifact has expired (they are deleted after a month or so) or you are not signed in to GitHub.
+
+    If you can't click the artifact link then either the artifact has expired (they are deleted after 90 days) or you are not signed in to GitHub.
 
 
 ## Running Test Builds
