@@ -9,7 +9,7 @@ Setting | XML Name | 4.3 Default | 4.4 Default | Reference PR
 Lyrics - Dash - Max. dash length | `lyricsDashMaxLength` | 0.8sp | 0.6sp | [#]()
 Lyrics - Extension line - Line gap | `lyricsMelismaPad` | 0.1sp | 0.2sp | [#]()
 Lyrics - Dash - Vertical position | `lyricsDashYposRatio` | 60% | 50% | [#]()
-Measures - Padding - Clef to key signature | `lyricsDashPosAtStartOfSystem` | 1.0sp | 0.75sp | [#]()
+Measures - Padding - Clef to key signature | `clefKeyDistance` | 1.0sp | 0.75sp | [#]()
 Measures - Padding - Barline to note | `barNoteDistance` | 1.3sp | 1.25sp | [#]()
 Notes - Accidental distance | `accidentalDistance` | 0.22sp | 0.25sp | [#]()
 Dynamics & hairpins - Hairpins - Position above - Y | `hairpinPosAbove` | -2.0sp | -1.75sp | [#]()
