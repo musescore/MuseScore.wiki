@@ -68,6 +68,7 @@ Engraving
 - [[Style parameter changes for 4.1]]
 - [[Style parameter changes for 4.2]]
 - [[Style parameter changes for 4.3]]
+- [[Style parameter changes for 4.4]]
 
 Extensions
 - [[Extensions overview]]
