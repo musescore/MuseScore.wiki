@@ -4,6 +4,6 @@ This page lists style settings that were added between the releases of MuseScore
 
 Setting | XML Name | Default | Description | Reference PR
 --- | --- | --- | --- | ---
-| Hide TAB clefs after the first system where they appear | `hideTabClefAfterFirst` | true | | [#20911](https://github.com/musescore/MuseScore/pull/20911)
-| Tied fret marks | `tabShowTiedFret` | TIE_AND_FRET | | [#20744](https://github.com/musescore/MuseScore/pull/20744/files)
-| Parentheses indicating ties | `tabShowTiedFret` | START_OF_SYSTEM | | [#20744](https://github.com/musescore/MuseScore/pull/20744/files)
+| Clefs, key & time signatures - Clefs - Hide TAB clefs after the first system where they appear | `hideTabClefAfterFirst` | true | | [#20911](https://github.com/musescore/MuseScore/pull/20911)
+| Tablature - Tied fret marks | `tabShowTiedFret` | **Show ties and repeat fret marks** / Show ties only / Show initial fret mark only | | [#20744](https://github.com/musescore/MuseScore/pull/20744/files)
+| Tablature - Parentheses indicating ties | `tabShowTiedFret` | **Only show at the start of a system** / Always show at the start of a measure / Never show | | [#20744](https://github.com/musescore/MuseScore/pull/20744/files)
