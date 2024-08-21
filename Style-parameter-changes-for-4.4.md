@@ -84,7 +84,7 @@ Text styles - Page number | `pageNumber*` | (11pt Edwin Bold) | | [#23475](https
 To fix typos and inconsistencies.
 
 Old XML Name | New XML name
---- | --- | ---
+--- | ---
 `minSpreadSpread` | `minStaffSpread`
 `maxSpreadSpread` | `maxStaffSpread`
 `hairpinWidth` | `hairpinLineWidth`
