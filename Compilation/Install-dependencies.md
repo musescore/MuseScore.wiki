@@ -20,16 +20,16 @@ However, to save you time, we have listed the dependencies below. You can also c
 ## Linux
 [Linux]: #Linux
 
-See [build/ci/linux/setup.sh] for clues.
+See [buildscripts/ci/linux/setup.sh] for clues.
 
-[build/ci/linux/setup.sh]: https://github.com/musescore/MuseScore/blob/master/build/ci/linux/setup.sh
+[buildscripts/ci/linux/setup.sh]: https://github.com/musescore/MuseScore/blob/master/build/ci/linux/setup.sh
 
 ### Debian-based distros
 [Debian-based distros]: #Debian-based-distros
 
 Includes Debian, Ubuntu, and all their [derivatives](https://en.wikipedia.org/wiki/List_of_Linux_distributions#Debian-based) that use the `apt` package manager and DEB packaging format.
 
-See [build/ci/linux/setup.sh] for the full list of dependencies required on minimal environments like Docker.
+See [buildscripts/ci/linux/setup.sh] for the full list of dependencies required on minimal environments like Docker.
 
 ```Bash
 dependencies=(
@@ -47,14 +47,14 @@ dependencies=(
 
 sudo apt install "${dependencies[@]}"
 ```
-On some Ubuntu flavours, you may need to add libgl1-mesa-dev and libxkbcommon-dev for build.cmake to work properly. Also, qtcreator requires libxcb-cursor0
+On some Ubuntu flavours, you may need to add `libgl1-mesa-dev` and `libxkbcommon-dev` for `build.cmake` to work properly. Also, qtcreator requires libxcb-cursor0
 
 ## macOS
 [macOS]: #macOS
 
-See [build/ci/macos/setup.sh] for clues.
+See [buildscripts/ci/macos/setup.sh] for clues.
 
-[build/ci/macos/setup.sh]: https://github.com/musescore/MuseScore/blob/master/build/ci/macos/setup.sh
+[buildscripts/ci/macos/setup.sh]: https://github.com/musescore/MuseScore/blob/master/build/ci/macos/setup.sh
 
 ```Bash
 brew install libsndfile pkg-config
@@ -64,9 +64,9 @@ brew install libsndfile pkg-config
 ## Windows
 [Windows]: #Windows
 
-See [build/ci/windows/setup.bat] for clues.
+See [buildscripts/ci/windows/setup.bat] for clues.
 
-[build/ci/windows/setup.bat]: https://github.com/musescore/MuseScore/blob/master/build/ci/windows/setup.bat
+[buildscripts/ci/windows/setup.bat]: https://github.com/musescore/MuseScore/blob/master/buildscripts/ci/windows/setup.bat
 
 ### Dependencies archive
 [Dependencies archive]: #Dependencies-archive
