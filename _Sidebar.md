@@ -76,6 +76,8 @@ Extensions
 - [[Forms]]
 - [[Macros]]
 - [[Api]]
+- Legacy plugin API
+    - [[Updating plugins for MuseScore Studio 4.4]]
 
 Google Summer of Code
 
