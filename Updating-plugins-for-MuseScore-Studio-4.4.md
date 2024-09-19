@@ -32,7 +32,7 @@ For plugins that are also supposed to work with earlier versions, you can use sp
     //4.4 thumbnailName: "some_thumbnail.png"
     //4.4 categoryCode: "some_category"
     Component.onCompleted: {
-        if (mscoreMajorVersion >= 4 && mscoreMinorVersion <= 3) {
+        if (mscoreMajorVersion == 4 && mscoreMinorVersion <= 3) {
             // for MS4.0-4.3
             title = "Some Title";
             thumbnailName = "some_thumbnail.png";
