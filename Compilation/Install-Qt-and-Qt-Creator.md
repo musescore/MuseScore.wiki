@@ -101,13 +101,22 @@ You probably don't want to associate common file types with Qt Creator. Normally
 ### Select Qt components
 [Select Qt components]: #select-qt-components
 
+Different versions of MuseScore Studio require different versions of Qt
+
+MuseScore Studio | Linux | macOS | Windows
+:---|:---|:---|:---
+4.3.x and earlier | 5.15.2 | 5.15.2 | 5.15.2
+4.4.0 - 4.4.2 | 6.2.4 | 6.2.4 | 6.2.4
+4.4.3 | 6.2.4 | 6.2.4 | 6.2.9
+4.5 | 6.8 ? | 6.8 ? | 6.8 ?
+
 1. At the right hand side, under __Categories__, select __Archive__ and click __Filter__.
 
 2. Next to __Categories__, click __Information__. The box below will display details about things you select in subsequent steps.
 
 3. In the tree view, expand the component group named __Qt__.
 
-4. Expand (don't select) the desired Qt version: __Qt 6.2.4__ for the master branch, and/or Qt 5.15.2 if you want to build a MuseScore version older than 4.4.
+4. Expand (don't select) the desired Qt version chosen from the table above
 
     - In case you don't see these versions, click the "Archive" checkbox in the panel at the right, and click "Filter".
 
@@ -175,7 +184,7 @@ The tool should show up in a search for "Maintenance Tool" on Linux or macOS. On
 
 Installing via package manager can be quick and easy. However, the Qt provided by your package manager might be:
 
-- The wrong version of Qt (MuseScore's latest master branch uses Qt 6.2.4, while MuseScore 4.3.x and older use Qt 5.15).
+- The wrong version of Qt (see the table above).
 - Updated at any time, breaking a build that was previously working.
 - Patched (modified) to behave slightly differently compared to upstream Qt.
     - You might encounter bugs not present in the upstream version, which can be hard to pin down.
