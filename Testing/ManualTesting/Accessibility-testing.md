@@ -98,7 +98,7 @@ MuseScore doesn't tell the screen reader exactly what to say. Instead, it lets t
 - What __role__ each object has (button, text, checkbox, list item, etc.).
 - What __state__ each object is in (selected or deselected, enabled or disabled, etc.).
 
-Most important of all, MuseScore tells the screen reader which object currently has keyboard focus.
+Most important of all, MuseScore tells the screen reader which object currently has **keyboard focus**.
 
 It's up to the screen reader to decide how much of this information it wants to share with the user. The name and role are nearly always spoken (e.g. *"Load button"* or *"Button: Load"*). Other information might be shared only if certain conditions are met, like if it has changed since the object last had keyboard focus. The exact output depends on the screen reader and its verbosity settings, which can be adjusted by the user.
 
@@ -114,7 +114,32 @@ The aim is to get the screen reader to say the name and nothing else, which may 
 ### Accessibility Tree
 [Accessibility Tree]: #Accessibility-Tree
 
-Accessible UI objects exist in a strict hierarchy where each object has exactly one parent object and zero or more child objects. The root object is either MuseScore's main application window or another dialog, and it has no parent. The accessibility tree must be consistent for accessibility to work, so if Object A identifies Object B as one of its children then Object B must identify Object A as its sole parent. These free tools enable you to explore the accessibility tree to check that parent-child relationships are consistent and refer to the objects you expect.
+Accessible UI objects exist in a strict hierarchy where every object has exactly **one parent object** (except the root object, which has no parent) and **zero or more child objects**. The root object is usually MuseScore's main application window or another dialog.
+
+> **Main window _(root object)_**
+> - **Toolbars _(section)_**
+>     - Main toolbar _(panel)_
+>         - Home button _(control)_
+>         - Score button _(control)_
+>         - Publish button _(control)_
+>     - Notation toolbar _(panel)_
+>         - Parts button _(control)_
+>         - Mixer button _(control)_
+>     - ...
+> - **Palettes _(section)_**
+>     - ...
+> - **Notation view _(section)_**
+>     - Score tab bar _(panel)_
+>         - ...
+>     - Score _(panel)_
+>         - Note _(engraving item)_
+>         - Rest _(engraving item)_
+>         - ...
+>  - **...**
+
+The accessibility tree must be consistent for accessibility to work. This means, if Object A identifies Object B as one of its children, then Object B must identify Object A as its sole parent.
+
+These free tools enable you to explore the accessibility tree to check that parent-child relationships are consistent and refer to the objects you expect.
 
 - Accerciser for Linux
 - [Accessibility Insights for Windows](https://accessibilityinsights.io/downloads/)
