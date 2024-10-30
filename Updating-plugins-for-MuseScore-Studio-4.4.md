@@ -44,4 +44,7 @@ For plugins that are also supposed to work with earlier versions, you can use sp
     }
 ```
 
+## More info ##
+See ["Plugins for 4.x" in the Developers' Handbook](https://musescore.org/en/node/337468) for more tricks, advices and observations on porting plugin's to MU4.4
+
 We apologise for this inconvenience; MuseScore's plugins/extensions framework is undergoing a big transition, in order to be more stable, usable, and comprehensive in the future.
