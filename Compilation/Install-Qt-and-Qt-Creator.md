@@ -196,7 +196,14 @@ For these reasons, we recommend that you install Qt [via the online installer][I
 ### Debian-based systems
 [Debian-based systems]: #debian-based-systems
 
-TODO: Add information about Qt 6 (the info below is only about installing Qt 5)
+#### installing Qt 6
+
+```
+sudo apt install qt6-base-dev qt6-base-private-dev qt6-networkauth-dev qt6-declarative-dev qt6-svg-dev qt6-tools-dev qt6-5compat-dev qml6-module-qtqml-statemachine libqt6statemachine6 qt6-scxml-dev libsndfile1-dev
+```
+If you're building the latest version, you'll only need to install Qt6, please skip the following Qt5 steps.
+
+#### installing Qt 5
 
 You can check the available Qt version with:
 
