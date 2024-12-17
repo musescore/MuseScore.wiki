@@ -6,6 +6,7 @@ The following settings are always reset to the new defaults when migrating a sco
 
 Setting | XML Name | 3.6 Default | 4.0 Default | Reference PR
 --- | --- | --- | --- | ---
+Scale barlines to staff size | `scaleBarlines` | true | false | [#8256](https://github.com/musescore/MuseScore/pull/8256)
 Thick barline distance <sup>[1](#distance)</sup> | `endBarDistance` | 0.70sp | 0.37sp | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 Double barline distance <sup>[1](#distance)</sup> | `doubleBarDistance` | 0.55sp | 0.37sp | [#9138](https://github.com/musescore/MuseScore/pull/9138)
 Repeat barline to dots distance <sup>[1](#distance)</sup> | `repeatBarlineDotSeparation` | 0.70sp | 0.37sp | [#9138](https://github.com/musescore/MuseScore/pull/9138)
