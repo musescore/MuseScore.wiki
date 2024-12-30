@@ -110,7 +110,7 @@ MuseScore Studio | Linux | macOS | Windows
 4.4.3 - 4.4.4 | 6.2.4 | 6.2.4 | 6.2.9, but 6.2.4 is fine too
 4.5 | 6.2.4, soon 6.8 | 6.2.4, soon 6.8 | 6.2.4, soon 6.8
 
-Note: Qt 6.2.9 is not available prebuilt from Qt directly, only the sources. If you don't want to build it from the source, you can get it from the same place GitHub CI gets it from, a repository of @Casper Jeukendrup
+Note: Qt 6.2.9 is not available prebuilt from Qt directly, only the sources. If you don't want to build it from the source, you can get it from the same place GitHub CI gets it from, a [repository of @Casper Jeukendrup](https://github.com/cbjeukendrup/musescore_build_qt/releases/download/Qt-6.2.9-491b27cc6fa2d9b8cc0b37cdb4cd2b9eae6dea57/Qt-6.2.9-Windows-amd64.zip)
 
 1. At the right hand side, under __Categories__, select __Archive__ and click __Filter__.
 
