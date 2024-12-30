@@ -107,7 +107,7 @@ MuseScore Studio | Linux | macOS | Windows
 :---|:---|:---|:---
 4.3.x and earlier | 5.15.2 | 5.15.2 | 5.15.2
 4.4.0 - 4.4.2 | 6.2.4 | 6.2.4 | 6.2.4
-4.4.3 | 6.2.4 | 6.2.4 | 6.2.9, but 6.2.4 is fine too
+4.4.3 - 4.4.4 | 6.2.4 | 6.2.4 | 6.2.9, but 6.2.4 is fine too
 4.5 | 6.2.4, soon 6.8 | 6.2.4, soon 6.8 | 6.2.4, soon 6.8
 
 Note: Qt 6.2.9 is not available prebuilt from Qt directly, only the sources. If you don't want to build it from the source, you can get it from the same place GitHub CI gets it from, a repository of @Casper Jeukendrup
