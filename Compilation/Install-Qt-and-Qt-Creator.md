@@ -141,9 +141,9 @@ Note: Qt 6.2.9 is not available prebuilt from Qt directly, only the sources. If 
     1. __Qt Creator__ (cannot be deselected)
     2. __CMake__
     3. __Ninja__
-    4. *Windows only:* Depending on the prebuilt component chosen in 4i:
+    4. *Windows only:* Depending on the prebuilt component chosen in 5:
         - *MSVC only:* __Qt Creator CDB Debugger Support__ and __Debugging tools for Windows__.
-        - *MinGW only:* __MinGW__ itself (version must match that chosen in 4i).
+        - *MinGW only:* __MinGW__ itself (version must match that chosen in 5).
 
 #### Choosing the prebuilt component
 [Choosing the prebuilt component]: #choosing-the-prebuilt-component
