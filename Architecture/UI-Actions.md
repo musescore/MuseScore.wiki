@@ -1,7 +1,7 @@
 # UI Actions
 
 `UiActions` are actions that the user performs.   
-The main difference between `Actions` and  `UiActions` is that `Actions` are like a command or method call, which may will call in the any time, of technically possible, while `UiActions` are a description of an action for the user (title, icon, type, etc.) and user interaction logic ( the availability of the action for the user at the moment, the check state of the action, etc.)
+The main difference between `Actions` and  `UiActions` is that an `Actions` is like a command or method call that may be called at any time, of anything technically possible, while an `UiActions` is a description of an action for the user (title, icon, type, etc.) and user interaction logic (the availability of the action for the user at the moment, the check state of the action, etc.).
 
 
 * [Declaration](#declaration)
@@ -109,13 +109,13 @@ public:
 
 ```
 
-Clients (for example, menu or toolbar models) can get `UiAction` from the register
+Clients (for example, menu or toolbar models) can get `UiAction` from the register.
 ```cpp
 const UiAction& action = uiactionsRegister()->action("select-workspace");
 
 ```
    
-It is also possible to get the state of the `UiAction` and subscibe on states changes
+It is also possible to get the state of the `UiAction` and subscibe on states changes.
 
 ```cpp
 const UiActionState& state = uiactionsRegister()->actionState("select-workspace");
@@ -146,7 +146,7 @@ Since conditions of so many `UiActions` depend on the `UI Context`, the conditio
 ...    
 ```    
 
-Other logical conditions (if they present) are checked in `ModuleUiActions`, for this `UiActionsRegister` calling the `actionEnabled` method. In this method also checks the technical conditions, usually with the `ActionController` (see [Actions](Actions.md))  
+Other logical conditions (if they present) are checked in `ModuleUiActions`, for this `UiActionsRegister` calling the `actionEnabled` method. In this method also checks the technical conditions, usually with the `ActionController` (see [Actions](Actions.md)).
 ```cpp
 bool NotationUiActions::actionEnabled(const UiAction& act) const
 {
@@ -160,7 +160,7 @@ bool NotationUiActions::actionEnabled(const UiAction& act) const
 }
 ```
    
-For notification of a change in the state of `UiActions`, the register listens for a change in the current `UI Context`, as well as a notification from `ModuleUiActions`
+For notification of a change in the state of `UiActions`, the register listens for a change in the current `UI Context`, as well as a notification from `ModuleUiActions`.
 ```cpp
 ...
     uicontextResolver()->currentUiContextChanged().onNotify(this, [this]() {
@@ -181,10 +181,10 @@ For notification of a change in the state of `UiActions`, the register listens f
 
 ## UI Context
 
-To understand where the users is now and what they are doing, we introduced the concept of  `UI Context`.
+To understand where the users is now and what they are doing, we introduced the concept of `UI Context`.
 The `UI Context` is mainly used to determine what `UiActions` are currently available, and it is also of primary importance for determining what action should be performed when shortcuts are activated, if several actions are assigned to one shortcut for different contexts.  
 
-The list of current contexts is in the `context/uicontext.h` file
+The list of current contexts is in the `context/uicontext.h` file.
 ```cpp
 namespace mu::context {
 //! NOTE Determines where to be, what the user is doing
@@ -208,23 +208,23 @@ static constexpr ui::UiContext UiCtxNotationTextEditing = "UiCtxNotationTextEdit
 This list can be expanded as needed.  
 
 The logic for determining the current `UI Context` is in the `context::UiContextResolver` class (located in the context module), which implements the `ui::IUiContextResolver` interface (located in the ui module).
-With this interface, we can get the current `UI Context`
+With this interface, we can get the current `UI Context`.
 ```cpp
 ui::UiContext uicontext = uicontextResolver()->currentUiContext();
 ```
 
-And also context resolver contains the logic for matching contexts (it is more complex than just comparison)
+Also, context resolver contains the logic for matching contexts (it is more complex than just comparison).
 ```cpp
     if (!ctxResolver->match(currentCtx, action.context)) {
         state.enabled = false;
     }
 ```
 
-And notifies about the change in the ui context
+And it notifies about the change in the ui context.
 ```cpp
     uicontextResolver()->currentUiContextChanged().onNotify(this, [this]() {
         ...
     });
 ```    
 
-For each `UiAction` can be set a `UI Context` in which the action is logically available. At the moment, we can set only one value, perhaps in the future, if necessary, we can modify and set several values with the conditions `or` and `and`.
+For each `UiAction`, a `UI Context` can be set in which the action is logically available. At the moment, we can set only one value, perhaps in the future, if necessary, we can modify and set several values with the conditions `or` and `and`.
