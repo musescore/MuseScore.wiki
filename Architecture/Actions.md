@@ -28,7 +28,7 @@ dispatcher()->reg(this, "do-something", [this]() { ... });
 ## Dispatcher
 
 To send actions, use the `Action Dispatcher`.
-At the moment, we can use the dispatcher only in C++ code and we do not plan to add the ability to use the dispatcher in Qml directly. If you want to send an action, when a button is clicked in Qml, then there must be a cpp model, the method of which is called when the button is clicked and an action is dispatched in the method implementation.   
+At the moment, we can use the dispatcher only in C++ code and we do not plan to add the ability to use the dispatcher in Qml directly. If you want to send an action when a button is clicked in Qml, then there must be a cpp model, the method of which is called when the button is clicked and an action is dispatched in the method implementation.   
 
 Adding a dispatcher dependency:
 
@@ -56,7 +56,7 @@ dispatcher()->dispatch("put-note", ActionData::make_arg3<QPoint, bool, bool>(log
 
 ## Controller
 
-Usually, a module that can handle some kind of actions, have the actions controller.  
+Usually, a module that can handle some kind of actions, contains the actions controller.  
    
 Controller registers action handlers
 ```cpp
@@ -68,7 +68,7 @@ void NotationActionController::init()
     dispatcher()->reg("note-input", this, &NotationActionController::toggleNoteInput);
     ...
 
-    // with argumens
+    // with arguments
     dispatcher()->reg("put-note", [this](const ActionData& args) { ... });
     dispatcher()->reg("put-note", this, &NotationActionController::putNote);
     ...
@@ -101,7 +101,7 @@ class NotationActionController : public actions::Actionable
    
 Also, the controller must determine if it is technically possible to handle the action now.
 For example, if the action depends on the selected notation element, and now nothing is selected, then the action cannot be processed.
-To do this, the controller must implement the `canReceiveAction` method
+To do this, the controller must implement the `canReceiveAction` method.
 For example:
 ```cpp
 bool NotationActionController::canReceiveAction(const actions::ActionCode& code) const
@@ -130,4 +130,4 @@ bool NotationActionController::canReceiveAction(const actions::ActionCode& code)
 }
 ```
    
-View models can also be action controllers for actions that are associated with these view models (for example, changing the zoom)
+View models can also be action controllers for actions that are associated with these view models (for example, changing the zoom).
