@@ -55,8 +55,8 @@ const UiActionList NotationUiActions::m_actions = {
 When declaring `UiActions` can be specified:   
 
 * action code - action which will be dispatched on activation 
-* uiCtx- UI Context for which action is available (see [UI Context](#ui-context))
-* scCtx- Shortcut Context for the shortcut which is assigned to this action
+* uiCtx - UI Context for which action is available (see [UI Context](#ui-context))
+* scCtx - Shortcut Context for the shortcut which is assigned to this action
 * title - usually used for tooltips title
 * description - usually used for tooltips and the text that is displayed in the preferences listing
 * icon (code) - usually used for menu items and toolbutton icon
