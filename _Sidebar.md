@@ -19,7 +19,7 @@ Testing
     - [[Visual Tests (VTests)]]  
 
 Translation
-- [[Help translate MuseScore]]
+- [[Help translate MuseScore Studio]]
 - [[Translating instrument names]]
 
 Compilation
