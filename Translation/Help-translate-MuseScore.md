@@ -1,4 +1,5 @@
 - [Getting started]
+- [Adding a new language]
 - [Common translation patterns]
     - [Replacement markers]
     - [Plural forms]
@@ -20,6 +21,17 @@ Translation of the MuseScore desktop software happens at [Transifex](https://www
 Information about the sign-up process is currently available [here](https://musescore.org/en/node/49), but will be transferred to this page soon.
 
 Please also read about [[Translating instrument names]].
+
+## Adding a new language
+[Adding a new language]: #Adding-a-new-language
+
+Check for an [existing](https://github.com/musescore/MuseScore/issues) feature request for your language, or create a [new one](https://github.com/musescore/MuseScore/issues/new/choose). Don't forget to mention:
+
+- The [language name and code](https://explore.transifex.com/languages/) (e.g. _"Serbian (Latin) (Montenegro) [sr_ME@latin]"_)
+- The [native name](https://github.com/musescore/MuseScore/blob/master/share/locale/languages.json) of the language to display in MuseScore Studio's Preferences (e.g. _"Srpski (Crna Gora)"_)
+- Your Transifex username (if you are willing to help translate into this language).
+
+We may decide to close the request, for example if we think the language is sufficiently similar to another language for which we already have a translation. Otherwise, if the request receives a few upvotes (👍) and at least one person volunteers as translator, a team member will set it up for you on Transifex.
 
 ## Common translation patterns
 [Common translation patterns]: #Common-translation-patterns
