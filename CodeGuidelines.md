@@ -64,12 +64,13 @@ The class declaration should be in this order:
 3. includes  
    1. system includes  
    2. qt includes  
-   3. ioc include  
+   3. framework includes  
+   4. ioc include  
       1. framework includes  
       2. other modules includes  
       3. current module includes  
-   4. current module includes  
-   5. current class interface  
+   5. current module includes  
+   6. current class interface  
 4. forward declarations  
 5. namespace  
 6. class declaration  
