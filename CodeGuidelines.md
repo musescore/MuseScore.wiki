@@ -61,18 +61,26 @@ The class declaration should be in this order:
 
 1. licence
 2. guard
-3. includes
-4. forward declarations
-5. namespace
-6. class declaration
-7. Qt macro (Q_OBJECT, Q_PROPERTY, Q_ENUMS...)
-8. public methods (first constructor and destructor if they public)
-9. public slots
-10. signals
-11. protected
-12. private slots
-13. private methods
-14. private members
+3. includes  
+   1. system includes  
+   2. qt includes  
+   3. ioc include  
+      1. framework includes  
+      2. other modules includes  
+      3. current module includes  
+   4. current module includes  
+   5. current class interface  
+4. forward declarations  
+5. namespace  
+6. class declaration  
+7. Qt macro (Q_OBJECT, Q_PROPERTY, Q_ENUMS...)  
+8. public methods (first constructor and destructor if they public)  
+9. public slots  
+10. signals  
+11. protected  
+12. private slots  
+13. private methods  
+14. private members  
 
 ```C++
 
