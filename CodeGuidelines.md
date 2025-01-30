@@ -87,14 +87,20 @@ The class declaration should be in this order:
  // Correct
 {LICENCE}
 
-#ifndef MU_COOL_RECT_H
-#define MU_COOL_RECT_H
+#pragma once
+
+#include <string>
 
 #include <QObject>
 #include <QRect>
 
-namespace mu {
-namespace cool {
+#include "ioc.h"
+#include "global/isomeclass.h"
+#include "ianotherclass.h"
+
+#include "types.h"
+
+namespace mu::cool {
 class Rect : public QObject
 {
     Q_OBJECT
@@ -121,9 +127,6 @@ private:
     int m_square = 0;
 };
 }
-}
-
-#endif // MU_COOL_RECT_H
 
 ```
 
