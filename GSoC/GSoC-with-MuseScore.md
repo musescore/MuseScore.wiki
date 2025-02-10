@@ -1,5 +1,6 @@
 <!-- IMPORTANT: Don't rename this page! The URL was sent to Google as https://github.com/musescore/MuseScore/wiki/GSoC-with-MuseScore -->
 
+- [GSoC 2025]
 - [About Google Summer of Code]
 - [What's involved]
 - [Contributing outside GSoC]
@@ -7,6 +8,15 @@
 - [Resources]
     - [MuseScore resources]
     - [Google resources]
+
+## GSoC 2025
+[GSoC 2025]: #GSoC-2025
+
+Please note, MuseScore is __not__ taking part in GSoC 2025. Our team is currently busy making large structural improvements to MuseScore's engraving and percussion engines, as well as assisting with Audacity's re-platforming from wxWidgets to Qt, which involves integrating MuseScore's UI components. As such, we feel that we don't have sufficient capacity to mentor any student projects this year.
+
+We've made no decision yet about future years, but we encourage potential GSoC contributors to consider applying to other open source organizations this year. Any coding experience is good experience!
+
+---
 
 ## About Google Summer of Code
 [About Google Summer of Code]: #About-Google-Summer-of-Code
