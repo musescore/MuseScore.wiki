@@ -22,14 +22,12 @@ You can save time by running Uncrustify on your local machine before you push co
 ### Download Uncrustify
 [Download Uncrustify]: #Download-Uncrustify
 
-Make sure you get Uncrustify **version 0.73**, as this is the version used by the codestyle check.
+Make sure you get Uncrustify **version 0.74**, as this is the version used by the codestyle check.
 
-[uncrustify-0.73.0 tag]: https://github.com/uncrustify/uncrustify/tree/uncrustify-0.73.0
+[uncrustify-0.74.0 tag]: https://github.com/uncrustify/uncrustify/tree/uncrustify-0.74.0
 
-- **Windows:** Download the [official binary](https://sourceforge.net/projects/uncrustify/files/uncrustify-0.73.0/).
-- **Linux:** Download [our binary for x86_64](https://s3.amazonaws.com/utils.musescore.org/uncrustify/uncrustify_0.73/uncrustify), or compile the [uncrustify-0.73.0 tag] yourself (it's quite easy).
-- **macOS:** Compile the [uncrustify-0.73.0 tag].
-    - If you're getting build errors relating to `std::map`, it is likely you need to move [`#include <map>`](https://github.com/uncrustify/uncrustify/blob/uncrustify-0.73.0/src/output.cpp#L24) outside the WIN32 `#ifdef` at the top of `src/output.cpp`.
+- **Windows:** Download the [official binary](https://sourceforge.net/projects/uncrustify/files/uncrustify-0.74.0/).
+- **MacOS & Linux:** Compile the [uncrustify-0.74.0 tag](https://github.com/uncrustify/uncrustify/tree/uncrustify-0.74.0) yourself (it's quite easy).
 
 Don't try to install Uncrustify from a package manager as this will give you the wrong version.
 
