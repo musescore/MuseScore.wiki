@@ -221,3 +221,7 @@ _Breaths && pa&uses_ | _Atemzeichen && Zäsuren_ | _R&espiri e cesure_
 Notice that the German translator did not provide a mnemonic for _Atemzeichen && zäsuren_ (there is no requirement to provide mnemonics, although it is recommended to do so). Nevertheless, _Atemzeichen && zäsuren_ still needs the double ampersand because the source string contains a mnemonic.
 
 **Important:** If the source string doesn't contain a mnemonic then you **must not** use `&&` in the translation (use `&` instead). If you try to use `&&` in this situation then both `&` characters will be visible in the UI.
+
+## Legacy instructions
+
+An old page with even more (but potentially outdated) information can be found at https://musescore.org/en/handbook/administrative-guidelines/translation-instructions.
