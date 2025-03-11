@@ -1,6 +1,6 @@
 - [[Home]]
 - [[Contributing]]
-- [[CodeGuidelines]]
+- [CodeGuidelines](https://github.com/musescore/muse_framework/wiki/CodeGuidelines)
 - [[CodeStructure]]
 - [[DocsGuidelines]]
 - [[Contact]]
@@ -37,26 +37,13 @@ Beyond compiling
 2. [[Submit a Pull Request]]
 3. [[Fix the CI checks]]
 
+Architecture
+- [Architecture bricks](https://github.com/musescore/muse_framework/wiki/Architecture-bricks)
+
 Misc. development
 - [[Formatting the source code]]
 - [[Running Python scripts]]
 - [[CMake and the build system]]
-
-Architecture general
-- [[Architecture overview]]
-- [[AppShell]]
-- [[Modularity]]
-    - [[Dependency injection]]
-- [[Interact workflow]]
-    - [[Actions]]
-    - [[UI Actions]]
-    - [[Shortcuts]]
-    - [[MIDI Remote Control]]
-- [[Channels and Notifications]]
-- [[Settings and Configuration]]
-- [[Error handling]]
-- [[Launcher and Interactive]]
-- [[Keyboard Navigation]]
 
 Audio
 - [[Audio overview]]

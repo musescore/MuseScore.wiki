@@ -13,7 +13,7 @@
 ## C++ and friends
 [C++ and friends]: #C-and-friends
 
-We have strict [[style guidelines|CodeGuidelines]] for the C++ code, and any files written in similar languages like plain C or Objective C, but not to [third-party code].
+We have strict [style guidelines](https://github.com/musescore/muse_framework/wiki/CodeGuidelines) for the C++ code, and any files written in similar languages like plain C or Objective C, but not to [third-party code].
 
 The guidelines are enforced in pull requests by the [[codestyle CI check|Fix the CI checks#Codestyle]], which uses [Uncrustify](https://github.com/uncrustify/uncrustify) to format the code, and gives an error if any style violations were detected.
 
@@ -126,7 +126,7 @@ We recommend that you enable the following settings in your IDE as the default f
 - Trim trailing whitespace
 - Insert newline at end of file
 
-In general, we recommend that you adopt whatever style conventions are commonly used in each language, or when there is no consensus, do whatever is most similar to our C++ style. The [[CodeGuidelines]] provide more explicit rules for certain languages.
+In general, we recommend that you adopt whatever style conventions are commonly used in each language, or when there is no consensus, do whatever is most similar to our C++ style. The [CodeGuidelines](https://github.com/musescore/muse_framework/wiki/CodeGuidelines) provide more explicit rules for certain languages.
 
 ### Existing files
 [Existing files]: #Existing-files

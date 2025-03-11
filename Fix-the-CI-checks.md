@@ -43,7 +43,7 @@ Platform (Windows,<br>macOS, Linux) | The code compiles on each platform. | Exec
 Configuration<br>(Without Qt) | The code compiles in a specific configuration (i.e. with Qt support disabled). | None.
 utests (unit tests) | The program behaves as expected (e.g. when saving and loading files). | None.
 vtests (visual tests) | Engraving hasn't changed. | Before and after images (only if changes are found).
-codestyle | Your code follows the [[CodeGuidelines]]. | None.
+codestyle | Your code follows the [CodeGuidelines](https://github.com/musescore/muse_framework/wiki/CodeGuidelines). | None.
 
 ## What to do if a check fails
 [What to do if a check fails]: #What-to-do-if-a-check-fails

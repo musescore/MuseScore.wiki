@@ -10,7 +10,7 @@ If you would like to offer patches yourself, please fork and make pull requests!
 - Check out the [suggested Git workflow](https://musescore.org/handbook/developers-handbook/finding-your-way-around/git-workflow) if you're new to the process of opening and amending pull requests
 - Find compilation instructions starting at [[Set up developer environment]]
 - Find some basic documentation about the code base starting at [[Architecture overview]]
-- Please follow the [code guidelines](https://github.com/musescore/MuseScore/wiki/CodeGuidelines)
+- Please follow the [code guidelines](https://github.com/musescore/muse_framework/wiki/CodeGuidelines)
 - Don't forget to sign the [Contributor License Agreement](https://musescore.org/cla) if you want to submit code.
 - Suitable issues and projects to work on can be found in the list of [Community projects](https://github.com/orgs/musescore/projects/30), but feel also free to take [another issue](https://github.com/musescore/MuseScore/issues), as long as you let us know as soon as you start working on it for real.
 
