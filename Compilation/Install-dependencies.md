@@ -2,6 +2,7 @@
 
 - __[Linux]__
     - [Debian-based distros]
+    - [Fedora]
 - __[macOS]__
 - __[Windows]__
     1. [Dependencies archive]
@@ -48,6 +49,20 @@ dependencies=(
 sudo apt install "${dependencies[@]}"
 ```
 On some Ubuntu flavours, you may need to add `libgl1-mesa-dev` and `libxkbcommon-dev` for `build.cmake` to work properly. Also, qtcreator requires libxcb-cursor0
+
+### Fedora
+```Bash
+sudo dnf install g++ \
+    alsa-lib-devel \
+    libsndfile-devel \
+    freetype \
+    freetype-devel \
+    openssl-devel \
+    portmidi-devel \
+    pulseaudio-libs-devel \
+    portaudio-devel \
+    libxkbcommon-devel
+```
 
 ## macOS
 [macOS]: #macOS
