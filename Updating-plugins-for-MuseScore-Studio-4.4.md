@@ -1,4 +1,4 @@
-MuseScore Studio 4.4+ uses basically the same plugin framework as 4.3 and before, but some slight changes were inevitable.
+MuseScore Studio 4.4 and later uses basically the same plugin framework as 4.3 and before, but some slight changes were inevitable.
 
 ## Muse(Score) modules
 
