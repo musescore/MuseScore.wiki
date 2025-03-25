@@ -23,7 +23,7 @@ For inspiration, you can look how we updated the "built-in" plugins for Qt 6: ht
 
 MuseScore Studio 4.4+ contains some changes about how plugins are parsed; setting the title etc. via `Component.onCompleted` doesn't work anymore because of this. 
 
-For plugins that target MSS4.4 only, you can use 
+For plugins that target MSS4.4+ only, you can use 
 ```qml
     title: "Some Title"
     thumbnailName: "some_thumbnail.png"
