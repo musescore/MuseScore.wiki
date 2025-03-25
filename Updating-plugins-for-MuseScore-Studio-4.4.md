@@ -31,6 +31,7 @@ For plugins that target MSS4.4+ only, you can use
 ```
 For plugins that are also supposed to work with earlier versions, you can use special `//4.4` comments, like this:
 ```qml
+    // for MS4.4 and later
     //4.4 title: "Some Title"
     //4.4 thumbnailName: "some_thumbnail.png"
     //4.4 categoryCode: "some_category"
