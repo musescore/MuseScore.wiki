@@ -1,4 +1,4 @@
-MuseScore Studio 4.4 uses basically the same plugin framework as 4.3 and before, but some slight changes were inevitable.
+MuseScore Studio 4.4+ uses basically the same plugin framework as 4.3 and before, but some slight changes were inevitable.
 
 ## Muse(Score) modules
 
@@ -10,7 +10,7 @@ Some imports have been renamed:
 
 ## Qt modules
 
-Since MuseScore Studio has switched to Qt 6, the long-deprecated `QtQuick.Controls 1` module has been removed. Use the `QtQuick.Controls 2` module instead; documentation can be found on the Qt website. Another alternative would be to use `Muse.UiComponents`, although these have a less stable API and no documentation other than MuseScore Studio's own source code. 
+Since MuseScore Studio as of 4.4 has switched to Qt 6, the long-deprecated `QtQuick.Controls 1` module has been removed. Use the `QtQuick.Controls 2` module instead; documentation can be found on the Qt website. Another alternative would be to use `Muse.UiComponents`, although these have a less stable API and no documentation other than MuseScore Studio's own source code. 
 
 ### Qt.labs.settings
 The `Settings` module is now included in the `Musescore` module. The explicit import of `Qt.labs.settings 1.0` *must* be removed. It leads to an "_Module \"Qt.labs.settings\" is not installed_" error and is not required for the Settings module to work.
