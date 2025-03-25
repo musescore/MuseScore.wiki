@@ -21,7 +21,7 @@ For inspiration, you can look how we updated the "built-in" plugins for Qt 6: ht
 
 ## Plugin title etc.
 
-MuseScore Studio 4.4 contains some changes about how plugins are parsed; setting the title etc. via `Component.onCompleted` doesn't work anymore because of this. 
+MuseScore Studio 4.4+ contains some changes about how plugins are parsed; setting the title etc. via `Component.onCompleted` doesn't work anymore because of this. 
 
 For plugins that target MSS4.4 only, you can use 
 ```qml
