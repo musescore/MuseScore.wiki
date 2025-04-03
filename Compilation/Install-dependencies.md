@@ -23,7 +23,7 @@ However, to save you time, we have listed the dependencies below. You can also c
 
 See [buildscripts/ci/linux/setup.sh] for clues.
 
-[buildscripts/ci/linux/setup.sh]: https://github.com/musescore/MuseScore/blob/master/build/ci/linux/setup.sh
+[buildscripts/ci/linux/setup.sh]: https://github.com/musescore/MuseScore/blob/master/buildscripts/ci/linux/setup.sh
 
 ### Debian-based distros
 [Debian-based distros]: #Debian-based-distros
