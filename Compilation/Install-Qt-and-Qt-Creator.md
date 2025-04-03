@@ -135,15 +135,18 @@ Note: Qt 6.2.9 is not available prebuilt from Qt directly, only the sources. If 
             - Make a note of the one you used so that you can install the matching compiler later on.
         2. __Qt Network Authorization__ (or __Qt WebEngine__ if you want to compile MuseScore 3).
 
-6. At the bottom of the tree view, expand __Developer and Designer Tools__.
+6. Scroll down and expand __Build Tools__.
 
 7. From this component group, select only these things:
-    1. __Qt Creator__ (cannot be deselected)
-    2. __CMake__
-    3. __Ninja__
-    4. *Windows only:* Depending on the prebuilt component chosen in 5a:
+    1. __CMake__
+    2. __Ninja__
+    3. *Windows only:* Depending on the prebuilt component chosen in 5a:
         - *MSVC only:* __Qt Creator CDB Debugger Support__ and __Debugging tools for Windows__.
         - *MinGW only:* __MinGW__ itself (version must match that chosen in 5a).
+
+8. At the bottom of the tree view, expand __Qt Creator__.
+
+9. From this component group, select the latest version of __Qt Creator__.
 
 #### Choosing the prebuilt component
 [Choosing the prebuilt component]: #choosing-the-prebuilt-component
