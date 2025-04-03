@@ -61,7 +61,8 @@ sudo dnf install g++ \
     portmidi-devel \
     pulseaudio-libs-devel \
     portaudio-devel \
-    libxkbcommon-devel
+    libxkbcommon-devel \
+    mesa-libGL-devel
 ```
 
 ## macOS
