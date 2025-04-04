@@ -213,6 +213,14 @@ If you managed to compile the program but it won't launch, or if it launches but
 - All necessary shared libraries are installed and in the right location.
 - Qt Plugins are installed and in the right location.
 
+#### Empty transparent window
+
+If you're running Linux with the Wayland compositor and are getting a transparent window with no content after building, setting the environment variable `QT_QPA_PLATFORM` to `xcb` might help fixing this issue. To do this, execute this command before running the app:
+
+```Bash
+export QT_QPA_PLATFORM=xcb
+```
+
 ### Failures in general
 [Failures in general]: #Failures-in-general
 
