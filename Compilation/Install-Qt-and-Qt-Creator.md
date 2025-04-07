@@ -140,13 +140,14 @@ Note: Qt 6.2.9 (or 6.2.11) is not available prebuilt from Qt directly, only the 
 7. From this component group, select only these things:
     1. __CMake__
     2. __Ninja__
-    3. *Windows only:* Depending on the prebuilt component chosen in 5a:
-        - *MSVC only:* __Qt Creator CDB Debugger Support__ and __Debugging tools for Windows__.
-        - *MinGW only:* __MinGW__ itself (version must match that chosen in 5a).
 
 8. At the bottom of the tree view, expand __Qt Creator__.
 
-9. From this component group, select the latest version of __Qt Creator__.
+9. From this component group, select only these things:
+    1. __Qt Creator__
+    2. *Windows only:* Depending on the prebuilt component chosen in 5a:
+        - *MSVC only:* __Qt Creator CDB Debugger Support__ and __Debugging tools for Windows__.
+        - *MinGW only:* __MinGW__ itself (version must match that chosen in 5a).
 
 #### Choosing the prebuilt component
 [Choosing the prebuilt component]: #choosing-the-prebuilt-component
