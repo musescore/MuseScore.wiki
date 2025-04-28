@@ -31,7 +31,6 @@ Compilation
     - [[Compiling on Macs with Apple Silicon]]
 6. [[Compile in Qt Creator]]
     - [[Compiling in other IDEs]]
-7. [[Compiling in Visual Studio]]
 
 Beyond compiling
 1. [[Find your way around the code]]
