@@ -84,7 +84,9 @@ See [[Compile in Qt Creator]].
 ## Visual Studio
 [Visual Studio]: #Visual-Studio
 
-Instructions are [here](https://musescore.org/en/node/272167) in the old Developer's Handbook. Feel free to transfer them to this page (omit anything covered in [Prerequisites]).
+[[Compiling in Visual Studio]]
+
+Oleer instructions are [here](https://musescore.org/en/node/272167) in the old Developer's Handbook. Feel free to transfer them to this page (omit anything covered in [Prerequisites]).
 
 ---
 
