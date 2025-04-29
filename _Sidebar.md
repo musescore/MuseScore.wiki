@@ -62,7 +62,7 @@ Extensions
 - [[Manifest]]
 - [[Forms]]
 - [[Macros]]
-- [API](https://github.com/musescore/MuseScore/wiki/_Sidebar)
+- [API](https://github.com/musescore/MuseScore/wiki/Api)
 - Legacy plugin API
     - [[Updating plugins for MuseScore Studio 4.4]]
     - [Updating plugins for MuseScore Studio 4.0-4.3](https://musescore.org/en/node/337468#Tips-for-adapting-plugins-for-4.x)
