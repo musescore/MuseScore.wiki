@@ -91,10 +91,6 @@ This guide shows how to build MuseScore on Windows using Visual Studio 2022:
    - Install Git.
 
 2. **Clone the repo**
-   ```powershell
-   git clone --recursive https://github.com/musescore/MuseScore.git
-   cd MuseScore
-   ```
 
 3. **Optional: Disable CMake Presets in VS**
    If you have **Always use CMake Presets** enabled, Visual Studio will ignore your `CMakeSettings.json`
