@@ -81,7 +81,7 @@ See [[Compile in Qt Creator]].
 
 ---
 
-## Visual-Studio
+## Visual Studio
 
 This guide shows how to build MuseScore on Windows using Visual Studio 2022:
 
