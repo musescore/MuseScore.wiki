@@ -2,14 +2,10 @@
 
 - [Prerequisites]
 - [IDEs] <!-- List IDEs in alphabetical order please. -->
-    - [CLion]
     - [Qt Creator (recommended)]
+    - [CLion]
     - [Visual Studio]
     - [Xcode]
-
-It's recommended that all developers [[compile in Qt Creator]]: a cross-platform IDE that comes with Qt and is specifically designed for building Qt software. The internal team uses Qt Creator, so you'll find it's better supported than the other options.
-
-Nevertheless, if you prefer to use a different IDE, feel free to add instructions for it below. Note that subheadings under each IDE must be unique across all IDEs for anchor links to work properly on this page.
 
 ## Prerequisites
 [Prerequisites]: #Prerequisites
@@ -23,8 +19,6 @@ Instructions assume you have already completed the required steps in:
 
 If you're a new developer, you should [[compile on the command line]] before you attempt to set up an IDE.
 
----
-
 # IDEs
 [IDEs]: #IDEs
 
@@ -33,6 +27,13 @@ If you're a new developer, you should [[compile on the command line]] before you
     Each IDE should have a __Summary:__ with links to subheadings (see CLion for example).
     For anchor links to work, subheadings must not match subheadings of other IDEs.
 -->
+
+## Qt Creator (recommended)
+[Qt Creator (recommended)]: #Qt-Creator-recommended
+
+Qt Creator is a cross-platform IDE that comes with Qt and is specifically designed for building Qt software. For instructions, see [[Compile in Qt Creator]].
+
+The internal team uses Qt Creator, so you'll find it's better supported than the other options. Nevertheless, if you prefer to use a different IDE, feel free to add instructions for it below.
 
 ---
 
@@ -74,14 +75,8 @@ With the new run configuration, debugging should work as normal with CLion.
 
 ---
 
-## Qt Creator (recommended)
-[Qt Creator (recommended)]: #Qt-Creator-recommended
-
-See [[Compile in Qt Creator]].
-
----
-
 ## Visual Studio
+[Visual Studio]: #visual-studio
 
 This guide shows how to build MuseScore on Windows using Visual Studio 2022:
 
