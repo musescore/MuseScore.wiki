@@ -178,8 +178,13 @@ Congratulations, you already have an advanced developer environment!
 For licensing reasons, macOS only provides Bash version 3 by default. Version 3 is ancient, so use these commands to install a more recent version:
 
 ```Bash
+bash --version                        # Should see version 3 (probably v3.2.57 or similar)
 brew install bash                     # Install newer Bash
-which bash | sudo tee -a /etc/shells  # Allow it to run as login shell in Terminal
+bash --version                        # Should no longer be version 3 (probably v5 or higher)
+
+# If you still see version 3, close and reopen Terminal, then try `bash --version` again before proceeding.
+
+which bash | sudo tee -a /etc/shells  # Allow new Bash to run as a login shell in Terminal
 chsh -s "$(which bash)"               # Optional: use it as your default login shell instead of Zsh
 brew install bash-completion@2        # Optional: Install Bash tab completions for common commands (e.g. Git)
 ```
