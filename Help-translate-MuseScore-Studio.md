@@ -16,7 +16,7 @@ This page is about how to translate the MuseScore desktop program. Please visit 
 ## Getting started
 [Getting started]: #Getting-started
 
-Translation of the MuseScore desktop software happens at [Transifex](https://www.transifex.com/musescore/musescore/).
+Translation of the MuseScore desktop software happens at [Transifex](https://explore.transifex.com/musescore/musescore/).
 
 Information about the sign-up process is currently available [here](https://musescore.org/en/node/49), but will be transferred to this page soon.
 
