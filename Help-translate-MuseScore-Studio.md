@@ -23,7 +23,7 @@ Translation of the MuseScore desktop software happens at [Transifex](https://exp
 - Click on the Join team button and select your language.
 - Once signed in, find your language and click on the Translate button besides it.
 - The resources for the MuseScore software are MuseScore and Instruments, if these are not at 100%, click on the resource.
-- To find untranslated strings, go to filters and search for "translated:no". You can now start translating.
+- Go to the "Untranslated" tab. You can now start translating.
 
 Please also read about [[Translating instrument names]].
 
