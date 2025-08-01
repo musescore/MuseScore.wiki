@@ -46,7 +46,7 @@ You'd need to do this every time you change the code, so it's probably better to
 ### Run Uncrustify on every commit
 [Run Uncrustify on every commit]: #Run-Uncrustify-on-every-commit
 
-This method uses a pre-commit hook to ensure that code is formatted with Uncrustify before it gets committed. This works regardless of how you edit the code, but you won't see the benefit in your IDE until you create a commit. Also, when you create the commit, the modification timestamp will update on any files that Uncrustify changes, which means these files will get recompiled on the next build. For best results, use this method in combination with running Uncrustify [in your IDE][Run Uncrustify in your IDE].
+This method uses a pre-commit hook to ensure that code is formatted with Uncrustify before it gets committed. This works regardless of how you edit the code, but you won't see the benefit in your IDE until you create a commit, and the files that Uncrustify modifies will have to be recompiled on the next build. For best results, use this method in combination with running Uncrustify [in your IDE][Run Uncrustify in your IDE].
 
 Run this command once in MuseScore's source folder to enable our pre-commit hook:
 
@@ -84,24 +84,25 @@ Or you can disable the hook temporarily by passing the `-n`/`--no-verify` [optio
 ### Run Uncrustify in your IDE
 [Run Uncrustify in your IDE]: #Run-Uncrustify-in-your-IDE
 
-Many IDEs provide an option to reformat code every time you save a file. This means you don't have to create a commit to see the improvements, and the modification timestamp is never updated unnecessarily. However, this method won't format files edited outside the IDE, so for best results you should use this method in combination with the [pre-commit hook][Run Uncrustify on every commit].
+Many IDEs provide an option to format code every time you save a file. This means you don't have to create a commit to see the improvements, and no files are modified unnecessarily (so . However, this method won't format files edited outside the IDE, so for best results you should use this method in combination with the [pre-commit hook][Run Uncrustify on every commit].
 
 #### Run Uncrustify in Qt Creator
 [Run Uncrustify in Qt Creator]: #Run-Uncrustify-in-Qt-Creator
 
-1. Go to **Help → About Plugins → C++**.
+1. Go to **Help** (Mac: **Qt Creator**) **→ About Plugins → C++**.
     1. Enable **Beautifier (experimental)**.
     2. Click **OK** and restart Qt Creator.
-4. Go to **Edit → Preferences → Beautifier**.
+4. Go to **Edit** (Mac: **Qt Creator**) **→ Preferences → Beautifier**.
+6. On the **General** tab:
     1. Enable **Automatic Formatting on File Save**.
     2. Below this, change the **Tool** dropdown to "Uncrustify".
-6. Go to the **Uncrustify** tab.
+6. On the **Uncrustify** tab:
     1. In **Uncrustify command**, enter the full path to your Uncrustify binary (or browse to it).
     2. Disable **Use file uncrustify.cfg defined in project files**.
     3. Enable **Use file specific uncrustify.cfg** and browse to `tools/codestyle/uncrustify_musescore.cfg`.
 
-#### Run Uncrustify in VSCode
-[Run Uncrustify in VSCode]: #Run-Uncrustify-in-VSCode
+#### Run Uncrustify in VS Code
+[Run Uncrustify in VS Code]: #Run-Uncrustify-in-VS-Code
 
 1. Install the "Uncrustify" extension.
 2. Open VS Code **Settings** and find **Uncrustify**.
