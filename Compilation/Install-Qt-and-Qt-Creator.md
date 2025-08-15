@@ -109,6 +109,7 @@ MuseScore Studio | Linux | macOS | Windows
 4.4.0 - 4.4.2 | 6.2.4 | 6.2.4 | 6.2.4
 4.4.3 - 4.4.4 | 6.2.4 | 6.2.4 | 6.2.9 (or 6.2.11), but 6.2.4 is fine too
 4.5 | 6.2.4 | 6.2.4 | 6.2.9 (or 6.2.11), but 6.2.4 is fine too
+4.6 | 6.9.1 | 6.9.1 | 6.9.1
 
 Note: Qt 6.2.9 (or 6.2.11) is not available prebuilt from Qt directly, only the sources. If you don't want to build it from the source, you can get it from the same place GitHub CI gets it from, a [repository of @Casper Jeukendrup](https://github.com/cbjeukendrup/musescore_build_qt/releases), here: [Qt 6.2.9 for Windows](https://github.com/cbjeukendrup/musescore_build_qt/releases/download/Qt-6.2.9-491b27cc6fa2d9b8cc0b37cdb4cd2b9eae6dea57/Qt-6.2.9-Windows-amd64.zip) (or [Qt 6.2.11 for Windows](https://github.com/cbjeukendrup/musescore_build_qt/releases/download/Qt-6.2.11-491b27cc6fa2d9b8cc0b37cdb4cd2b9eae6dea57/Qt-6.2.9-Windows-amd64.zip)), but there are also versions vor macOS and Linux. It is needed for the fixes mentioned in [#24969](https://github.com/musescore/MuseScore/pull/24969)
 
