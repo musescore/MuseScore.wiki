@@ -76,6 +76,7 @@ Scoop can be used from non-Admin prompts by default, but you might want to insta
 ```PowerShell
 scoop install gsudo
 ```
+(Note that recent versions Windows 11 include sudo as a standard feature.)
 
 ## Install CMake and Git
 [Install CMake and Git]: #Install-CMake-and-Git
