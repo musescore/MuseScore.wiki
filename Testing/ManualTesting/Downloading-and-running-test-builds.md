@@ -64,26 +64,46 @@ In order to download the test build:
 
 Remember, test builds contain code that has not yet been checked and approved by our internal team. Only run test builds if you trust the developer in question. Always keep an external backup of important files.
 
+### Linux
+
+On Linux, the (unzipped) download is an AppImage. You can use it like any other AppImage.
+
+### Windows
+
+1. Extract the downloaded .zip file.
+2. This should result in a .7z file. Use the [7-Zip](https://www.7-zip.org) tool to extract this file.
+3. In the resulting folder, go to the `bin` subfolder, and double-click `MuseScore4.exe` to run it.
+
+> [!NOTE]
+> Nightly builds and builds from Pull Requests are not "installed"; you can simply run them. This helps to keep your computer clean, and to ensure that test builds don't interfere with stable builds.
+
 ### macOS
+
 0. For Pull Request builds only: if the downloaded file is a .zip file, unpack it (for example using macOS's built-in Archive Utility). Otherwise, your browser has already unpacked it for you. Open the resulting folder.
 1. Open the .dmg file. You should see something like this:  
     <img width="512" alt="Scherm­afbeelding 2022-10-15 om 22 48 35" src="https://user-images.githubusercontent.com/48658420/196006986-56f38d25-1062-4487-b9a2-40e85321326c.png">
 2. To keep your applications folder clean, it is recommended that you _don't_ drag the MuseScore icon to your Applications folder.
 3. Double-click the MuseScore icon to run the test build.
 
-For Pull Request builds, some additional effort is required. To save resources, these builds are namely not "notarized" by Apple, even though they are just as safe as other builds. This causes an error message like this:  
-<img width="256" alt="Scherm­afbeelding 2022-10-15 om 22 59 05" src="https://user-images.githubusercontent.com/48658420/196007330-c63dfb37-eb6b-47b3-8807-b783449b4926.png">  
-(Sorry for the Dutch screenshot)
+For Pull Request builds, some additional effort is required. To save resources, these builds are namely not "notarized" by Apple, even though they are (usually) just as safe as other builds. This causes an error message like this (sorry for the Dutch screenshot):
+ 
+<img width="256" alt="Scherm­afbeelding 2022-10-15 om 22 59 05" src="https://user-images.githubusercontent.com/48658420/196007330-c63dfb37-eb6b-47b3-8807-b783449b4926.png">
 
-Click "Cancel". Then, right-click or <kbd>Control</kbd>+click the MuseScore icon, and chose "Open".  
+Click "Cancel", then right-click or <kbd>Control</kbd>+click the MuseScore icon, and chose "Open".
+ 
 <img width="500" alt="Scherm­afbeelding 2022-10-15 om 23 00 31" src="https://user-images.githubusercontent.com/48658420/196007377-96ee221b-2b16-45a8-93b4-d4f6a3ec65e0.png">
 
-### Linux
-On Linux, the (unzipped) download is an AppImage. You can use it like any other AppImage.
+In older versions of macOS, the error dialog should reappear, but time with an _"Open anyway"_ option. Click this option.
 
-### Windows
-1. Extract the downloaded .zip file.
-2. This should result in a .7z file. Use the [7-Zip](https://www.7-zip.org) tool to extract this file.
-3. In the resulting folder, go to the `bin` subfolder, and double-click `MuseScore4.exe` to run it.
+Since around macOS 15 Sequoia, the _"Open anyway"_ option no longer appears. Instead, you need to go to the **Apple menu > System settings > Privacy & Security**, scroll down to **Security**, and you should see an option to allow the untrusted app you just attempted to run.
 
-Note: Nightly builds and builds from Pull Requests are not "installed", but you can simply run them. This helps to keep your computer clean, and to ensure that test builds don't interfere with stable builds.
+> [!NOTE]
+> The allow untrusted app option disappears around 30 minutes after you try to run the untrusted program. If you don't see it, you need to double-click on the untrusted `.app` again, then go back to **System settings > Privacy & Security**.
+
+> [!TIP]
+> You'll have to repeat the above steps with each new build you want to run. To avoid this, you could run this command in Terminal:
+> ```Bash
+> # UNSAFE! Don't do this!
+> sudo spctl --master-disable     # Disables macOS Gatekeeper.
+> ```
+> Then go to **System settings > Privacy & Security** and you should now see an option to allow applications from _"Anywhere"_, instead of just the App Store and trusted developers. However, you should think carefully before doing this because it will enable all untrusted software to run on your Mac, including viruses and ransomware, etc.
