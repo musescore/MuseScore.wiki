@@ -12,7 +12,7 @@
 ## Introduction
 [Introduction]: #Introduction
 
-You can use [GitHub search](https://github.com/search?q=repo:musescore/MuseScore+language:Python&type=code) or this command to list all Python scripts in MuseScore's repository:
+Use [GitHub search](https://github.com/search?q=repo:musescore/MuseScore+language:Python&type=code) or this Terminal command to list all Python scripts in MuseScore's repository:
 
 ```Bash
 git ls-files "*.py" ":^*thirdparty/*"
@@ -25,7 +25,7 @@ We use these scripts locally and in [[CI jobs|Fix the CI checks#About-the-CI-che
 - Run sanity checks (e.g. on translations)
 - Generate C++ code
 
-Some scripts produce output that is used in the build process of MuseScore Studio. However, this output is usually checked into the repository as JSON, XML, or C++ files, which means that *most developers never need to run the Python scripts*.
+Some scripts produce output that is used in the build process of MuseScore Studio. However, this output is usually checked into the repository as JSON, XML, or C++ files, which means *most developers never need to run the Python scripts*.
 
 ## Check your Python command and version
 [Check your Python command and version]: #Check-your-Python-command-and-version
@@ -78,7 +78,7 @@ choco install python # Admin prompt or sudo required
 scoop install python
 ```
 
-On Windows, we recommend that you enable [Python's UTF-8 mode](https://peps.python.org/pep-0540/), otherwise you're likely to encounter text encoding errors when reading and writing files. This mode will be [enabled by default](https://peps.python.org/pep-0686/) in Python 3.15 (not yet released), but it has to be enabled manually in earlier versions.
+On Windows, we recommend that you enable [Python's UTF-8 mode](https://peps.python.org/pep-0540/), otherwise you're likely to encounter text encoding errors when reading and writing files. This mode will be [enabled by default](https://peps.python.org/pep-0686/) in Python 3.15 (not yet released), but you have to enable it manually in earlier versions.
 
 To enable Python's UTF-8 mode:
 
@@ -120,7 +120,7 @@ This may work, or you may get an error.
 If you get an error running one of our Python scripts:
 
 1. **Was it `ModuleNotFoundError`?**
-    - If so, we'll fix that in the next section.
+    - If so, skip to the next section: [Install modules with PDM].
 2. **Does the error message tell you what to do?**
     - If so, try doing it.
 3. **Open the script file in a text editor. Can you find the error message in this file?**
@@ -180,9 +180,32 @@ These days we use [PDM] to manage installation of Python modules. To get PDM, fi
 ### Install pipx
 [Install pipx]: #Install-pipx
 
-Use the command for your package manager (below, recommended).
+[pipx] installs Python programs in isolated environments to avoid breaking other Python packages. To install it, use the command for your native package manager _(recommended)_, or use the cross-platform method with `pip` _(not recommended)_.
 
-Alternatively, use `pip` with the [proper Python command][Check your Python command and version].
+__macOS _(recommended)___
+
+```Bash
+brew install pipx
+```
+
+__Linux _(recommended)___
+
+```Bash
+sudo apt install pipx
+sudo dnf install pipx
+sudo pacman -S python-pipx
+```
+
+__Windows _(recommended)___
+
+```Bash
+scoop install pipx
+```
+**Note:** Chocolatey doesn't have a `pipx` package so you'll have to use `scoop` or `pip` (below) to install `pipx`.
+
+__All platforms _(not recommended)___
+
+Alternatively, use `pip` with the [appropriate Python command][Check your Python command and version].
 
 ```Bash
 # Use the Python command that gave suitable output with --version
@@ -193,31 +216,10 @@ py -3 -m pip install --user pipx
 
 If using `pip`, you may need to add `--break-system-packages`. That's acceptable in this case because the purpose of `pipx` is to avoid breaking system packages.
 
-__macOS__
-
-```Bash
-brew install pipx
-```
-
-__Linux__
-
-```Bash
-sudo apt install pipx
-sudo dnf install pipx
-sudo pacman -S python-pipx
-```
-
-__Windows__
-
-```Bash
-scoop install pipx
-```
-**Note:** Chocolatey doesn't have a `pipx` package so you'll have to use `scoop` or `pip` to install `pipx`.
-
 ### Install PDM
 [Install PDM]: #Install-PDM
 
-Use `pipx` to install PDM.
+By design, `pipx` only installs Python _programs_, not modules. To install modules, we recommend [PDM]. Use `pipx` to install it:
 
 ```Bash
 pipx install pdm
@@ -236,7 +238,16 @@ This creates a virtual environment (`.venv` folder) and installs the dependencie
 
 [`pyproject.toml`]: https://github.com/musescore/MuseScore/blob/master/pyproject.toml
 
-Now you can [try to run a script] again. You shouldn't get `ModuleNotFoundError` this time. (Our scripts contain [boilerplate code] to ensure the virtual environment gets loaded.)
+Now you can [try to run a script] again. You shouldn't get `ModuleNotFoundError` this time.
+
+> [!NOTE]
+> Our scripts contain [boilerplate code] to ensure the virtual environment gets loaded.
+>
+> If a script lacks the boilerplate, you can load the venv manually with `pdm run`, like this:
+>
+> ```Bash
+> pdm run path/to/script.py
+> ```
 
 [boilerplate code]: https://github.com/musescore/MuseScore/pull/23198/files#diff-a9928a88ed66faa1ae5f9faaaceaf023637eebee864d2cdd8b7396c0a0fe58afR22-R44
 
