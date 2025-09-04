@@ -25,7 +25,7 @@ We use these scripts locally and in [[CI jobs|Fix the CI checks#About-the-CI-che
 - Run sanity checks (e.g. on translations)
 - Generate C++ code
 
-Some scripts produce output that is used in the build process of MuseScore Studio. However, this output is usually checked into the repository as JSON, XML, or C++ files, which means *most developers never need to run the Python scripts*.
+Some scripts produce output that's used in the build process of MuseScore Studio. However, this output is usually checked into the repository as JSON, XML, or C++ files, which means *most developers never need to run the Python scripts*.
 
 ## Check your Python command and version
 [Check your Python command and version]: #Check-your-Python-command-and-version
@@ -40,9 +40,9 @@ python --version
 py -3 --version
 ```
 
-If one of these commands reports **Python version 3.9 or higher**, that's the _command_ you need to use [to run our scripts][try to run a script].
+If one of these commands reports **Python version 3.9 or higher**, that's the command you should use to [run our Python scripts][try to run a script].
 
-If they all report lower versions (or give `command not found` errors) then you need to install a more recent version.
+If they all report lower versions, or give `command not found` errors, then you need to install a more recent version.
 
 ## Install Python
 [Install Python]: #Install-Python
@@ -139,7 +139,9 @@ When running a Python script, you may encounter a `ModuleNotFoundError`, such as
 ModuleNotFoundError: No module named 'requests'
 ```
 
-This happens when a script tries to `import` a module that's not one of the [standard library modules](https://docs.python.org/3/library/index.html) included with Python. The module needs to be installed separately.
+This happens when a script tries to `import` a module that's not in the [Python standard library] (i.e. modules that come included with Python). It means the module needs to be installed separately.
+
+[Python standard library]: https://docs.python.org/3/library/index.html
 
 <details><summary><i>How we used install modules (click to show/hide)</i></summary><table><tr><td>
 
@@ -180,7 +182,9 @@ These days we use [PDM] to manage installation of Python modules. To get PDM, fi
 ### Install pipx
 [Install pipx]: #Install-pipx
 
-[pipx] installs Python programs in isolated environments to avoid breaking other Python packages. To install it, use the command for your native package manager _(recommended)_, or use the cross-platform method with `pip` _(not recommended)_.
+[pipx] installs Python programs in isolated environments to avoid breaking other Python packages.
+
+To install `pipx`, use the command for your native package manager _(recommended)_, or use the cross-platform method with `pip` _(not recommended)_.
 
 __macOS _(recommended)___
 
@@ -219,7 +223,9 @@ If using `pip`, you may need to add `--break-system-packages`. That's acceptable
 ### Install PDM
 [Install PDM]: #Install-PDM
 
-By design, `pipx` only installs Python _programs_, not modules. To install modules, we recommend [PDM]. Use `pipx` to install it:
+By design, `pipx` only installs Python _programs_, not modules. To install modules, we recommend [PDM].
+
+Use `pipx` to install PDF safely inside its own isolated environment:
 
 ```Bash
 pipx install pdm
@@ -266,4 +272,4 @@ This installs the module to your own virtual environment and also modifies the [
 
 [`pdm.lock`]: https://github.com/musescore/MuseScore/blob/master/pdm.lock
 
-You may also need to add the [boilerplate code] to the top of the script that gave the `ModuleNotFoundError` error, above all the `import` statements, to ensure the virtual environment gets loaded.
+You may also need to add the [boilerplate code] to the top of the script file that gave the `ModuleNotFoundError` error, above all the `import` statements, to ensure the virtual environment gets loaded.
