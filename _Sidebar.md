@@ -76,5 +76,5 @@ Google Summer of Code
 
 References
 - [[Resources]]
-
+- [[Workspaces]]
 - [[Release process]]
