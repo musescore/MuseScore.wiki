@@ -15,6 +15,7 @@
 - __[Errors and workarounds]__
     - [Qt not found]
     - [Small icons in Qt Creator on Linux]
+- __[Next step]__
 
 ## Install via the online installer (recommended)
 [Install via the online installer (recommended)]: #install-via-the-online-installer-recommended
@@ -277,3 +278,9 @@ To fix this:
 4. Save the file (in `nano`, press `Ctrl+O` to "output", then `Enter` to confirm the file name).
 
 5. Try launching Qt Creator. If it worked and the icons are the right size, you can close the launcher file (press `Ctrl+X` to exit in `nano`).
+
+
+## Next step
+[Next step]: #Next-step
+
+[[Get MuseScore's source code]]
