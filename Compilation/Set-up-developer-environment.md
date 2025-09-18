@@ -8,6 +8,7 @@
     2. [Advanced Linux environment]
     3. [Advanced macOS environment]
     4. [Advanced Windows environment]
+5. [Next step]
 
 ## Running the commands in this guide
 [Running the commands in this guide]: #Running-the-commands-in-this-guide
@@ -150,8 +151,6 @@ Programming language | Package manager
 :---:|:---:
 Python | `pip` or `pip3`
 Node | `npm`
-Rust | `cargo`
-Ruby | `gem`
 
 Sometimes the same libraries, modules, or programs will also be available via your regular package manager (`apt`, `choco`, `brew`, etc.).
 
@@ -306,3 +305,8 @@ function man()
 ```
 
 *Hint:* Use the `cygpath` command to convert between Windows-style (`C:\`) and Unix-style (`/c/`) file paths when you need to. Normally Git Bash does this automatically so you don't need to think about it, but sometimes you have to do it yourself, for example when using environment variables like `${LOCALAPPDATA}` that were set by Windows.
+
+## Next step
+[Next step]: #Next-step
+
+[[Install Qt and Qt Creator]]
