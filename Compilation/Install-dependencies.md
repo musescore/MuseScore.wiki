@@ -9,6 +9,7 @@
     2. [MSVC build tools]
         1. [Download Visual Studio Installer]
         2. [Run Visual Studio Installer]
+- __[Next step]__
 
 You must have followed the required steps in [[Set up Developer Environment]], [[Install Qt and Qt Creator]] and [[Get MuseScore's source code]].
 
@@ -150,3 +151,8 @@ __Note:__ You must pick a VS [year] that is *the same as or newer than* the MSVC
 [MSVC ABI-compatibility]: https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017#restrictions
 
 Click __Next__ (or __Modify__) to complete the installation.
+
+## Next step
+[Next step]: #Next-step
+
+[[Compile on the command line]]
