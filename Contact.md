@@ -9,20 +9,38 @@
     - [Notifications]
     - [Voice channels]
 
-This page is about queries relating to the **MuseScore desktop software**, which is soon to be renamed [MuseScore Studio](https://musescore.org/en/node/359923).
+---
 
-For queries about the **MuseScore.com website** and **mobile apps**, see https://intercom.help/musescore. For **Muse Hub** queries, see https://musehub.zendesk.com/.
+This page is about [MuseScore Studio](https://musescore.org/en), the free and open source music notation program created by [Muse Group](https://mu.se/).
 
-MuseScore is part of **Muse Group**. For queries about the company and careers, see https://mu.se/.
+For other queries, see:
+
+* [MuseScore.com website and mobile apps](https://help.musescore.com/)
+* [MuseHub, MuseSounds, and MuseSounds Manager](https://support.musehub.com/) or use **Buy Now (submenu) > Report a problem** for the relevant product in MuseHub
+* [Muse Group company and careers](https://www.mu.se/)
+
 
 ## Contact the development team
 [Contact the development team]: #Contact-the-development-team
 
-For urgent matters that can't be resolved with help from the community alone, post in any suitable channel within [MuseScore's Discord server]. Tag a team member in your message by typing the `@` symbol followed by their username. For example, type `@Peter Jonas` to tag our community ambassador, [Peter Jonas](https://github.com/shoogle).
+For non-urgent matters, [open an issue](https://github.com/musescore/MuseScore/issues/new/choose) on this repository (create a [blank issue](https://github.com/musescore/MuseScore/issues/new) if it doesn't fall into one of the main categories). Or you can use Discord.
 
-If the message can't be shared publicly, click on a team member in the Discord server and use the option to send them a message.
+For urgent matters, post in any suitable channel within [MuseScore's Discord server] (e.g. `#development`). Tag a team member in your message by typing the `@` symbol followed by their username. For example, type `@Peter Jonas` to tag our community ambassador, [Peter Jonas](https://github.com/shoogle).
 
-If it's not urgent, but still requires attention from the development team, you can [open an issue](https://github.com/musescore/MuseScore/issues/new/choose) on this repository. Notice the [blank issue](https://github.com/musescore/MuseScore/issues/new) option, which you may use if your query doesn't fall into one of the main issue categories.
+If the message can't be shared publicly, click on a team member in the Discord server and use the option to send them a message. Make sure your message is polite, short (if possible), and specific (not generic like _"Can I ask you a question?"_), otherwise it's likely to be ignored.
+
+> [!IMPORTANT]
+> Don't contact the development team about topics that can be discussed in open community channels, such as bug reports and support queries (unless it would involve sharing sensitive information).
+
+## Report problems
+[Report problems]: #Report-problems
+
+Problems should be reported on the [issue tracker](https://github.com/musescore/MuseScore/issues), unless it's urgent in which case you should [contact the development team].
+
+Remember to check for existing issues before posting in the tracker. If the problem has already been reported, use the thumbs-up reaction (👍) to indicate that it affects you as well. Avoid commenting unless you have something useful to add, as this creates unnecessary spam that slows down the development team.
+
+> [!IMPORTANT]
+> When posting or commenting in the tracker, keep your message as concise as possible while including all relevant information. Don't be offended if a team member edits your message for brevity, or hides it when it's no longer relevant. This is necessary to avoid wasting time re-reading outdated information.
 
 ## Get help
 [Get help]: #Get-help
@@ -30,15 +48,16 @@ If it's not urgent, but still requires attention from the development team, you 
 ### User support
 [User support]: #User-support
 
-The answers to most questions can be found in the [MuseScore Handbook](https://musescore.org/en/handbook/4). See [Exploring the handbook](https://musescore.org/en/handbook/4/about-handbook#Exploring_the_handbook) for details of its usage.
+Most topics are covered in the [MuseScore Studio Handbook](https://handbook.musescore.org/). You can try asking the AI questions in the searchbox, but you might have more luck with standard search or browsing the table of contents on the left.
 
-Video tutorials are available on our [YouTube channel](https://www.youtube.com/musescore) and on the **Home > Learn** page within MuseScore 4 itself.
+We also have:
 
-We also have written [Tutorials](https://musescore.org/en/tutorials), [How-tos](https://musescore.org/en/howto), and links to [accessibility-related content](https://musescore.org/en/accessibility).
+* Video tutorials on our [YouTube channel](https://www.youtube.com/musescore) and on the **Home > Learn** page within MuseScore 4 itself.
+* [Written tutorials](https://musescore.org/en/tutorials), [how-tos](https://musescore.org/en/howto), and links to [accessibility-related content](https://musescore.org/en/accessibility) on the website.
+* A community-led [support forum](https://musescore.org/en/forum/6) and [Discord server] (e.g. the `#support` channel).
 
-If you can't find the information you need, please ask for help in the [Support Forum](https://musescore.org/en/forum/6). You can also ask in the [Discord server]'s `#support` channel, but the forum is better because it's more easily searchable.
-
-If you need a quick answer, you could ask on the forum then post a link to your question in the Discord server.
+> [!TIP]
+> The forum is the best place for most questions since it's open to everyone and easily searchable. If you need a quick answer, you could ask on the forum and then post a link to your question in the Discord server.
 
 ### Translation support
 [Translation support]: #Translation-support
@@ -48,18 +67,26 @@ Ask in the [Discord server]'s `#translation` channel.
 ### Development support
 [Development support]: #Development-support
 
-If you need help compiling MuseScore or writing plugins, ask in the [Discord server]'s `#development` channel. For build errors, it helps if you screenshot the error message or save your build log as a `.txt` file and attach it to your post.
+If you need help compiling MuseScore or writing plugins, ask in the [Discord server]'s `#development` channel. For build errors, it helps if you screenshot the error message. For more complex errors, create a [blank issue](https://github.com/musescore/MuseScore/issues/new) on GitHub and paste your build log inside a `<details>` section or upload it as a `.txt` file.
 
-If you want advice about how to implement something, you could ask in the `#development` channel. However, it's usually best if you come up with a solution yourself and submit it as a pull request for others to comment on. Even if it's just a partial solution, it gives us something to work with, and people will be more inclined to help once they've seen that you've given it a proper try yourself first.
+````Markdown
+<details><summary>Build log</summary>
 
-## Report problems
-[Report problems]: #Report-problems
+```
+YOUR LOG HERE!
+```
+</details>
+````
 
-Problems should be reported on the [issue tracker](https://github.com/musescore/MuseScore/issues), unless it's urgent in which case you should [contact the development team].
+<details><summary>Build log</summary>
 
-Remember to check for existing issues before posting in the tracker. If the problem has already been reported, use the thumbs up reaction 👍 to indicate that it affects you as well. Avoid commenting unless you have something useful to add, as this creates unnecessary spam that slows down the development team.
+```
+YOUR LOG HERE!
+```
+</details>
 
-When posting or commenting in the tracker, keep your message as concise as possible while including all relevant information. Don't be offended if the development team edits your message for brevity, or hides it when it's no longer relevant. This is necessary to avoid wasting time re-reading outdated information.
+> [!TIP]
+> If you want advice about how to implement something, you could ask in the `#development` channel. However, it's usually better to come up with a solution yourself and submit it as a pull request for others to comment on. Even if it's just a partial solution, it gives people something to work with, and they will be more inclined to help once they've seen that you've given it a proper try yourself.
 
 ## Discuss ideas
 [Discuss ideas]: #Discuss-ideas
@@ -70,7 +97,8 @@ There's also [GitHub Discussions], but it doesn't get as much traffic so it migh
 
 [GitHub Discussions]: https://github.com/orgs/musescore/discussions
 
-The [issue tracker][Report problems] is not to be used for extended discussion. When debate is likely, one strategy is to create a placeholder issue in the tracker and use it to link to a discussion in the forums or on GitHub Discussions. Once a consensus is reached, you can write an actionable summary inside the issue.
+> [!IMPORTANT]
+> The [issue tracker][Report problems] should not be used for extended discussion. When debate is likely, a valid strategy is to create a placeholder issue in the tracker that links to somewhere else where the conversation can happen (usually a forum post or a GitHub discussion thread). Once a consensus is reached, you can write an actionable summary inside the issue.
 
 ***
 
