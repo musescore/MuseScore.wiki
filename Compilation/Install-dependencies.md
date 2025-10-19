@@ -181,7 +181,8 @@ Switch to the __Individual components__ tab and make sure the following componen
 
 Click __Next__ (or __Modify__) to complete the installation.
 
-## Next step
-[Next step]: #Next-step
+---
 
-[[Compile on the command line]]
+Previous | Current | Next
+:---|:---:|---:
+[[Get MuseScore's source code]] | [Top of page](#) | [[Compile on the command line]]

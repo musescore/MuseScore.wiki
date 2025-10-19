@@ -420,3 +420,9 @@ In Qt Creator, this can be done too:
 If the install directory is `/Users/casper/Desktop/MuseScore/MuseScore4_Qt6.install`, then the result should look like this:
 
 <img width="1440" alt="Setting up the codesign step in Qt Creator" src="https://github.com/musescore/MuseScore/assets/48658420/434048ac-1b0d-4f1e-83bb-a6ac32c44eaa">
+
+---
+
+Previous | Current
+:---|:---:
+[[Compile on the command line]] | [Top of page](#)

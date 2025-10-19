@@ -5,7 +5,6 @@
 3. [Clone the repository]
     - [Working directory]
 4. [Set the remotes]
-5. [Next step]
 
 You must have Git installed on your computer (see [[Set up Developer Environment]]).
 
@@ -141,7 +140,8 @@ git remote -v
 
 *Hint:* You can create additional remotes later on with `git remote add [name] [url]`. This is useful if you ever need to fetch code from another person's fork.
 
-## Next step
-[Next step]: #Next-step
+---
 
-[[Install dependencies]]
+Previous | Current | Next
+:---|:---:|---:
+[[Install Qt and Qt Creator]] | [Top of page](#) | [[Install dependencies]]

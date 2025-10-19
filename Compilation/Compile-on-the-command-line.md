@@ -13,7 +13,6 @@
     - [The install step fails]
     - [MuseScore fails to run]
     - [Failures in general]
-5. [Next step]
 
 ## Prerequisites
 [Prerequisites]: #Prerequisites
@@ -232,7 +231,8 @@ In general, if the build fails then you should find clues in the terminal output
 
 *Tip: Advanced users can also take a look at MuseScore's CI scripts and try to use the same process on their machine, but be careful! The CI scripts are intended to run inside a virtual machine that gets wiped after every build. Some of the steps may not be safe to try on a local machine.*
 
-## Next step
-[Next step]: #Next-step
+---
 
-[[Compile in Qt Creator]]
+Previous | Current | Next
+:---|:---:|---:
+[[Install dependencies]] | [Top of page](#) | [[Compile in Qt Creator]]
