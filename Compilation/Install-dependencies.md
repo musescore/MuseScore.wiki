@@ -1,40 +1,54 @@
 ## Summary
 
-- __[Linux]__
-    - [Debian-based distros]
-    - [Fedora]
 - __[macOS]__
+- __[Linux]__
+    - [DEB]
+    - [RPM]
 - __[Windows]__
     1. [Dependencies archive]
     2. [MSVC build tools]
-        1. [Download Visual Studio Installer]
-        2. [Run Visual Studio Installer]
-- __[Next step]__
 
-You must have followed the required steps in [[Set up Developer Environment]], [[Install Qt and Qt Creator]] and [[Get MuseScore's source code]].
+You must have completed all required steps in [[Set up Developer Environment]], [[Install Qt and Qt Creator]] and [[Get MuseScore's source code]].
 
-At this point you could proceed straight to [[Compile on the command line]]. If the build fails (which it will) then you can use the error messages to determine which dependencies you need to install. Simply paste the error message into your preferred search engine and see what comes up.
+At this point, you _could_ proceed straight to [[Compile on the command line]]. The build would fail due to missing dependencies, but the error messages should tell you what you need to install. Simply paste the error into your preferred search engine and see what comes up. It'll work eventually, but it requires a lot of effort!
 
-However, to save you time, we have listed the dependencies below. You can also check our [CI build scripts] for ideas.
+To save time, we've listed the dependencies below. After installing them, if you still get errors compiling, our [CI build scripts] may provide clues about more dependencies, or steps that we forgot to mention elsewhere in this guide. (If so, feel free to add them yourself!)
 
-[CI build scripts]: https://github.com/musescore/MuseScore/blob/master/build/ci
+[CI build scripts]: https://github.com/musescore/MuseScore/blob/master/buildscripts/ci
+
+
+## macOS
+[macOS]: #macOS
+
+See [buildscripts/ci/macos/download_dependencies.sh] for more clues.
+
+[buildscripts/ci/macos/download_dependencies.sh]: https://github.com/musescore/MuseScore/blob/master/buildscripts/ci/macos/download_dependencies.sh
+
+```Bash
+# Homebrew
+brew install libsndfile pkg-config
+```
+
+> [!NOTE]
+> Xcode's command line tools are also required. These should have been installed automatically when you installed Homebrew.
+>
+> Xcode itself is not required. In fact, we recommend that you [[compile in Qt Creator]] instead.
 
 ## Linux
 [Linux]: #Linux
 
-See [buildscripts/ci/linux/setup.sh] for clues.
+See [buildscripts/ci/linux/setup.sh] for more clues.
 
 [buildscripts/ci/linux/setup.sh]: https://github.com/musescore/MuseScore/blob/master/buildscripts/ci/linux/setup.sh
 
-### Debian-based distros
-[Debian-based distros]: #Debian-based-distros
+### DEB
+[DEB]: #deb
 
-Includes Debian, Ubuntu, and all their [derivatives](https://en.wikipedia.org/wiki/List_of_Linux_distributions#Debian-based) that use the `apt` package manager and DEB packaging format.
-
-See [buildscripts/ci/linux/setup.sh] for the full list of dependencies required on minimal environments like Docker.
+Commands for Debian, Ubuntu, and other [Linux distros that use the DEB packaging format](https://en.wikipedia.org/wiki/List_of_Linux_distributions#Debian-based).
 
 ```Bash
-dependencies=(
+# MuseScore Studio
+deb_packages=(
     # Alphabetical order please!
     g++
     libasound2-dev
@@ -47,41 +61,50 @@ dependencies=(
     portaudio19-dev
 )
 
-sudo apt install "${dependencies[@]}"
-```
-On some Ubuntu flavours, you may need to add `libgl1-mesa-dev` and `libxkbcommon-dev` for `build.cmake` to work properly. Also, qtcreator requires libxcb-cursor0
+# build.cmake
+deb_packages+=(
+    libgl1-mesa-dev
+    libxkbcommon-dev
+)
 
-### Fedora
+# Qt Creator
+deb_packages+=(
+    libxcb-cursor0
+)
+
+sudo apt install "${deb_packages[@]}"
+```
+
+### RPM
+[RPM]: #rpm
+
+Commands for Fedora and other [Linux distros that use the RPM packaging format](https://en.wikipedia.org/wiki/List_of_Linux_distributions#RPM-based).
+
 ```Bash
-sudo dnf install g++ \
-    alsa-lib-devel \
-    libsndfile-devel \
-    freetype \
-    freetype-devel \
-    openssl-devel \
-    portmidi-devel \
-    pulseaudio-libs-devel \
-    portaudio-devel \
-    libxkbcommon-devel \
+rpm_packages=(
+    # Alphabetical order please!
+    alsa-lib-devel
+    freetype
+    freetype-devel
+    g++
+    libsndfile-devel
+    libxkbcommon-devel
     mesa-libGL-devel
+    openssl-devel
+    portaudio-devel
+    portmidi-devel
+    pulseaudio-libs-devel
+)
+
+# Use the command for your package manager:
+sudo dnf install "${rpm_packages[@]}"
+sudo yum install "${rpm_packages[@]}"
 ```
-
-## macOS
-[macOS]: #macOS
-
-See [buildscripts/ci/macos/setup.sh] for clues.
-
-[buildscripts/ci/macos/setup.sh]: https://github.com/musescore/MuseScore/blob/master/build/ci/macos/setup.sh
-
-```Bash
-brew install libsndfile pkg-config
-```
-(assuming you have [HomeBrew](https://brew.sh/#install) installed.)
 
 ## Windows
 [Windows]: #Windows
 
-See [buildscripts/ci/windows/setup.bat] for clues.
+See [buildscripts/ci/windows/setup.bat] for more clues.
 
 [buildscripts/ci/windows/setup.bat]: https://github.com/musescore/MuseScore/blob/master/buildscripts/ci/windows/setup.bat
 
@@ -90,24 +113,28 @@ See [buildscripts/ci/windows/setup.bat] for clues.
 
 We provide 7-zip archives containing the MSVC and MinGW versions of various libraries.
 
-Install 7-zip from the [website](https://www.7-zip.org/) or by using one of these commands:
+Install 7-zip from [its website](https://www.7-zip.org/) or via one of these commands:
 
 ```PowerShell
 choco install 7zip # requires sudo or Administrator prompt
 scoop install 7zip
 ```
 
-Download one of these files as appropriate for your machine:
+Now download the appropriate MuseScore dependencies for your machine:
 
 - [32-bit dependencies](https://s3.amazonaws.com/utils.musescore.org/musescore_dependencies_win32.7z)
 - [64-bit dependencies](https://s3.amazonaws.com/utils.musescore.org/dependencies.7z)
 
-Use 7-zip to extract the file into MuseScore's source code folder on your machine. You should end up with a new folder called "dependencies" inside the source code folder. Make sure the "dependencies" folder doesn't have another folder inside it called "dependencies"; it should only be one layer deep.
+Once downloaded, _(Windows 11 only: hold Shift and)_ right-click on the file in File Explorer. Choose **7-zip > Extract**.
 
-```PowerShell
-MuseScore\dependencies               # Good!
-MuseScore\dependencies\dependencies  # Bad!
-```
+Put the extracted `dependencies` folder directly inside MuseScore's source code folder on your machine.
+
+> [!IMPORTANT]
+> Make sure there's not another `dependencies` folder inside the first one; it should only be one layer deep.
+> ```PowerShell
+> MuseScore\dependencies               # Good!
+> MuseScore\dependencies\dependencies  # Bad!
+> ```
 
 ### MSVC build tools
 [MSVC build tools]: #MSVC-build-tools
@@ -116,37 +143,39 @@ Follow these steps if you selected MSVC as the [prebuilt component] when you ins
 
 [prebuilt component]: https://github.com/musescore/MuseScore/wiki/Install-Qt-and-Qt-Creator#choosing-the-prebuilt-component
 
+> [!NOTE]
+> MSVC's build tools are installed via a program called __Visual Studio Installer__, which (surprise, surprise!) is also used to install Microsoft's IDE, Visual Studio. However, _you **don't** need Visual Studio to compile MuseScore_. In fact, we recommend that you [[compile in Qt Creator]] instead.
+
 #### Download Visual Studio Installer
 [Download Visual Studio Installer]: #Download-Visual-Studio-Installer
 
-MSVC's build tools are installed via a program called __Visual Studio Installer__, which surprise, surprise, is also used to install Microsoft's IDE, Visual Studio. However, you don't actually need Visual Studio in order to compile MuseScore. In fact, we recommend using Qt Creator instead.
-
-To get the build tools without Visual Studio:
+To get the build tools _without_ Visual Studio:
 
 1. Visit https://visualstudio.microsoft.com/downloads/
-2. Scroll down to __All downloads__.
+2. Scroll to __All downloads__ near the bottom of the page.
 3. Expand __Tools for Visual Studio__.
-4. Locate __Build Tools for Visual Studio 2022__ and click the __Download__ button next to it.
+4. Download __Build Tools for Visual Studio 2022__.
 
-If you do want Visual Studio, you can use the link at the top of the [downloads page][Visual Studio Downloads] to get the free Community edition, but bear in mind that Visual Studio is a very large program (15GB+) so only download it if you actually plan to use it.
+If you _do_ want Visual Studio, you can use the link at the top of the [downloads page][Visual Studio Downloads] to get the free Community edition, but bear in mind that Visual Studio is a very large program (15GB+) so don't download it unless you're actually going to use it. It's not needed to compile MuseScore.
 
 [Visual Studio Downloads]: https://visualstudio.microsoft.com/downloads/
 
 #### Run Visual Studio Installer
 [Run Visual Studio Installer]: #Run-Visual-Studio-Installer
 
-When you run the installer (either for the first time, or later on to modify components) you will eventually get to the __Workloads__ tab.
+When you run the installer (either for the first time, or later to modify components) you'll eventually reach the __Workloads__ tab.
 
 Make sure the __Desktop development with C++__ option is selected. None of the other workloads are required for MuseScore.
 
 Switch to the __Individual components__ tab and make sure the following components are selected:
 
 - __Compilers, build tools, and runtimes__
-    - MSVC v[version] - VS [year] - C++ x64/86 build tools *(latest year and version, see note below)*
+    - MSVC v[version] - VS [year] - C++ x64/86 build tools *(**Important!** See below to get the right year)*
 - __SDKs, libraries, and frameworks__
-    - Windows 10 or 11 SDK *(latest version)*
+    - Windows 10 or 11 SDK *(pick the latest version available)*
 
-__Note:__ You must pick a VS [year] that is *the same as or newer than* the MSVC [year] of the [prebuilt component] that you installed with Qt. See [MSVC ABI-compatibility].
+> [!IMPORTANT]
+> You should pick the VS year that matches the MSVC year of the [prebuilt component] you installed with Qt. You can pick a _newer_ VS year, but you might see warnings about it in Qt Creator. You **cannot** pick an older VS year. See [MSVC ABI-compatibility].
 
 [MSVC ABI-compatibility]: https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017#restrictions
 
