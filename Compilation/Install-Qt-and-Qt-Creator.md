@@ -14,10 +14,12 @@
     - [Debian-based systems]
 - __[Errors and workarounds]__
     - [Qt not found]
+    - [Xcode not found on macOS]
     - [Small icons in Qt Creator on Linux]
 
 ## Install via the online installer (recommended)
 [Install via the online installer (recommended)]: #install-via-the-online-installer-recommended
+[online installer]: #install-via-the-online-installer-recommended
 
 __This method requires creating an account with Qt. Use the other method if this bothers you.__
 
@@ -40,6 +42,9 @@ Double-click on the installer executable in File Explorer. You might even be abl
 __macOS__
 
 Double-click the `.dmg` file to open it, then double-click the `.app` that's inside (no need to drag it to `/Applications`).
+
+> [!NOTE]
+> When the installer runs, it might warn about [Xcode not being found][Xcode not found on macOS]. You can ignore this message and click **OK**.
 
 __Linux__
 
@@ -174,17 +179,32 @@ Once this is all finished you can delete the online installer (`.exe`/`.dmg`/`.r
 
 ### Qt Maintenance Tool
 [Qt Maintenance Tool]: #qt-maintenance-tool
+[Maintenance Tool]: #qt-maintenance-tool
 
 In future, if you need to update or remove Qt or Qt Creator, or if you want to install different Qt components, this can be done using a program called "Maintenance Tool" that lives in the Qt installation folder. The default location of this tool is:
 
 - __Linux and macOS:__ `~/Qt/MaintenanceTool`
 - __Windows:__ `C:\Qt\MaintenanceTool.exe`
 
-The tool should show up in a search for "Maintenance Tool" on Linux or macOS. On Windows, you might want to put a shortcut in your Start menu. To do this, right-click on the file and choose "copy", then go to one of these folders, right-click and choose "Paste shortcut":
+> [!NOTE]
+> On macOS, the maintenance tool might warn you about [Xcode not being found][Xcode not found on macOS]. You can ignore this message and click **OK**.
 
-- Start menu for all users: `%ProgramData%\Microsoft\Windows\Start Menu\Programs`
-- Start menu just for you: `%APPDATA%\Microsoft\Windows\Start Menu\Programs`
-
+> [!TIP]
+> On Linux or macOS, if you search for "Maintenance Tool" it should appear.
+>
+> On Windows, it may not appear until you put a shortcut in your Start menu.
+>
+> <details><summary><strong>To create a shortcut in the Start menu</strong></summary>
+>
+> Open two separate File Explorer tabs/windows. Paste these paths into the address bar of each tab:
+>
+> - **Tab 1:** Folder of the executable (in this case `C:\Qt`)
+> - **Tab 2:** Start Menu folder (pick either):
+>     - All users: `%ProgramData%\Microsoft\Windows\Start Menu\Programs`
+>     - Just you: `%AppData%\Microsoft\Windows\Start Menu\Programs`
+>
+> In the first tab, right-click on the executable and choose **Copy**. In the second tab, right-click and choose **Paste shortcut**.
+> </details>
 
 ## Install via a package manager (not recommended)
 [Install via a package manager (not recommended)]: #install-via-a-package-manager-not-recommended
@@ -237,7 +257,7 @@ sudo apt install qml-module-qtquick-dialogs qml-module-qtquick-controls \
     qml-module-qtquick-layouts qml-module-qtquick-window2
 ```
 
-TODO: Cover also other distributions which uses different package manager systems. Also give the `info` command for each package manager so that users can see which version would be installed before actually installing it.
+_TODO: Cover also other distributions which uses different package manager systems. Also give the `info` command for each package manager so that users can see which version would be installed before actually installing it._
 
 ## Errors and workarounds
 [Errors and workarounds]: #errors-and-workarounds
@@ -249,6 +269,17 @@ If Qt is installed but you get "Qt not found" errors during the build then make 
 
 [`build.cmake`]: https://github.com/musescore/MuseScore/wiki/Compile-on-the-command-line#using-buildcmake-recommended
 [Locating Qt]: https://github.com/musescore/MuseScore/wiki/Compile-on-the-command-line#locating-qt
+
+### Xcode not found on macOS
+[Xcode not found on macOS]: #xcode-not-found-on-macos
+
+When you run Qt's [online installer] or [maintenance tool], a warning dialog might appear, saying something like:
+
+> ⚠️ The required 'Xcode' installation was not found!
+
+You can ignore this message and click **OK**. The full Xcode IDE is not required to use Qt or to compile MuseScore.
+
+Xcode's command line tools _are_ required, but these should have been installed automatically when you installed Homebrew. It seems the Qt installer has trouble detecting them when installed this way. Nevertheless, it still works to install Qt and compile MuseScore, so it's not clear why the warning is needed.
 
 ### Small icons in Qt Creator on Linux
 [Small icons in Qt Creator on Linux]: #small-icons-in-qt-creator-on-linux
