@@ -51,17 +51,21 @@ Instead, we'll ask it to create builds in a new subdirectory of the source folde
 
 To change the default build directory in Qt Creator:
 
-1. Go to __Edit > Preferences > Build & Run__.
+1. Go to __Preferences > Build & Run__.
 2. Open the __Default Build Properties__ tab.
 3. Go to the __Default build directory__ field. It will contain a value like:
     ```
     ../build-%{JS:Util.asciify("%{Kit:FileSystemName}-%{BuildConfig:Name}")}
     ```
-4. Edit the value as follows:
+4. Edit the value to be more like:
+    ```
+    builds/%{JS:Util.asciify("%{Kit:FileSystemName}-%{BuildConfig:Name}")}
+    ```
+    The exact changes are:
     1. Remove `../` from the beginning.
     2. Change `build-` to `builds/` (i.e. replace the first `-` with `s/`).
 
-This will create build directories like `builds/Desktop_Qt_6_9_0_MSVC2022_64bit-RelWithDebInfo/`, into which all compiled or CMake-generated files will be placed.
+This creates build directories like `builds/Desktop_Qt_6_9_0_MSVC2022_64bit-RelWithDebInfo/`, into which all compiled or CMake-generated files will be placed.
 
 > [!NOTE]
 > The `builds` folder is mentioned in MuseScore's [`.gitignore`], which is necessary to prevent the files in this folder being tracked by Git and searched by [ripgrep].
@@ -89,27 +93,28 @@ Instead, we'll ask it to install files into a new subdirectory of the build fold
 
 To change the default installation directory (i.e. `CMAKE_INSTALL_PREFIX`) in Qt Creator:
 
-1. Go to __Edit > Preferences > Kits__.
-2. Under the __Kits__ tab, select one of the kits you have installed.
-    - These usually appear under the "Auto-detected" heading with names like `Desktop Qt <version> <compiler>`. You may only have one.
+1. Go to __Preferences > Kits__.
+2. In the __Kits__ tab, select one of the available desktop kits.
+    - These usually appear under the "Auto-detected" heading. You may only have one.
+    - It will be named like `Desktop Qt <version> <compiler>` (or `Qt <version> for macOS`).
 3. At the bottom of the __Kits__ tab, locate __CMake Configuration__ and click __Change__.
     - This opens the __Edit CMake Configuration__ dialog for your chosen kit.
 4. In this dialog, add a new definition line below the others:
-    ```
+    ```Bash
     -DCMAKE_INSTALL_PREFIX:FILEPATH=%{buildDir}/install
     ```
-
-During configuration, Qt Creator will replace `%{buildDir}` with the actual path to the build folder. If you set the build folder as [recommended above](#Build-directory) then CMake-installed files will appear in `builds/Desktop_Qt_6_9_0_MSVC2022_64bit-RelWithDebInfo/install/`.
+    Now CMake will install files to a folder like `builds/Desktop_Qt_6_9_0_MSVC2022_64bit-RelWithDebInfo/install/`.
+5. Optionally add other definitions that you want to preserve even after a full reconfiguration:
+    ```Bash
+    -DMUSE_ENABLE_UNIT_TESTS:BOOL=OFF   # Linux: keep this ON (tests are broken on other platforms).
+    -DMUSE_MODULE_MUSESAMPLER:BOOL=OFF  # Debugging RelWithDebInfo builds isn't possible with this ON.
+    ```
+    Technically, variables defined here apply to all projects, not just MuseScore, but the `MUSE` prefix should prevent conflicts.
 
 > [!NOTE]
-> You'll need to repeat steps 2–4 for your other kits, if you have any, as well as for any future kits you install manually or via [Qt's Maintenance Tool].
+> You need to repeat steps 2–5 for your other kits, if you have any, as well as for any future kits you install manually or via [Qt's Maintenance Tool].
 
 [Qt's Maintenance Tool]: https://github.com/musescore/MuseScore/wiki/Install-Qt-and-Qt-Creator#Qt-Maintenance-Tool
-
-> [!TIP]
-> You can define more variables in the **Edit CMake Configuration** dialog, such as `-DMUSE_ENABLE_UNIT_TESTS:BOOL=OFF` to disable unit tests. See [below](#Build-settings) for ideas.
-> 
-> Variables defined in this dialog apply to all configurations of the project, even if you delete your build directory and start again. Technically, the variables will be defined for all CMake projects you build in Qt Creator, not just MuseScore, but the `MUSE` or `MUE` prefix should prevent conflicts.
 
 ## Open the project
 [Open the project]: #Open-the-project
