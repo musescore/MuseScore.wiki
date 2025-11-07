@@ -2,7 +2,7 @@ If you have found a bug or an issue, please let us know! On this page, you can f
 
 ## 1. Make sure that the issue has not yet been fixed already
 
-Unless you are using a _very_ recent development build, the issue might have been fixed already. It is worthwhile to try if the issue also occurs in the latest development version; please see the "Nightly builds" section in [[Downloading and running test builds]] for instructions to obtain the latest version.
+Unless you are using a very recent development build, the issue might have been fixed already. It is worthwhile to try if the issue also occurs in the latest development version; please see the "Nightly builds" section in [[Downloading and running test builds]] for instructions to obtain the latest version.
 
 ## 2. Check if the issue has been reported already
 
@@ -10,21 +10,17 @@ The issue might have been reported already by another user. Please go to https:/
 
 It might happen that you have done your best and didn't find anything so you created a new issue, but then somebody else says that your issue is still a duplicate. In that case, don't worry!
 
-If you see an issue that basically covers the same problem as you are experiencing, but you can add more information, please write a comment on the existing issue. 
+If you see an issue that covers the same problem as you are experiencing, but you can add more information, please write a comment on the existing issue. 
 
 ## 3. Report the issue
 
 To report the issue if necessary, go to https://github.com/musescore/MuseScore/issues/new/choose.  
 <img width="600" alt="Scherm­afbeelding 2022-10-16 om 00 02 51" src="https://user-images.githubusercontent.com/48658420/196009254-b93b493d-c537-4061-a455-b765d149f171.png">
 
-### 3.1. Choosing a template
-- Use the [**Development issue**](https://github.com/musescore/MuseScore/issues/new?assignees=&labels=&template=-mu4--development-issue.md&title=%5BMU4+Issue%5D) template if you are reporting a bug or annoyance, or to propose simple enhancements.
-- The [**Development task**](https://github.com/musescore/MuseScore/issues/new?assignees=&labels=&template=-mu4--development-task.md&title=%5BMU4+Task%5D) template should hardly ever be used by users; it is usually used by the development team for things that need to be done but are not related to an existing issue.
-- If you want to propose a big new feature or bigger changes, please open a [**Discussion**](https://github.com/musescore/MuseScore/discussions) instead.
-
-### 3.2 Tips for writing the issue
+### 3.1 Tips for writing the issue
+- Choose the correct template (bug report, feature request, etc.)
 - Don't forget to give the issue a title.
-- Please make the effort to fill in the whole template as far as applicable, but feel free to deviate from it when appropriate.
+- Please fill out all fields as good as you can
 - In case of a bug, please provide clear steps to reproduce it. If we can't reproduce it, we can't fix it.
 - If you have the possibility, please add screen shots and videos.
     - On macOS, a screenshot or recording can be made using the built-in tools. Press <kbd>Command</kbd><kbd>Shift</kbd><kbd>5</kbd> to activate it.
@@ -42,7 +38,17 @@ After you report an issue, team members may edit the title and/or description fo
 Team members spend a significant amount of time reading issues and comments in order to determine what information is actually pertinent to the task at hand, so it is absolutely necessary for us to highlight that information once we have found it, and hide the other information to save others the time of reading it. However, we understand that it can be difficult for contributors to know what is relevant before posting, so that fact that we edited a comment should not necessarily be interpreted as a sign that the original comment was unwelcome.
 </details>
 
+### 3.2 Attaching files
+
+In order to attach a MuseScore Studio file, you need to ZIP it first, or rename it so that it has `.zip` after the `.mscz`.
+
+Note that attachments sent via GitHub's "Reply via email" feature don't come through. Upload them directly to the issue webpage instead.
+
 ### 3.3 Diagnostic files
 <!-- watch out: the bug report issue form contains a link to this header -->
 
-TO DO
+In order to investigate an issue, we may need some diagnostic files. These include log files, crash dumps, and some of your UI settings. To export a ZIP file containing these files from MuseScore Studio, click **Help** > **Diagnostics** > **Save diagnostic files** (release builds) or **Diagnostics** > **Save diagnostic files** (development builds). 
+
+In case you cannot run MuseScore Studio, please look up the folder mentioned at https://github.com/musescore/MuseScore/wiki/Resources#user-app-data (under "User app data") and ZIP it manually.
+
+
