@@ -166,7 +166,7 @@ Platform | Recommended compiler | Name of prebuilt component in the tree view
 :---|:---|:---
 Linux | GNU Compiler Collection (gcc) | Desktop gcc 64-bit
 macOS | Clang | macOS
-Windows | Microsoft Visual C++ (MSVC) | MSVC 2019 64-bit
+Windows | Microsoft Visual C++ (MSVC) | MSVC 2019 64-bit, MSVC 2922 64-bit
 
 Other compilers (e.g. MinGW, WebAssembly) are not recommended for compiling MuseScore. They may work but we don't have CI builds for them, so compilation is liable to break from time to time. If it does break and you manage to fix it, feel free to send us your fix in a pull request.
 
