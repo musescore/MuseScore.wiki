@@ -18,7 +18,7 @@ This page is about how to translate the MuseScore desktop program. Please visit 
 
 Translation of the MuseScore desktop software happens at [Transifex](https://explore.transifex.com/musescore/musescore/). To first start translating:
 
-- Log in at [[https://app.transifex.com/signin/?next=/home/]], or register in case you don't have a Transifex account.
+- Log in at [[https://app.transifex.com/signin/]], or register at [[https://app.transifex.com/signup/open-source/]] in case you don't have a Transifex account.
 - Go to [[https://explore.transifex.com/musescore/musescore/]].
 - Click on the Join team button and select your language.
 - Once signed in, find your language and click on the Translate button besides it.
