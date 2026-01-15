@@ -6,10 +6,11 @@
     2. [Install folder]
 3. [Open the project]
     1. [Configure the project]
-    2. [View the source code]
+    2. [View the source tree]
 5. [Change project settings]
     1. [Build settings]
-    2. [Run settings]
+    2. [Deploy settings]
+    3. [Run settings]
 6. [Start debugging]
     1. [Compile]
     2. [Debug]
@@ -18,7 +19,20 @@
 
 Qt Creator is a cross-platform IDE (integrated development environment) that comes with Qt and is specifically designed for building Qt software.
 
-It's recommended that all developers use Qt Creator to compile MuseScore. The internal team uses Qt Creator, so you'll find it's better supported than other IDEs.
+It's recommended that all developers use Qt Creator to compile MuseScore. Our internal team uses Qt Creator, so you'll find it's better supported than other IDEs.
+
+> [!NOTE]
+> In this guide, we refer to Qt Creator's main vertical tabs (**🏠 Welcome**, **☰ Edit**, **🖋️ Design**, **🪲 Debug**, **🔧 Projects**) as _screens_. We refer to other vertical tabs (e.g. in **Preferences**) as _pages_. We reserve the word _tabs_ to refer to horizontal tabs anywhere in the UI.
+>
+> <details>
+> <summary><strong>Fun fact</strong></summary>
+>
+> In Qt Creator's official documentation, the main screens are (somewhat confusingly) referred to as _[modes]_, and (even worse) the **🖋️ Design** screen is often referred to as [Qt Widgets Designer] (or simply "Qt Designer", which was the name of a formerly separate program that was incoporated into Qt Creator as the **🖋️ Design** screen in Qt 4.7 way back in 2011!).
+>
+> </details>
+
+[modes]: https://doc.qt.io/qtcreator/creator-how-to-switch-between-modes.html
+[Qt Widgets Designer]: https://doc.qt.io/qt-6/qtdesigner-manual.html
 
 ## Prerequisites
 [Prerequisites]: #Prerequisites
@@ -35,23 +49,21 @@ If you're a new developer, you should learn how to [[compile on the command line
 ## Change default settings
 [Change default settings]: #Change-default-settings
 
-These changes are optional but **highly recommended** for a more convenient development experience with MuseScore and other software projects.
+These changes will affect all software projects you build in Qt Creator, not just MuseScore.
 
 ### Build folder
 [Build folder]: #Build-folder
 
 <details>
-<summary><strong>Justification</strong></summary>
+<summary><strong>Why change this?</strong></summary>
 
-By default, Qt Creator creates build folders outside the source folder, which isn't very tidy.
-
-Instead, we'll ask it to create builds in a new subdirectory of the source folder called `builds`.
+By default, Qt Creator creates build folders outside the source folder, which isn't very tidy. Instead, we'll ask it to create builds inside the source folder, under a new subdirectory called `builds`.
 
 </details>
 
 To change the default build directory in Qt Creator:
 
-1. Go to __Preferences > Build & Run__.
+1. Go to __Preferences > 🔨Build & Run__.
 2. Open the __Default Build Properties__ tab.
 3. Go to the __Default build directory__ field. It will contain a value like:
     ```
@@ -65,13 +77,10 @@ To change the default build directory in Qt Creator:
     1. Remove `../` from the beginning.
     2. Change `build-` to `builds/` (i.e. replace the first `-` with `s/`).
 
-This creates build directories like `builds/Desktop_Qt_6_9_0_MSVC2022_64bit-RelWithDebInfo/`, into which all compiled or CMake-generated files will be placed.
-
-> [!NOTE]
-> The `builds` folder is mentioned in MuseScore's [`.gitignore`], which is necessary to prevent the files in this folder being tracked by Git and searched by [ripgrep].
+This creates build directories like `builds/Qt_6_10_1_for_macOS-Debug/` to hold all compiled or CMake-generated files.
 
 > [!TIP]
-> If you compile other software projects in Qt Creator, consider adding `/builds` to that project's `.gitignore` file, or your personal ignore file at `.git/info/exclude`.
+> If you compile other projects in Qt Creator, consider adding `/builds` to their [`.gitignore`] or your personal ignore file at `.git/info/exclude`. This will stop the files inside being tracked by Git or searched by [ripgrep].
 
 [`.gitignore`]: https://github.com/musescore/MuseScore/blob/master/.gitignore
 [ripgrep]: https://github.com/musescore/MuseScore/wiki/Find-your-way-around-the-code#ripgrep
@@ -80,41 +89,48 @@ This creates build directories like `builds/Desktop_Qt_6_9_0_MSVC2022_64bit-RelW
 [Install folder]: #Install-folder
 
 <details>
-<summary><strong>Justification</strong></summary>
+<summary><strong>Why change this?</strong></summary>
 
-CMake [installs][`install()`] project files to [`CMAKE_INSTALL_PREFIX`], which defaults to `/usr/local` on Linux and macOS, or `C:/Program Files/${PROJECT_NAME}` on Windows. However, this requires root or Administrator privileges, which is unsafe for developmental code. Also, it can clobber other installations, cause conflicts, and leave orphaned files that are difficult to remove.
-
-Instead, we'll ask it to install files into a new subdirectory of the build folder called `install`, which avoids all of these problems. It also makes it possible to remove all traces of a build from your machine simply by deleting the build folder.
-
-</details>
+During deployment, CMake [installs][`install()`] project files to [`CMAKE_INSTALL_PREFIX`], which defaults to `/usr/local` on Linux and macOS, or `C:/Program Files/${PROJECT_NAME}` on Windows. However, installing to these locations requires running our CMake scripts with root or Administrator privileges, which isn't safe for developmental code. Also, the installed files will be owned by the root/Admin user, which makes them difficult to remove. Finally, installing all builds to the same central location can clobber other installations, cause conflicts, and leave behind orphaned files. We can avoid all of these problems by installing into the build folder, under a new subdirectory called `install`. This makes it easy for you to remove all traces of a build from your machine: simply delete the build folder.
 
 [`install()`]: https://cmake.org/cmake/help/latest/command/install.html
 [`CMAKE_INSTALL_PREFIX`]: https://cmake.org/cmake/help/latest/variable/CMAKE_INSTALL_PREFIX.html
 
-To change the default installation directory (i.e. `CMAKE_INSTALL_PREFIX`) in Qt Creator:
+</details>
+
+To change the default installation directory in Qt Creator:
 
 1. Go to __Preferences > Kits__.
 2. In the __Kits__ tab, select one of the available desktop kits.
     - These usually appear under the "Auto-detected" heading. You may only have one.
-    - It will be named like `Desktop Qt <version> <compiler>` (or `Qt <version> for macOS`).
+    - It will look like `🖥️ Desktop Qt <version> <compiler>` or `🖥️ Qt <version> for macOS`.
 3. At the bottom of the __Kits__ tab, locate __CMake Configuration__ and click __Change__.
     - This opens the __Edit CMake Configuration__ dialog for your chosen kit.
 4. In this dialog, add a new definition line below the others:
     ```Bash
     -DCMAKE_INSTALL_PREFIX:FILEPATH=%{buildDir}/install
     ```
-    Now CMake will install files to a folder like `builds/Desktop_Qt_6_9_0_MSVC2022_64bit-RelWithDebInfo/install/`.
-5. Optionally add other definitions that you want to preserve even after a full reconfiguration:
+    Before it passes this definition to CMake, Qt Creator automatically expands the `%{buildDir}` parameter into the actual build folder path, which makes CMake install to folders like `builds/Qt_6_10_1_for_macOS-Debug/install/`.
+5. Optionally add more lines for other CMake variables you want to define in this dialog:
     ```Bash
-    -DMUSE_ENABLE_UNIT_TESTS:BOOL=OFF   # Linux: keep this ON (tests are broken on other platforms).
+    -DMUSE_ENABLE_UNIT_TESTS:BOOL=OFF   # Linux & macOS: Keep this ON. Tests are only broken on Windows.
     -DMUSE_MODULE_MUSESAMPLER:BOOL=OFF  # Debugging RelWithDebInfo builds isn't possible with this ON.
     ```
-    Technically, variables defined here apply to all projects, not just MuseScore, but the `MUSE` prefix should prevent conflicts.
-
-> [!NOTE]
-> You need to repeat steps 2–5 for your other kits, if you have any, as well as for any future kits you install manually or via [Qt's Maintenance Tool].
+    Variables defined here are preserved even if you delete your build directory and start again. Technically, these variables are defined for all projects, not just MuseScore, but the `MUSE` prefix is there to prevent conflicts.
+5. Repeat steps 2–5 for your other kits, if you have any.
+    - If you install another kit in the future, either manually or via [Qt's Maintenance Tool], you'll need to repeat these steps for that kit as well.
 
 [Qt's Maintenance Tool]: https://github.com/musescore/MuseScore/wiki/Install-Qt-and-Qt-Creator#Qt-Maintenance-Tool
+
+> [!NOTE]
+> If you've already [configured a project][Configure the project] in Qt Creator, you should go to its **[Build Settings] > CMake > Initial Configuration** and filter for any variables that you just changed in the kit, such as `CMAKE_INSTALL_PREFIX`. If all the values are correct, click **Re-configure with Initial Parameters**. If some are incorrect, manually edit them to the correct value, then click **Re-configure with Initial Parameters**. Now check the **Current Configuration** subtab to make sure they are correct there, and parameters like `${buildDir}` have been expanded to the values you expect.
+>
+> <details>
+> <summary><strong>Alternative method</strong></summary>
+>
+> Under **Initial Configuration**, instead of manually editing the incorrect variables, select them and click **Unset**, then **Re-configure with Initial Parameters**. This may leave the variables missing or incorrect on the **Current Configuration** subtab, which is not what we want. If so, return to the **Initial Configuration** subtab and click **Batch edit**. Delete the contents of the resulting dialog, then click **Re-configure with Initial Parameters** again. Now the values should be correct on both subtabs.
+>
+> </details>
 
 ## Open the project
 [Open the project]: #Open-the-project
@@ -128,16 +144,20 @@ Open the [CMakeLists.txt] file in the root of MuseScore's code directory.
 ### Configure the project
 [Configure the project]: #Configure-the-project
 
-You'll be asked to choose a build kit. You have one build kit for each version and compiler of Qt you have installed.
+You'll be asked to choose a **build kit**, which means the [Qt prebuilt component] you installed earlier. It looks like:
 
-> Example kit: **Desktop Qt 6.9.0 MSVC2022 64bit**
+[Qt prebuilt component]: https://github.com/musescore/MuseScore/wiki/Install-Qt-and-Qt-Creator#choosing-the-prebuilt-component
 
-Pick any build kit and enable at least one configuration type for it.
+* **macOS:** `🖥️ Qt <version> for macOS`
+* **Windows & Linux:** `🖥️ Desktop Qt <version> <compiler>`
 
-> Example configuration type: **Release with Debug Information** (aka `RelWithDebInfo`). This is a good option for most developers!
+Select a kit and enable at least one **configuration type** for it, such as:
+
+* **Release with Debug Information** (aka `RelWithDebInfo`). _This is the best option for most developers!_
+* **Debug**. _This is the best option on very powerful machines, such as Apple Silicon Macs._
 
 <details>
-<summary><strong>Learn about configuration types</strong></summary>
+<summary><strong>About configuration types</strong></summary>
 
 The available [configuration types][`CMAKE_CONFIGURATION_TYPES`] (aka [build types][`CMAKE_BUILD_TYPE`]) are:
 
@@ -146,94 +166,113 @@ The available [configuration types][`CMAKE_CONFIGURATION_TYPES`] (aka [build typ
 
 Type | Description
 :---|:---
-`Debug` | <p>Special symbols are included in the compiled executable to enable advanced debugging techniques (e.g. to set breakpoints, pause the running application, step through code line-by-line, monitor the value of code variables, etc.). Most compiler optimizations are disabled, so the program may run slowly, but control flow in the machine code should correspond very closely to what you wrote in the C++ code.</p><p>In Qt Creator, QML debugging is enabled by default in `Debug` builds, which has implications for security, but should be safe for development purposes as long as you're behind a firewall. You can disable it manually if you prefer.</p><p>Failed `assert()` statements, including Muse's special `IF_ASSERT_FAILED()` macro, will deliberately crash `Debug` builds, thereby forcing you to fix the faulty logic that led to the failed assertion.</p>
-`Release` | <p>All debugging symbols are removed and most compiler optimizations are enabled, which creates a smaller executable that runs faster on end-users' machines. Control flow in the machine code may differ significantly from the C++ code (e.g. more functions may be inlined and more loops unwound), but the end result should be the same, albeit faster.</p><p>In Qt Creator, QML debugging is disabled by default in `Release` builds for better performance and security, but you can enable it manually if you prefer.</p><p>Normal `assert()` statements are ignored in `Release` builds, so there are no artificial crashes. Muse's special `IF_ASSERT_FAILED()` macro won't crash if the assertion fails, but it will print a warning on the console and execute the safety code enclosed in the subsequent `{}` brace block.</p><p>_Tip:_ If you're compiling in `Release` mode, you should think carefully before adding any new `assert()` or `IF_ASSERT_FAILED()` statements. They won't crash for you, but they might crash for other developers.</p>
-`RelWithDebInfo` | <p>A compromise between `Release` and `Debug`. Most `Release` optimizations are enabled, but most `Debug` symbols for C++ debugging are included. Assertions behave like in a `Release` build, so take care when adding new ones. By default, QML debugging is disabled so only C++ debugging is possible.</p><p>_Tip:_ Use this option on Windows if you can't get the program to launch in the `Profile` configuration.</p>
-`Profile` | <p>A special configuration that's unique to Qt Creator. It's like `RelWithDebInfo` except QML debugging is enabled by default.</p><p>_Tip:_ Use this option if you find that MuseScore runs slowly when compiled in the `Debug` configuration, which can occur even on fast machines due to the large size and complexity of the codebase.</p>
+`Debug` | <p>Special symbols are included in the compiled executable to enable advanced debugging techniques (e.g. to set breakpoints, pause the running application, step through code line-by-line, monitor the value of code variables, etc.).</p><p>Most compiler optimizations are disabled in `Debug` builds to ensure that control flow in the compiled machine code corresponds very closely to what you wrote in the C++ code. However, this makes the program run more slowly, and a complex app like MuseScore might become unresponsive except on very powerful machines.</p><p>`Debug` is the only configuration type for which the `NDEBUG` preprocessor macro is NOT defined. As a result, `Debug` builds behave differently to other build types when code is made conditional via `#ifdef NDEBUG`, `#ifndef NDEBUG`, `#if defined(NDEBUG)`, or similar. A key example of this is the `assert()` statement, and Muse's special `IF_ASSERT_FAILED()` macro, which _intentionally crash `Debug` builds if the assertion fails_. This is good for development purposes because it forces you to fix the faulty logic that led to the failed assertion.</p><p>In Qt Creator, QML debugging is enabled by default in `Debug` builds, which has security implications, but should be safe for development purposes as long as you're behind a firewall. You can disable QML debugging manually if you prefer. C++ debugging is not affected.</p>
+`Release` | <p>All debugging symbols are removed and most compiler optimizations are enabled, which creates a smaller executable that runs faster on end-users' machines. Control flow in the machine code may differ significantly from the C++ code (e.g. more functions may be inlined, and more loops unwound), but the end result should be the same, albeit faster.</p><p>The `NDEBUG` macro _is_ defined in `Release` builds, so there are no artificial crashes. Instead, failed `assert()` statements are simply ignored, and Muse's special `IF_ASSERT_FAILED()` macro just prints a warning on the console and executes the safety code enclosed in the subsequent `{}` brace block. Other kinds of crash are still possible, of course.</p><p>_Tip:_ If you're compiling in `Release` mode, think carefully before you add any new `assert()` or `IF_ASSERT_FAILED()` statements. They won't crash for you, but they might crash for other developers. Filter the app's console output for `ASSERT FAILED` messages to make sure you haven't missed any.</p><p>In Qt Creator, QML debugging is disabled by default in `Release` builds for better performance and security. You can enable it manually, but MuseScore might crash on launch when this option is enabled outside of a `Debug` build, so it's best avoided.</p>
+`RelWithDebInfo` | <p>A compromise between `Release` and `Debug`. Most `Release` optimizations are enabled, and most `Debug` symbols for C++ debugging are included. This facilitates most C++ debugging techniques without unduly sacrificing performance. However, the executable size may still be quite large due to the inclusion of those debug symbols.</p><p>The `NDEBUG` macro _is_ defined in `RelWithDebInfo` builds, so these builds behave more like `Release` than `Debug`, and the same warning about adding new assertions applies.</p><p>By default, QML debugging is disabled so only C++ debugging is possible. Again, you can enable QML debugging manually, but MuseScore may crash on launch because this is not a `Debug` build.</p><p>_Tip:_ Use `RelWithDebInfo` if you find that MuseScore runs slowly when compiled in the `Debug` configuration, which can occur even on fast machines due to the large size and complexity of the codebase.</p><p>_Note:_ Apps with built-in crash reporters are often compiled as `RelWithDebInfo` to provide meaningful stack traces.<p/>
+`Profile` | <p>A special configuration that's unique to Qt Creator. It's like `RelWithDebInfo` except QML debugging is enabled by default. Unfortunately, MuseScore doesn't appear to launch when this option is used, possibly because the security risks of QML debugging are considered too great outside of `Debug` builds.</p>
 `MinSizeRel` | A release build with further optimizations applied that may sacrifice some performance in return for a smaller executable size.
 
 Since you're a developer using an IDE, it only really makes sense for you to use **Debug**, **Profile**, or **RelWithDebInfo**. If in doubt, choose **RelWithDebInfo**.
 
 </details>
 
-Once you've made a selection, Qt Creator will perform the initial configuration via CMake. You can follow its progress in the **General Messages** tab at the bottom of the **Edit** screen. The initial CMake run takes about 30 seconds to complete. If it fails, make sure you have properly completed all [prerequisites].
+Once you've made a selection, Qt Creator will perform the initial configuration via CMake. You can follow its progress in the **General Messages** tab at the bottom of the **☰ Edit** screen. The initial CMake run takes about 30 seconds to complete.
 
 <details>
 <summary><strong>About the initial CMake run</strong></summary>
 
-The initial CMake run is necessary for Qt Creator to understand the project structure in terms of CMake [targets] (i.e. MuseScore's modules and third-party dependencies), and to show a list of available CMake variables on the [Build Settings] page. You can't do much in Qt Creator until this run is complete, but it doesn't take long.
+The initial CMake run is necessary for Qt Creator to understand the project structure in terms of CMake [targets] (i.e. MuseScore's modules and third-party dependencies), and to show a list of available CMake variables on the [Build Settings] page. You can't do much in Qt Creator until this run is complete. Once it's complete you can edit CMake variables on the [Build Settings] page, which requires running CMake again via the button on that page.
 
 [targets]: https://cmake.org/cmake/help/book/mastering-cmake/chapter/Key%20Concepts.html#targets
 
 </details>
 
-> [!TIP]
-> If the configuration fails, scroll up to find the very first error in the **General Messages** log. Ignore all subsequent errors because they may just be symptoms of the initial error. Fix the initial error, then redo the configuration and see if any other errors remain.
->
-> If you haven't edited any CMake files then a failure here probably means you need to install another dependency or change one of the CMake configuration variables. If you _have_ edited a CMake file, the failure is likely due to a problem in that file. Problems in other files (e.g. C++ files) will not cause an error at this stage.
+<details>
+<summary><strong>What to do if CMake fails on the initial or subsequent runs</strong></summary>
+
+If configuration fails, scroll up to find the very first error in the **General Messages** log. Ignore all subsequent errors because they may just be symptoms of the first error. Fix the first error, then redo the configuration and see if the other errors remain.
+
+If you've edited any CMake files then the failure was probably caused by a problem in those files. Problems in C++ files will not cause errors at this stage.
+
+If you haven't edited any CMake files then a failure here probably means you need to install another dependency or change one of the CMake configuration variables. Instructions change from time to time, so go back and make sure you've properly completed all [Prerequisites].
+
+If all else fails, make a note of any CMake variables and values that you have manually edited in [Build Settings] (if you had gotten that far in this guide) under the **Initial Configuration** or **Current Configuration** subtabs, then scroll to the top of the **Build Settings** page and copy the current configuration's build directory path. Use your file manager or Terminal to delete that build directory:
+
+```Bash
+# Example command to run in MuseScore's source directory:
+rm -rf builds/Qt_6_10_1_for_macOS-Debug  # Or whatever your build directory is called.
+```
+
+Now go to the **Initial Configuration** subtab in Qt Creator. If you had made edits there previously, redo those edits now. Either way, click **Re-configure with Initial Parameters**. Finally, switch to the **Current Configuration** subtab and redo any edits you had made there too (not that there should be any).
+
+If the **General Messages** log indicates that these attempts at configuration also failed, see [Development support].
+
+[Development support]: https://github.com/musescore/MuseScore/wiki/Contact#Development-support
+
+</details>
 
 > [!NOTE]
-> As soon as CMake has finished running, Qt Creator will begin analysing the C++ code to build its internal [Clang Code Model]. While this is happening, you'll see a progress bar in the bottom right of the screen counting the number of files it has analysed so far. This can take a _long time_ to complete, but it's done in the background so you can carry on using the program in the meantime, and even try to compile.
+> As soon as CMake has finished running, Qt Creator begins analysing the C++ code to build its internal [Clang Code Model]. While this is happening, you'll see a progress bar in the bottom right of the screen counting the number of files it has analysed so far. This can take a _long time_ to complete, but it's done in the background so you can carry on using the program in the meantime, and even try to compile. When it's finished analysing, it unlocks [essential IDE features] that you will need to use in order to make any serious contribution.
 
 [Clang Code Model]: https://doc.qt.io/qtcreator/creator-clang-codemodel.html
+[essential IDE features]: https://github.com/musescore/MuseScore/wiki/Find-your-way-around-the-code#qt-creator
 
-### View the source code
-[View the source code]: #View-the-source-code
+### View the source tree
+[View the source tree]: #View-the-source-tree
 
-The **☰ Edit** screen in Qt Creator contains the **Editor**: a large blank area that will show source code once you've selected a source file from the tree (view) on the left.
+On the **☰ Edit** screen in Qt Creator, go to the _tree of files and folders_ in the left sidebar.
 
-Above the tree is a dropdown ↕️ that contains options like:
+Immediately above the tree should be a dropdown ↕️ containing view options like:
 
 * **Projects** _(default)_
 * **Open Documents**
 * **Bookmarks**
 * **File System** _(recommended)_
-* **Class View**
 * ...
 
-The tree is confusing in the **Projects** view, so we recommend you choose the **File System** option instead. This will expose a second dropdown ↕️, which you should change to say **MuseScore** (i.e. the project name). Now you should see real files and folders in the tree.
+Switch to the **File System** view. This reveals a second dropdown ↕️, which you should change to say **MuseScore** (i.e. the project name). Now the tree should show all the files and folders in MuseScore's repository.
 
 <details>
-<summary><strong>About the other views</strong></summary>
+<summary><strong>What's wrong with the Projects view?</strong></summary>
 
-In the **Projects** view, the tree shows a folder called `MuseScore [master]`, and within it, some of the folders in MuseScore's repository, like `share`, `src`, and `vtest` (basically, any folder that contains a `CMakeLists.txt`). However, many files and folders are missing from this view, and many of the "folders" that *are* shown are not really folders, but [targets] defined in MuseScore's CMake files, or groupings like "Headers" and "Sources" that Qt Creator has decided to lump together.
+In the **Projects** view, the tree only shows folders that contain a `CMakeLists.txt`, such as `share`, `src`, and `vtest`. Within those folders, many files are also missing, and many of the "subfolders" aren't really folders, but [targets] defined in MuseScore's CMake files, or groupings like "Headers" and "Sources" that Qt Creator has decided to lump together. The tree is confusing in this view, so we recommend using the **File System** view instead as that matches what you see in Git and on GitHub.
 
 </details>
 
-> [!NOTE]
-> Most C++ and QML code files are in the `src` folder. For example [`src/app/main.cpp`][`main.cpp`] contains the `main()` function, which is the entry point into the program.
->
-> Subfolders within `src` are for each of MuseScore's modules, such as `engraving`, `inspector` (i.e. the Properties panel), and `importexport`.
-
-[`main.cpp`]: https://github.com/musescore/MuseScore/blob/master/src/app/main.cpp
+> [!TIP]
+> Select a file in the tree and its contents should appear in the _editor_ on the right. See [[Find your way around the code]].
 
 > [!WARNING]
-> Don't make any changes to the code yet. Wait until after you've successfully compiled and run the program, otherwise you won't know whether any errors are ours or yours.
+> Don't make any changes to the code yet! Wait until after you've successfully compiled and run the program, otherwise you won't know whether any errors are ours or yours.
 
 ## Change project settings
 [Change project settings]: #Change-project-settings
 
-Once the initial configuration is complete, switch to the **🔧 Projects** screen. (This is different to the **Projects** view mentioned above, which was on the **☰ Edit** screen.)
-
-In the **🔧 Projects** screen, on the left are options to **Manage Kits** and change the **Active Project**.
-
-Below those, the **Build & Run** section lists available build kits. Enabled kits look like this:
-
-> - 🖥️ __Desktop Qt [version] [compiler]__
->    - 🔨 Build
->    - ▶ Run
+After the initial configuration is complete, switch to the **🔧 Projects** screen. (This is different to the **Projects** _view_ mentioned above, which was on the **☰ Edit** screen.)
 
 ### Build settings
 [Build settings]: #Build-settings
 
-From the __Projects__ screen, click **Build** under your chosen kit. This takes you to the **Build Settings** page for that kit.
+On the **🔧 Projects** screen, select your kit in the left sidebar and go to:
 
-In the **CMake** section on the right, select the **Current Configuration** tab. You'll see a table of CMake variables listed as __Key__, __Value__ pairs. Here are some you might want to change:
+- **Qt Creator v18+:** The **Build Settings** tab.
+- **Older versions:** The **🔨 Build** page.
 
-Configuration&nbsp;variable | Recommended&nbsp;value
+Here you should see options to set the current project's:
+
+* CMake variables
+* Build steps
+* Environment variables
+
+If you followed our earlier recommendation to [change the default installation folder][Install folder] then you don't need to do anything here. For now, continue straight to [Deploy Settings]. You can return to this section later if you need to.
+
+<details>
+<summary><strong>CMake variables you might want to change</strong></summary>
+
+CMake&nbsp;variable | Recommended&nbsp;value
 :---|:---
 `CMAKE_INSTALL_PREFIX` | `%{buildDir}/install`. It should have this value already if you changed the default as [recommended earlier][Build folder].
-`MUSE_ENABLE_UNIT_TESTS` | `OFF` on Windows (and macOS?) because the tests are broken there anyway. `ON` on Linux so you can [[run unit tests locally\|Fix the CI checks#Building-the-unit-tests-locally]]. Set to `OFF` for a faster initial build, but if the tests fail (or fail to compile) on GitHub Actions, it's hard to debug them remotely.
+`MUSE_ENABLE_UNIT_TESTS` | `OFF` on Windows because the tests are broken there anyway. `ON` on Linux and macOS so you can [[run unit tests locally\|Fix the CI checks#Building-the-unit-tests-locally]]. Set to `OFF` for a faster initial build, but if the tests fail (or fail to compile) on GitHub Actions, it's hard to debug them remotely.
 `MUSE_MODULE_MUSESAMPLER` | `OFF` unless you need to test with MuseSounds specifically. If so, keep this `ON` and read the ⚠️ warning in the [Debug] section.
 `MUSE_COMPILE_USE_UNITY` | Keep this `ON` or the build will likely fail simply because nobody compiles with it `OFF`, so it rarely gets tested. <details><summary><strong>About unity builds</strong></summary>[Unity builds] are faster for the initial build but can be slower for subsequent, incremental builds. Also, IDEs sometimes struggle to understand the code layout of unity builds, although this may be due to configuration problems (i.e. user error). In Qt Creator, if you open a file and see a yellow warning _"This file is not part of any project"_, it may be because of this.</details>
 
@@ -241,45 +280,67 @@ Configuration&nbsp;variable | Recommended&nbsp;value
 
 If necessary, use the __Filter__ box above the table to find the variable you need, then double-click on its value to edit it.
 
-> [!TIP]
-> If you want changes to persist after a reconfiguration with initial parameters (or deleting your build folder), don't edit variables in the table. Instead, click the __Kit Configuration__ button above the table, locate the __CMake Configuration__ line and click __Change__. Write your definitions as [explained earlier][Build folder] for `CMAKE_INSTALL_PREFIX`.
+You can only use placeholders like `%{buildDir}` on the **Initial Configuration** subtab. If you hover over a value, a tooltip appears telling you what the parameter expands to. Or you can switch to the **Current Configuration** subtab to see the expanded value.
+
+</details>
+
+> [!WARNING]
+> Changes made under the **Initial Configuration** or **Current Configuration** subtabs will be lost the next time you delete your build directory. For this reason, it's best to define all CMake variables at the kit level where possible, as recommended for [`CMAKE_INSTALL_PREFIX`][Build folder]. Notice the **Kit Configuration** button above the subtabs that avoids having to go through **Preferences > Kits**.
+>
+> You should only edit CMake variables at the project configuration level if you have multiple projects/configurations that need to use different values for the same variable. Changes made on the **Current Configuration** subtab will be lost the next time you press **Re-configure with Initial Parameters**, so it's better to use the **Initial Configuration** subtab for this purpose.
+
+### Deploy settings
+[Deploy settings]: #Deploy-settings
+
+<details>
+<summary><strong>Why is deployment necessary?</strong></summary>
+
+By default, Qt Creator compiles the project but doesn't install it, so the resulting program lacks external resources. You'll notice the following problems if you try to run MuseScore in this state:
+
+- No templates in the **New Score** dialog's **Create from template** tab.
+- No braille in the **Braille** panel.
+- More crashes and failed assertions.
+
+To avoid these problems, it's necessary to install the program.
+
+</details>
+
+On the **🔧 Projects** screen, select your kit in the left sidebar and go to:
+
+- **Qt Creator v18+:** The **Deploy Settings** tab.
+- **Older versions:** The **▶ Run** page, **Deployment** section.
+
+Here:
+
+1. Click **Add Deploy Step**.
+2. Choose **CMake Install**.
+    - If you don't see **CMake Install**, choose **CMake Build** and make sure the **install** target is selected.
 
 ### Run settings
 [Run settings]: #Run-settings
 
-<details>
-<summary><strong>Justification</strong></summary>
+On the **🔧 Projects** screen, select your kit in the left sidebar and go to:
 
-By default, Qt Creator compiles the project but doesn't install it, so the resulting program lacks external resources. You'll notice the following problems in MuseScore if you try to run it in this state:
+- **Qt Creator v18+:** The **Run Settings** tab.
+- **Older versions:** The **▶ Run** page, **Run** section.
 
-- No templates in the "Create from template" tab of the New Score dialog.
-- No braille in the Braille panel.
-- Crashes and failed assertions.
+Here you should find a dropdown labelled **Active run configuration** (or just **Run configuration**). This dropdown contains the names of executable targets declared in the CMake files, such as `MuseScoreStudio` and (if the unit tests are enabled) `braille_tests`, `engraving_tests`, and `iex_musicxml_tests`, etc.
 
-To avoid these problems, it's necessary to install the program, and tell Qt Creator how to run the fully installed program rather than the bare executable it just compiled.
+> [!TIP]
+> Setting the dropdown to one of the tests will cause that test to run instead of MuseScore after you [start debugging]. This is useful if you've [[submitted a PR|Submit a pull request]] and you're trying to [[fix the CI checks]]. You can see the output of the test in the **Application Output** tab at the bottom of the **🪲 Debug** screen.
 
-</details>
+Naturally, the `MuseScoreStudio` configuration runs the app itself, but not the deployed version, hence it's necessary to:
 
-From the __Projects__ screen, click **Run** under your chosen kit. This takes you to the **Run Settings** page for that kit.
-
-In the **Deployment** section on the right:
-
-1. Click **Add Deploy Step**.
-2. Choose **CMake Install**.
-    - If you don't see **CMake Install**, choose **CMake Build** and then make sure the **install** target is selected.
-
-In the **Run** section:
-
-1. Find **Run configuration** and click **Add...**.
+1. Click **Add...** next to the run configuration dropdown.
 2. Choose **Custom Executable** and click **Create**.
-3. Click **Rename** and type "MuseScore Studio (installed)" as the new name.
-4. Click **OK** and enter the following information:
+3. Click **Rename**, enter `MuseScore Studio (installed)` as the new name, and click **OK**.
+4. Enter the following in the fields below:
     - __Executable:__
         - __Linux:__ `%{buildDir}/install/bin/mscore`
         - __macOS:__ `%{buildDir}/install/mscore.app/Contents/MacOS/mscore`
         - __Windows:__ `%{buildDir}/install/bin/MuseScore4.exe`
     - __Command line arguments:__
-        - Leave blank or add any [valid arguments](https://handbook.musescore.org/appendix/command-line-usage). We recommend using `-F` for development so you always see the program in it's initial state. Remove this option if you're working on Preferences and want to check that your changes are persistent.
+        - Leave blank or add any [valid arguments](https://handbook.musescore.org/appendix/command-line-usage). We recommend using `-F` for development so you always see the program in its initial state. Remove this option if you're working on Preferences and want to check that your changes are persistent.
     - __Working directory:__
         - `%{sourceDir}`
 
@@ -287,7 +348,7 @@ In the **Environment** section:
 
 1. Click the **Details** button to the right to see environment variables and their values.
 2. For the **Base Environment**, choose **Build Environment**.
-3. If MuseScore compiles but fails to run, try adding this in the empty box to the right of the variables:
+3. If MuseScore compiles successfully but fails to run afterwards, try adding this in the empty box to the right of the variables:
     ```Shell
     PATH=+${QTDIR}/bin
     ```
@@ -299,7 +360,7 @@ In the **Environment** section:
 ### Compile
 [Compile]: #Compile
 
-To compile the program, click the big green ▶️🪲 **Start debugging** button (large arrow with the small bug symbol) in the bottom left of the screen. While it's compiling, click the **Compile Output** tab at the bottom of the **☰ Edit** screen to follow the build's progress.
+To compile the program, click the **▶️🪲 Start debugging** button (large green arrow with the small bug symbol) in the bottom left of the screen. While it's compiling, on the **☰ Edit** screen, click the **Compile Output** tab at the bottom to follow the build's progress.
 
 <details>
 <summary><strong>About compilation times</strong></summary>
@@ -310,10 +371,25 @@ MuseScore's modular structure helps to speed up incremental builds by keeping th
 
 </details>
 
-> [!TIP]
-> If the build fails, scroll up to find the very first error in the **Compile Output** log. Ignore all subsequent errors because they may just be symptoms of the initial error. Fix the initial error, then try compiling again and see if other errors remain.
->
-> If you haven't edited any files then a failure here probably means you need to install another dependency or change one of the CMake configuration variables. If you _have_ edited files, the failure was probably caused by an issue in the C++ code, or (less likely) in one of the CMake files.
+<details>
+<summary><strong>What to do if the build fails</strong></summary>
+
+If the build fails, scroll up to find the very first error in the **Compile Output** log. Ignore all subsequent errors because they may just be symptoms of the first error. Fix the first error, then try compiling again and see if the other errors remain.
+
+If you've edited C++ or CMake files then the failure was probably caused by an error in those files. If you haven't edited any files then a failure here probably means you need to install another dependency or change a configuration variable. Instructions change from time to time, so go back and make sure you've properly completed all [Prerequisites].
+
+If all else fails, make a note of any CMake variables and values that you have manually edited in [Build Settings] under the **Initial Configuration** or **Current Configuration** subtabs, then scroll to the top of the **Build Settings** page and copy the current configuration's build directory path. Use your file manager or Terminal to delete that build directory:
+
+```Bash
+# Example command to run in MuseScore's source directory:
+rm -rf builds/Qt_6_10_1_for_macOS-Debug  # Or whatever your build directory is called.
+```
+
+Now go to the **Initial Configuration** subtab in Qt Creator. If you had made edits there previously, redo those edits now. Either way, click **Re-configure with Initial Parameters**. Finally, switch to the **Current Configuration** subtab and redo any edits you had made there too (not that there should be any).
+
+Try compiling again. If it still fails, see [Development support].
+
+</details>
 
 ### Debug
 [Debug]: #Debug
@@ -321,9 +397,7 @@ MuseScore's modular structure helps to speed up incremental builds by keeping th
 If the build finishes successfully then MuseScore will launch automatically, and you'll be taken to the **🪲 Debug** screen in Qt Creator.
 
 > [!TIP]
-> Now you've done a successful build, you can launch MuseScore more quickly in the future via Qt Creator's **Debug (menu) > Start Debugging > Start Debugging Without Deployment**. This runs the program immediately without checking if it should be recompiled.
->
-> Obviously, if you edit the code you'll need to recompile to see the effects of those changes. You can do this with the green ▶️🪲 **Start debugging** button.
+> Now you've done a successful build, you can launch MuseScore more quickly in the future via Qt Creator's **Debug (menu) > Start Debugging > Start Debugging Without Deployment**. This runs the program immediately without checking if it should be recompiled. Obviously, if you've edited the code you'll need to [compile] again to see the effects of those changes.
 
 > [!WARNING]
 > Debugging is **not possible** while the MuseSampler library is loaded in MuseScore, and you might have trouble getting MuseScore to quit cleanly.
@@ -396,7 +470,7 @@ Press **⏸️ Continue** to unpause the app. If the breakpoint is inside a `whi
 > You can't interact with the app while it's paused. On some systems, you might not even be able to see the app window until you unpause it.
 
 > [!TIP]
-> Sometimes it's unclear whether the app is paused, frozen, or properly crashed. The way to tell is via the **⏸️ Interrupt / Continue** button in Qt Creator. If the tooltip for this button says "Interrupt" then the app is running but potentially frozen. If the tooltip says "Continue", you need to press the button to find out whether it's paused or crashed. If it's crashed, you won't be able to unpause it, and it might exit as soon as you press the button, or you might have to **🟥 Stop** it, or even go to **Debug (menu) > Abort Debugging**.
+> Sometimes it's unclear whether the app is paused, frozen, or properly crashed. The way to tell is via the **⏸️ Interrupt / Continue** button in Qt Creator. If the tooltip for this button says "Interrupt" then the app is running but potentially frozen. If the tooltip says "Continue" then you need to actually press the button to find out what state the app is in. If the app was paused then it should now 'unstick' and continue, or it may hit another breakpoint (or the same breakpoint if it's inside a loop). If the app has crashed, you won't be able to unstick it even if you remove all the breakpoints. Instead, the app might terminate as soon as you press the **⏸️ Interrupt / Continue** button, or you might have to press **🟥 Stop** or even go to **Debug (menu) > Abort Debugging**.
 
 ## Common issues
 [Common issues]: #common-issues
