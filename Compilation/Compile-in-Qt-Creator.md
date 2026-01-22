@@ -19,7 +19,7 @@
 
 Qt Creator is a cross-platform IDE (integrated development environment) that comes with Qt and is specifically designed for building Qt software.
 
-It's recommended that all developers use Qt Creator to compile MuseScore. Our internal team uses Qt Creator, so you'll find it's better supported than other IDEs.
+We recommend that all developers use Qt Creator to compile MuseScore. Our internal team uses Qt Creator, so you'll find it's better supported than other IDEs.
 
 > [!NOTE]
 > In this guide, we refer to Qt Creator's main vertical tabs (**🏠 Welcome**, **☰ Edit**, **🖋️ Design**, **🪲 Debug**, **🔧 Projects**) as _screens_. We refer to other vertical tabs (e.g. in **Preferences**) as _pages_. We reserve the word _tabs_ to refer to horizontal tabs anywhere in the UI.
@@ -212,7 +212,7 @@ If the **General Messages** log indicates that these attempts at configuration a
 </details>
 
 > [!NOTE]
-> As soon as CMake has finished running, Qt Creator begins analysing the C++ code to build its internal [Clang Code Model]. While this is happening, you'll see a progress bar in the bottom right of the screen counting the number of files it has analysed so far. This can take a _long time_ to complete, but it's done in the background so you can carry on using the program in the meantime, and even try to compile. When it's finished analysing, it unlocks [essential IDE features] that you will need to use in order to make any serious contribution.
+> As soon as CMake has finished running, Qt Creator begins analysing the C++ code to build its internal [Clang Code Model]. While this is happening, you'll see a progress bar in the bottom right of the screen counting the number of files it has analysed so far. This can take a _long time_ to complete, but it's done in the background so you can carry on using the program in the meantime, and even try to compile. When it's finished analysing, it unlocks [essential IDE features] that you will need to make use of in order to make any serious contribution.
 
 [Clang Code Model]: https://doc.qt.io/qtcreator/creator-clang-codemodel.html
 [essential IDE features]: https://github.com/musescore/MuseScore/wiki/Find-your-way-around-the-code#qt-creator
@@ -230,7 +230,7 @@ Immediately above the tree should be a dropdown ↕️ containing view options l
 * **File System** _(recommended)_
 * ...
 
-Switch to the **File System** view. This reveals a second dropdown ↕️, which you should change to say **MuseScore** (i.e. the project name). Now the tree should show all the files and folders in MuseScore's repository.
+Switch to the **File System** view. This reveals a second dropdown ↕️, which you should change to say **MuseScore** (i.e. the project name). Now the tree should show all the files and folders in MuseScore's source directory.
 
 <details>
 <summary><strong>What's wrong with the Projects view?</strong></summary>
@@ -324,27 +324,65 @@ On the **🔧 Projects** screen, select your kit in the left sidebar and go to:
 - **Qt Creator v18+:** The **Run Settings** tab.
 - **Older versions:** The **▶ Run** page, **Run** section.
 
-Here you should find a dropdown labelled **Active run configuration** (or just **Run configuration**). This dropdown contains the names of executable targets declared in the CMake files, such as `MuseScoreStudio` and (if the unit tests are enabled) `braille_tests`, `engraving_tests`, and `iex_musicxml_tests`, etc.
+Here you should find a dropdown labelled **Active run configuration** (or just **Run configuration**). This dropdown contains the names of executable targets declared in our CMake files, such as the main `MuseScoreStudio` target. Each target gets its own run configuration in Qt Creator.
+
+> [!NOTE]
+> You might see 20+ targets in the dropdown with names like `braille_tests`, `engraving_tests`, and `iex_musicxml_tests`. These appear if the CMake variable `MUSE_ENABLE_UNIT_TESTS` set to `ON` in [Build settings]. Sadly, the tests only work on Linux and macOS, so Windows users should turn that option `OFF` to achieve a faster build.
 
 > [!TIP]
-> Setting the dropdown to one of the tests will cause that test to run instead of MuseScore after you [start debugging]. This is useful if you've [[submitted a PR|Submit a pull request]] and you're trying to [[fix the CI checks]]. You can see the output of the test in the **Application Output** tab at the bottom of the **🪲 Debug** screen.
+> If you're on Linux or macOS and there are tests in the dropdown, select one of them to make it the active run configuration. Now when you [start debugging], everything will compile as normal, but afterwards _that test will run instead of MuseScore_. This is useful if you've [[submitted a PR|Submit a pull request]] and you're trying to [[fix the CI checks]]. Running the failed test locally is _much_ faster than waiting for the entire project to recompile on GitHub Actions.
+>
+> When you run a test in Qt Creator, you can view its results on the **Application Output** tab at the bottom of the [**🪲 Debug** screen][Debug]. If the project was [configured][Configure the project] as `Debug` or `RelWithDebInfo` then you can even add breakpoints to pause the test during execution, inspect the live values of C++ variables, and step through the tested code line-by-line.
+>
+> <details><summary><strong>How to run all the tests in one go</strong></summary>
+>
+> You can save even more time if you run all the tests locally first, and fix any that fail _before_ you create a PR so the CI checks pass first time. To make this easier, you can create a new run configuration that executes all the tests at once via [CTest].
+>
+> [CTest]: https://cmake.org/cmake/help/book/mastering-cmake/chapter/Testing%20With%20CMake%20and%20CTest.html#how-does-cmake-facilitate-testing
+>
+> Next to the **run configuration** dropdown:
+>
+> 1. Click **Add...**, choose **Custom Executable**, then click **Create**.
+> 2. Click **Rename**, enter `CTest` as the new name, then click **OK**.
+> 3. Enter the following in the fields below:
+>     - __Executable:__
+>         - `%{CMake:Executable:Path}/ctest`
+>     - __Command line arguments:__
+>         - `-j ${CPUS} #` where `${CPUS}` is the number of logical processor cores on your machine (e.g. `-j 16 #`).
+>         - You can add other arguments (see [`ctest --help`] for ideas) but the final argument must be the hash symbol (`#`) to comment out (i.e. force the shell to ignore) extra arguments that Qt Creator appends internally, such as `-qmljsdebugger=...`, which won't work with CTest.
+>     - __Working directory:__
+>         - `%{buildDir}` because that's where the tests are compiled to.
+>
+> [`ctest --help`]: https://cmake.org/cmake/help/latest/manual/ctest.1.html#synopsis
+>
+> Futher down, under **Debugger settings**:
+>
+> * __C++ debugger:__ _Disabled_ otherwise CTest will crash. (Keep this _Enabled_ for individual test configurations.)
+> * __QML debugger:__ _Enabled_ or _Automatic_. (Ideally _Disabled_ but Qt Creator forces you to enable at least one debugger.)
+> * __Python debugger:__ _Disabled_ or _Automatic_. (Not _Enabled_ because `ctest` is an executable, not a Python script.)
+>
+> The `ctest` executable lacks debug symbols, so you can't use breakpoints or step through code line-by-line in this configuration, but you can still run it and view the results in the **Application Output** tab on the [**🪲 Debug** screen][Debug]. Once you've seen which tests fail, you can switch to their individual run configurations to debug them properly. Fixing one test might break others, so be sure to run the full CTest configuration again before you push any changes to GitHub.
+> 
+> </details>
 
-Naturally, the `MuseScoreStudio` configuration runs the app itself, but not the deployed version, hence it's necessary to:
+The `MuseScoreStudio` run configuration launches the app itself, but not in its [deployed state][Deploy settings], hence we must create a new run configuration to do that.
 
-1. Click **Add...** next to the run configuration dropdown.
-2. Choose **Custom Executable** and click **Create**.
-3. Click **Rename**, enter `MuseScore Studio (installed)` as the new name, and click **OK**.
-4. Enter the following in the fields below:
+Next to the **run configuration** dropdown:
+
+1. Click **Add...**, choose **Custom Executable**, then click **Create**.
+2. Click **Rename**, enter `MuseScore Studio (installed)` as the new name, then click **OK**.
+3. Enter the following in the fields below:
     - __Executable:__
         - __Linux:__ `%{buildDir}/install/bin/mscore`
         - __macOS:__ `%{buildDir}/install/mscore.app/Contents/MacOS/mscore`
         - __Windows:__ `%{buildDir}/install/bin/MuseScore4.exe`
     - __Command line arguments:__
-        - Leave blank or add any [valid arguments](https://handbook.musescore.org/appendix/command-line-usage). We recommend using `-F` for development so you always see the program in its initial state. Remove this option if you're working on Preferences and want to check that your changes are persistent.
+        - Leave blank or add any [valid arguments](https://handbook.musescore.org/appendix/command-line-usage).
+        - We recommend using `-F` for development so you always see the program in its initial state. Remove this option if you're working on Preferences and want to check that your changes are persistent.
     - __Working directory:__
-        - `%{sourceDir}`
+        - `%{sourceDir}` or any valid path.
 
-In the **Environment** section:
+Futher down, under **Environment**:
 
 1. Click the **Details** button to the right to see environment variables and their values.
 2. For the **Base Environment**, choose **Build Environment**.
@@ -394,7 +432,7 @@ Try compiling again. If it still fails, see [Development support].
 ### Debug
 [Debug]: #Debug
 
-If the build finishes successfully then MuseScore will launch automatically, and you'll be taken to the **🪲 Debug** screen in Qt Creator.
+If the build finishes successfully then MuseScore (or whichever executable you specified in [Run settings]) will automatically run. If it has a GUI, that should appear now, otherwise you'll be taken to the **🪲 Debug** screen in Qt Creator where you can follow command line output in the **Application Output** tab.
 
 > [!TIP]
 > Now you've done a successful build, you can launch MuseScore more quickly in the future via Qt Creator's **Debug (menu) > Start Debugging > Start Debugging Without Deployment**. This runs the program immediately without checking if it should be recompiled. Obviously, if you've edited the code you'll need to [compile] again to see the effects of those changes.
