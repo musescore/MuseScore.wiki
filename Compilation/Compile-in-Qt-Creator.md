@@ -327,16 +327,20 @@ On the **🔧 Projects** screen, select your kit in the left sidebar and go to:
 Here you should find a dropdown labelled **Active run configuration** (or just **Run configuration**). This dropdown contains the names of executable targets declared in our CMake files, such as the main `MuseScoreStudio` target. Each target gets its own run configuration in Qt Creator.
 
 > [!NOTE]
-> You might see 20+ targets in the dropdown with names like `braille_tests`, `engraving_tests`, and `iex_musicxml_tests`. These appear if the CMake variable `MUSE_ENABLE_UNIT_TESTS` set to `ON` in [Build settings]. Sadly, the tests only work on Linux and macOS, so Windows users should turn that option `OFF` to achieve a faster build.
+> You might see 20+ targets in the dropdown with names like `braille_tests`, `engraving_tests`, `iex_musicxml_tests`, etc. These appear if the CMake variable `MUSE_ENABLE_UNIT_TESTS` is set to `ON` in [Build settings]. Sadly, the tests only work on Linux and macOS, so Windows users should turn that option `OFF` for a faster build.
 
 > [!TIP]
-> If you're on Linux or macOS and there are tests in the dropdown, select one of them to make it the active run configuration. Now when you [start debugging], everything will compile as normal, but afterwards _that test will run instead of MuseScore_. This is useful if you've [[submitted a PR|Submit a pull request]] and you're trying to [[fix the CI checks]]. Running the failed test locally is _much_ faster than waiting for the entire project to recompile on GitHub Actions.
+> If you're on Linux or macOS, select one of the tests in the dropdown to make it the active run configuration. Now when you [start debugging], everything will compile as normal, but afterwards _that test will run instead of MuseScore_. This is useful if you've [[submitted a PR|Submit a pull request]] and you're trying to [[fix the CI checks]]. Running the failed test locally is _much_ faster than waiting for the entire project to recompile on GitHub Actions.
+>
+> <details><summary><strong>Debugging a test</strong></summary>
 >
 > When you run a test in Qt Creator, you can view its results on the **Application Output** tab at the bottom of the [**🪲 Debug** screen][Debug]. If the project was [configured][Configure the project] as `Debug` or `RelWithDebInfo` then you can even add breakpoints to pause the test during execution, inspect the live values of C++ variables, and step through the tested code line-by-line.
 >
-> <details><summary><strong>How to run all the tests in one go</strong></summary>
+> </details>
 >
-> You can save even more time if you run all the tests locally first, and fix any that fail _before_ you create a PR so the CI checks pass first time. To make this easier, you can create a new run configuration that executes all the tests at once via [CTest].
+> <details><summary><strong>Running all the tests in one go</strong></summary>
+>
+> It's best to run all the tests locally first, and fix any that fail _before_ you create a PR. This way the online CI checks should always pass first time. To make it easier, you can create a new run configuration that executes all the tests at once via [CTest].
 >
 > [CTest]: https://cmake.org/cmake/help/book/mastering-cmake/chapter/Testing%20With%20CMake%20and%20CTest.html#how-does-cmake-facilitate-testing
 >
@@ -349,7 +353,7 @@ Here you should find a dropdown labelled **Active run configuration** (or just *
 >         - `%{CMake:Executable:Path}/ctest`
 >     - __Command line arguments:__
 >         - `-j ${CPUS} #` where `${CPUS}` is the number of logical processor cores on your machine (e.g. `-j 16 #`).
->         - You can add other arguments (see [`ctest --help`] for ideas) but the final argument must be the hash symbol (`#`) to comment out (i.e. force the shell to ignore) extra arguments that Qt Creator appends internally, such as `-qmljsdebugger=...`, which won't work with CTest.
+>         - You can add other arguments here (see [`ctest --help`] for ideas) but the final argument must be the hash symbol (`#`) to comment out (i.e. force the shell to ignore) some extra arguments that Qt Creator appends internally, such as `-qmljsdebugger=...`, which won't work with CTest.
 >     - __Working directory:__
 >         - `%{buildDir}` because that's where the tests are compiled to.
 >
