@@ -137,7 +137,7 @@ Note: Qt 6.2.9 (or 6.2.11) is not available prebuilt from Qt directly, only the 
         2. __Qt 5 Compatibility Module__
         3. From __Additional Libraries__:
             1. __Qt Network Authorization__
-            2. __Qt State Machines__  (Note: no longer needed since mid-January 2026)
+            2. __Qt State Machines__  (Note: no longer needed since January 19, 2026, the merge of [#31800](../../pull/31800))
     - In the case of Qt 5:
         1. The main __prebuilt component__ for your compiler (see [Choosing the prebuilt component] below).
             - Make a note of the one you used so that you can install the matching compiler later on.
