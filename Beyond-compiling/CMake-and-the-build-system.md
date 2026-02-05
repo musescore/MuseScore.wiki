@@ -1,7 +1,7 @@
 ## Summary
 
 - [What is CMake?]
-- [Build tools supported by MuseScore]
+- [Supported build tools]
 - [Building a CMake project]
     - [Additional steps]
     - [Out-of-source builds]
@@ -20,22 +20,24 @@
 ## What is CMake?
 [What is CMake?]: #What-is-CMake
 
-CMake is a build system generator. It doesn't compile any code, and it doesn't even interact directly with the compiler. Instead, CMake's job is to write instructions for a native build tool (e.g. Make, Ninja, XCode, or Visual Studio), and then the build tool uses those instructions to run the compiler.
+CMake is a build system generator. It serves as abstraction layer.
 
-CMake serves as abstraction layer: we write one set of generic instructions for CMake, and then CMake translates those generic instructions into new instructions that are specific to whichever build tool happens to be available on your machine.
+1. We write generic instructions for CMake in the [CMake files].
+2. CMake translates them into specific instructions for whichever build tool is on your machine.
+3. The build tool uses those instructions to run the compiler.
 
-## Build tools supported by MuseScore
-[Build tools supported by MuseScore]: #Build-tools-supported-by-MuseScore
+## Supported build tools
+[Supported build tools]: #Supported-build-tools
 
-CMake can generate instructions for many build tools. These are the ones currently supported by MuseScore:
-
-- __Windows:__ Visual Studio, MinGW or Ninja.
-- __macOS:__ Xcode, Unix Makefiles or Ninja.
-- __Linux:__ Unix Makefiles or Ninja.
-
-You can type `cmake --help` to see the full list of [CMake build system generators][CMake Generators] available on your platform, but note that MuseScore only supports the ones listed above.
+CMake can generate instructions for [many build tools][CMake Generators]. Run `cmake --help` to see which are supported on your OS.
 
 [CMake Generators]: https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html
+
+However, these are the only ones that we support for building MuseScore Studio:
+
+- __Windows:__ Visual Studio or Ninja.
+- __macOS:__ Xcode or Ninja.
+- __Linux:__ Unix Makefiles (`make`) or Ninja.
 
 ## Building a CMake project
 [Building a CMake project]: #Building-a-CMake-project
