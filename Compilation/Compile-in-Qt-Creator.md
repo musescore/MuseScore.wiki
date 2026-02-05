@@ -22,14 +22,7 @@ Qt Creator is a cross-platform IDE (integrated development environment) that com
 We recommend that all developers use Qt Creator to compile MuseScore. Our internal team uses Qt Creator, so you'll find it's better supported than other IDEs.
 
 > [!NOTE]
-> In this guide, we refer to Qt Creator's main vertical tabs (**🏠 Welcome**, **☰ Edit**, **🖋️ Design**, **🪲 Debug**, **🔧 Projects**) as _screens_. We refer to other vertical tabs (e.g. in **Preferences**) as _pages_. We reserve the word _tabs_ to refer to horizontal tabs anywhere in the UI.
->
-> <details>
-> <summary><strong>Fun fact</strong></summary>
->
-> In Qt Creator's official documentation, the main screens are (somewhat confusingly) referred to as _[modes]_, and (even worse) the **🖋️ Design** screen is often referred to as [Qt Widgets Designer] (or simply "Qt Designer", which was the name of a formerly separate program that was incoporated into Qt Creator as the **🖋️ Design** screen in Qt 4.7 way back in 2011!).
->
-> </details>
+> In this guide, we refer to Qt Creator's [modes] as _screens_. These are **🏠 Welcome**, **☰ Edit**, **🖋️ Design**, **🪲 Debug**, and **🔧 Projects**. Qt's own documentation sometimes refers to the **🖋️ Design** screen as [Qt Widgets Designer], or simply "Qt Designer".
 
 [modes]: https://doc.qt.io/qtcreator/creator-how-to-switch-between-modes.html
 [Qt Widgets Designer]: https://doc.qt.io/qt-6/qtdesigner-manual.html
