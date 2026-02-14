@@ -12,7 +12,7 @@
 ## Introduction
 [Introduction]: #Introduction
 
-Use [GitHub search](https://github.com/search?q=repo:musescore/MuseScore+language:Python&type=code) or this Terminal command to list all Python scripts in MuseScore's repository:
+Use [GitHub search](https://github.com/search?q=repo:musescore/MuseScore+language:Python&type=code) or this terminal command to list all first-party Python scripts in MuseScore's repository:
 
 ```Bash
 git ls-files "*.py" ":^*thirdparty/*"
@@ -82,7 +82,7 @@ On Windows, we recommend that you enable [Python's UTF-8 mode](https://peps.pyth
 
 To enable Python's UTF-8 mode:
 
-1. Press the **Windows key 🪟** to open the **Start menu**.
+1. Press the **Windows key ⊞** to open the **Start menu**.
     1. Search for "edit environment".
     2. Select **Edit environment variables for your account**.
 2. The **Environment Variables** dialog should appear.
@@ -218,14 +218,15 @@ python -m pip install --user pipx
 py -3 -m pip install --user pipx
 ```
 
-If using `pip`, you may need to add `--break-system-packages`. That's acceptable in this case because the purpose of `pipx` is to avoid breaking system packages.
+> [!NOTE]
+> You may need to add `--break-system-packages`. That's acceptable here because the purpose of `pipx` is to avoid breaking system packages.
 
 ### Install PDM
 [Install PDM]: #Install-PDM
 
 By design, `pipx` only installs Python _programs_, not modules. To install modules, we recommend [PDM].
 
-Use `pipx` to install PDF safely inside its own isolated environment:
+Use `pipx` to install PDM safely inside its own isolated environment:
 
 ```Bash
 pipx install pdm
@@ -265,11 +266,11 @@ If you encounter another `ModuleNotFoundError` in the future, simply run `pdm in
 If that didn't work (e.g. because you added a new `import` statement in a Python script), use this command instead:
 
 ```Bash
-pdm add <module>  # replace '<module>' with the name of the missing module or PyPI package.
+pdm add <module>  # Replace '<module>' with the name of the missing module or PyPI package.
 ```
 
-This installs the module to your own virtual environment and also modifies the [`pyproject.toml`] and [`pdm.lock`] files in the repository. You should commit the changes to those files so that other developers can pick up the new module with `pdm install`.
+This installs the module to your own virtual environment and modifies the [`pyproject.toml`] and [`pdm.lock`] files in the repository. You should commit the changes to those files so that other developers can pick up the new module with `pdm install`.
 
 [`pdm.lock`]: https://github.com/musescore/MuseScore/blob/master/pdm.lock
 
-You may also need to add the [boilerplate code] to the top of the script file that gave the `ModuleNotFoundError` error, above all the `import` statements, to ensure the virtual environment gets loaded.
+You may also need to add [boilerplate code] to the top of the script file to ensure the virtual environment gets loaded.
