@@ -1,63 +1,82 @@
 ## Summary
 
-1. [Create a Projects folder]
+1. [Create your `src` folder]
 2. [Fork MuseScore's repository]
 3. [Clone the repository]
     - [Working directory]
 4. [Set the remotes]
 
-You must have Git installed on your computer (see [[Set up Developer Environment]]).
+You must have Git installed on your computer. See [[Set up Developer Environment]].
 
-## Create a Projects folder
-[Create a Projects folder]: #Create-a-Projects-folder
+## Create your `src` folder
+[Create your `src` folder]: #Create-your-src-folder
 
-Before you download any source code, it's a good idea to create a folder called `Projects`, `code` or `src` that you can use to store code projects on your machine.
+Create a folder called `src` to store source code projects on your machine.
 
-<details><summary><em>Tips for creating the Projects folder (click to show/hide)</em></summary><table><tr><td>
+<details><summary><em>Tips for creating the <code>src</code> folder</em></summary><table><tr><td>
 
-- For best performance, make sure the Projects folder is located on a modern filesystem that is native to your operating system.
-    - Native filesystems: NTFS on Windows, APFS on macOS, BTRFS or EXT4 on Linux.
-- Don't try to share the same Projects folder between different operating systems (e.g. Windows, macOS, Linux) as this can cause corruptions.
-    - Sharing between different versions of the same operating system should be OK providing a similar version of Git is used on each.
-- Avoid having spaces, special characters, or non-ASCII characters in any component of the Projects folder's file path.
-    - These characters make life difficult on the command line and may cause errors during compilation.
-- Make sure you have read and write permission to the Projects folder and its contents.
-    - Never use `sudo` or "Run as administrator" privileges when compiling code.
-- Don't put Git repositories in a location that is backed up or synced by other software (e.g. Dropbox, OneDrive, Syncthing, etc.).
-    - Instead, make commits regularly and push them to a remote repository (your fork) to create a backup.
+* We recommend calling it `src` to keep the name as short as possible.
+    * This helps when using the terminal. Also, it's essential on Windows due to the `MAX_PATH` limit (see below).
+* Avoid spaces, special characters, and non-ASCII characters in the names of all parent directories.
+    * These characters can cause problems during compilation or when running terminal commands.
+* Ensure you have read and write permission for the `src` folder and all its contents.
+    * Never use `sudo` or _"Run as administrator"_ to compile source code.
+* Locate it on a drive that's internal to your machine.
+    * Using an external or network drive reduces Git performance and slows down compilation.
+* Locate it on a modern filesystem that's native to your operating system.
+    * Native filesystems: NTFS on Windows, APFS on macOS, EXT4 or BTRFS on Linux.
+    * Using a non-native filesystem reduces Git performance and slows down compilation.
+* Don't share it between multiple operating systems (Windows, macOS, Linux, etc).
+    * Sharing between multiple operating systems reduces Git performance and can lead to corruptions.
+    * However, sharing with multiple versions of the _same OS_ (e.g. Windows 10 & 11, or Ubuntu & Fedora) _should_ be OK as long as a similar version of Git is used on each one.
+* Don't use a location that's backed-up or synced by other software (e.g. iCloud, OneDrive, Dropbox, Syncthing, etc).
+    * Instead, make commits regularly and push them to a remote repository (your fork) to create a backup.
 
 </td></tr></table></details>
 
-__Linux and macOS__
-
-You could create the Projects folder inside your Home directory:
-
-```Bash
-cd ~                # Change (go) to your home directory.
-mkdir src           # Create new directory for source projects.
-```
-
 __Windows__
 
-Create the Projects folder at the root of an NTFS-formatted drive, such as your `C:` drive:
+Create your `src` folder at the root of an NTFS-formatted drive, such as your `C:` drive:
 
 ```Bash
-# Change (go) to the C: drive's root directory:
+# Change to the C: drive's root directory:
 cd C:\              # PowerShell or CMD
 cd /c               # Git Bash
 
-# Create new directory for source projects:
+# Create a new directory for code projects:
 mkdir src
 ```
 
-Code projects often contain many layers of subdirectories, so it's best to keep them near the root of the drive to avoid encountering the 260 character [`MAX_PATH`] limit Windows places on the length of file paths.
+It **must** go near the root of the drive to avoid encountering the 260 character [`MAX_PATH`] limit Windows places on the length of file paths. (Code projects like MuseScore often contain files with long names and many layers of subdirectories, particularly inside the build folder.)
 
 [`MAX_PATH`]: https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation
+
+__Linux and macOS__
+
+Normally, it's best to create your `src` folder inside your Home directory:
+
+```Bash
+cd ~                # Change to your Home directory.
+pwd                 # Print its full path. (See below to check it's OK.)
+mkdir src           # If the path is OK, create a new directory for source projects.
+```
+
+However, paths with unusual characters can cause problems when you try to compile or run terminal commands.
+
+```
+/home/Francois-Pierre42     ✔️ OK
+/Users/Francois_Pierre42    ✔️ OK
+/@home/Francois+Pierre      ❔ Contains special characters ('@', '+') but probably still OK.
+/home/Francois Pierre       ❌ BAD: Contains space.
+/Users/FrançoisPierre       ❌ BAD: Contains non-ASCII character 'ç'.
+```
+
+If that affects you, move the `src` folder elsewhere and run `sudo chown -R "${USER}" src` to make yourself the owner. (Next time you set up a user account, try to use only ASCII letters, numbers, hyphen, and underscore in the Home path.)
 
 ## Fork MuseScore's repository
 [Fork MuseScore's repository]: #Fork-MuseScores-repository
 
-A 'fork' is a remote (online) copy of a repository. After a fork is made, it can be edited freely without affecting the original repository.
+A 'fork' is a remote (i.e. online) copy of a repository. It can be edited freely without affecting the original repository.
 
 _Tip:_ Only create a fork if you want to _edit_ the code. If you just want to compile then you can skip creating the fork and move straight to [Clone the repository].
 
@@ -72,18 +91,18 @@ Your fork exists at `https://github.com/USERNAME/MuseScore` where `USERNAME` is 
 ## Clone the repository
 [Clone the repository]: #Clone-the-repository
 
-A clone is a local (offline) copy of a repository. It's basically a folder on your computer that contains the code for you to edit and/or compile.
+A clone is a local (i.e. offline) copy of a repository. It's basically a folder on your computer that contains the code for you to edit and/or compile.
 
-If you [made a fork][Fork MuseScore's repository] then you should clone it here, otherwise clone the official repository. Make the clone inside your [Projects folder][Create a Projects folder].
+If you [made a fork][Fork MuseScore's repository] then you should clone it here, otherwise clone the official repository. Make the clone inside your [`src` folder][Create your `src` folder].
 
 ```Bash
-# Go to your source code Projects folder. For example:
+# Go to your src folder. For example:
 cd ~/src            # Linux and macOS
 cd C:\src           # Windows - PowerShell or CMD
 cd /c/src           # Windows - Git Bash
 
 # Clone your fork if you have one:
-git clone https://github.com/USERNAME/MuseScore  # replace USERNAME with your GitHub username
+git clone https://github.com/USERNAME/MuseScore  # Replace USERNAME with your GitHub username.
 
 # Otherwise clone the official repo:
 git clone https://github.com/musescore/MuseScore
