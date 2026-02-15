@@ -4,7 +4,7 @@
 2. [Supported architectures]
 2. [Install a package manager]
 3. [Install CMake and Git]
-4. [Set up advanced developer environment (optional)]
+4. [Advanced developer environment (optional)]
     1. [All platforms]
     2. [Advanced Linux environment]
     3. [Advanced macOS environment]
@@ -15,33 +15,38 @@
 
 __Linux and macOS__
 
-Use your terminal of choice. The built-in Terminal application is fine.
+Any shell in any terminal should work, but we suggest everyone uses Bash version 5+ simply for consistency.
+
+> [!TIP]
+> On macOS, use the default shell (Zsh) to [install a package manager], which you can then use to [install Bash v5][Advanced macOS environment].
 
 __Windows__
 
-Use PowerShell to start with. Later, after you've [installed Git][Install CMake and Git], consider [using Git Bash][Advanced Windows environment] instead of PowerShell.
+Use PowerShell in Windows Terminal. CMD (Command Prompt) might work but it uses a different syntax.
 
-CMD (Command Prompt) will usually work but some commands require a slightly different syntax.
+> [!TIP]
+> Once you've [installed Git][Install CMake and Git], consider [using Git Bash][Advanced Windows environment] instead of PowerShell.
 
-You probably don't want to use WSL (Windows Subsystem for Linux) or WSL2 since compiling in those environments would create Linux binaries rather than Windows executables.
+> [!NOTE]
+> You probably don't want to use WSL or WSL2 (Windows Subsystem for Linux). Compiling in those environments would create Linux binaries rather than Windows executables.
 
 ## Supported architectures
 [Supported architectures]: #Supported-architectures
 
-* macOS: Apple Silicon, Intel, Universal
-* Linux: x86_64 and arm64
-* Windows: x86_64
+* **Windows:** x86_64
+* **macOS:** Apple Silicon (arm64), Intel (x86_64), Universal
+* **Linux:** x86_64, arm64
 
-Other architectures may work as well, if you can obtain suitable binaries of all the dependencies, including Qt.
+Other architectures may work if you can obtain suitable binaries of all dependencies, including Qt.
 
 ## Install a package manager
 [Install a package manager]: #Install-a-package-manager
 
-Having a package manager enables you to install software quickly via the command line.
+A package manager enables you to install software quickly via the command line.
 
 __Linux__
 
-Congratulations, you already have a package manager! Use the following command to find out what it is called:
+Congratulations, you already have a package manager! Use the following command to find out what it's called:
 
 ```Bash
 which apt yum dnf pacman emerge zypper | xargs -n1 basename
@@ -64,32 +69,45 @@ Please install __one__ of these package managers:
 [Chocolatey]: https://chocolatey.org/install#individual
 [Scoop]: https://scoop.sh/#installs-in-seconds
 
-- [Chocolatey] (`choco`) - __recommended for most users__
-- [Scoop] (`scoop`) - recommended for users who lack administrator privileges (but you'll need an admin to install it for you)
+- [Chocolatey] (`choco`) - __recommended for most developers__
+- [Scoop] (`scoop`) - use this if you lack administrator privileges (but you'll need an admin to install it for you)
 
 [gsudo]: https://github.com/gerardog/gsudo#installation
 
-If you picked Chocolatey, it is recommended that you install [gsudo] (`sudo`) to enable the `choco` command to be used from within non-Admin prompts:
+If you picked Chocolatey, it's recommended that you [enable Sudo for Windows][Sudo for Windows] so that you can use `choco` within non-Administrator prompts:
+
+[Sudo for Windows]: https://learn.microsoft.com/en-us/windows/advanced-settings/sudo/
+
+```PowerShell
+choco install [program]        # Error: Permission denied!
+sudo choco install [program]   # Spawns UAC dialog to request permission.
+```
+
+<details><summary><strong>Alternative to sudo: gsudo</strong></summary>
+
+The third-party utility [gsudo] does the same thing as [Sudo for Windows] and offers more advanced features besides.
 
 ```PowerShell
 # Once from an Administrator prompt:
 choco install gsudo
 
 # In future, from non-Admin prompts:
-sudo choco install [program]  # Spawns UAC dialog to request permission
+gsudo choco install [program]  # Spawns UAC dialog to request permission.
 ```
 
-Scoop can be used from non-Admin prompts by default, but you might want to install gsudo anyway for use with other commands that require administrator privileges.
+</details>
 
-```PowerShell
-scoop install gsudo
-```
-(Note that recent versions Windows 11 include sudo as a standard feature.)
+If you picked Scoop, you can use it in non-Administrator prompts by default, but you might want to enable sudo or install gsudo anyway for use with other commands that require administrator privileges.
 
 ## Install CMake and Git
 [Install CMake and Git]: #Install-CMake-and-Git
 
-Use the command(s) corresponding to your package manager.
+Use the commands for your package manager.
+
+> [!TIP]
+> You can skip installing CMake if you plan to use the version bundled with Qt in `Qt/Tools/CMake`. If so, add its binary directory to `PATH` after you [[Install Qt|Install Qt and Qt Creator]] (this is done for you if you [[compile in Qt Creator]]). Either way, you still need to install Git.
+
+[Install Qt]: https://github.com/musescore/MuseScore/wiki/Install-Qt-and-Qt-Creator
 
 __macOS__
 
@@ -105,7 +123,7 @@ __Windows__
 choco install cmake --installargs ADD_CMAKE_TO_PATH=System
 choco install git
 
-# others
+# Others
 scoop install cmake git
 ```
 
@@ -135,44 +153,44 @@ sudo apt install python3-pip
 sudo dnf install python3-pip
 
 # Install latest CMake from pip
-pip3 install wheel setuptools # need these first to install binary packages like CMake
+pip3 install wheel setuptools  # Need these first to install binary packages like CMake.
 pip3 install cmake
 ```
 
-The [CMake PyPI package] (the one installed via `pip`) is an official method of installing CMake as documented on the [CMake downloads page]. However, distribution maintainers may be forced to use their distribution's CMake when building a MuseScore package, so the existence of the PyPI CMake is not a valid reason to update our minimum required version prematurely (but there may be other reasons for doing so that are valid).
+The [CMake PyPI package] (the one installed via `pip`) is an official method of installing CMake as documented on the [CMake downloads page]. However, distribution maintainers may be forced to use their distribution's CMake when building a MuseScore package, so the existence of the PyPI CMake is not a valid reason to update our minimum required version prematurely (but there may be other reasons for doing so that _are_ valid).
 
 [CMake PyPI package]: https://pypi.org/project/cmake/
 [CMake downloads page]: https://cmake.org/download/
 
-## Set up advanced developer environment (optional)
-[Set up advanced developer environment (optional)]: #Set-up-advanced-developer-environment-optional
+## Advanced developer environment (optional)
+[Advanced developer environment (optional)]: #Advanced-developer-environment-optional
 
 This section is **not required** to compile and run MuseScore. However, it may be required to run certain scripts in the repository that are supplementary to the build, such as scripts to generate assets, templates, translations, or other resources. It will also give you a **_much_ nicer experience** on the command line!
 
 ### All platforms
 [All platforms]: #All-platforms
 
-Some programming languages have dedicated package managers that can be used to install libraries, modules, or programs written in that language.
+Some programming languages have dedicated package managers that can be used to install software written in that language, such as libraries, modules, or applications, or command line utilities.
 
 Programming language | Package manager
 :---:|:---:
-Python | `pip` or `pip3`
-Node | `npm`
+Python ([CPython](https://www.python.org/)) | `pip` or `pip3`
+JavaScript ([Node](https://nodejs.org/en) / [Bun](https://bun.sh/)) | `npm` / `bun`
 
-Sometimes the same libraries, modules, or programs will also be available via your regular package manager (`apt`, `choco`, `brew`, etc.).
-
-When installing software written in one of the above languages, you should always prefer to install it from the language-specific package manager rather than a generic package manager. Language-specific packages tend to be better supported and have a more recent version of the thing you are trying to install.
+The same software might also be available via your regular package manager (`apt`, `choco`, `brew`, etc.), but it's often outdated or less well supported. Therefore, whenever there's a choice, you should always prefer to install software from a language-specific package manager rather than a generic package manager.
 
 For example, when installing the [Python Requests](https://pypi.org/project/requests/) module:
 
 ```Bash
 # Don't do this:
-sudo apt install python3-requests  # installs outdated version of Requests
+sudo apt install python3-requests  # Installs outdated version of Requests.
 
 # Do this instead:
-sudo apt install python3-pip       # install pip
-pip3 install requests              # install latest version of Requests (notice no 'sudo')
+sudo apt install python3-pip       # Install pip.
+pip3 install requests              # Install latest version of Requests (notice no 'sudo').
 ```
+
+Better still, use a tool like pipx or PDM to install modules into an [isolated virtual environment](https://github.com/musescore/MuseScore/wiki/Running-Python-scripts#install-modules-with-pdm) away from other software.
 
 ### Advanced Linux environment
 [Advanced Linux environment]: #Advanced-Linux-environment
@@ -196,12 +214,12 @@ chsh -s "$(which bash)"               # Optional: use it as your default login s
 brew install bash-completion@2        # Optional: Install Bash tab completions for common commands (e.g. Git)
 ```
 
-For tab completion to work you must also add the following to `~/.bash_profile`:
+For tab completion to work, you must add the following to `~/.bash_profile`:
 
 ```Bash
-if [[ -r "/usr/local/etc/profile.d/bash_completion.sh" ]]; then
-    source "/usr/local/etc/profile.d/bash_completion.sh"
-fi
+eval "$(/usr/local/bin/brew shellenv)"                        # Intel-based Macs only
+eval "$(/opt/homebrew/bin/brew shellenv)"                     # Apple Silicon Macs only
+source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"  # All Macs
 ```
 
 When writing shell scripts for macOS, it's a good idea to check the Bash version before doing anything else.
@@ -214,18 +232,16 @@ When writing shell scripts for macOS, it's a good idea to check the Bash version
 # Commands from this point onwards can safely use modern Bash syntax
 ```
 
-As well as an outdated Bash, macOS uses the BSD variants of the standard Unix tools (`ls`, `find`, `grep`, `sed`, etc.) rather than the more popular GNU variants used by Linux and most Unix-like environments on Windows (including Git Bash). Syntax and features vary slightly between the BSD and GNU variants, so bear this in mind if you need to write shell scripts that are portable across platforms.
-
-It is possible to install the GNU variants of Unix tools on macOS, but it's probably best to avoid doing this otherwise you'll end up writing shell scripts that won't work properly without them.
+When it comes to standard Unix utilities like `ls`, `find`, `grep`, `sed`, etc., macOS provides the BSD variants of these utilities rather than the more popular GNU variants found in Linux and in Git Bash on Windows. Syntax and features vary slightly between the BSD and GNU variants, so bear this in mind if you need to write shell scripts that are portable across platforms. It's possible to install the GNU variants on macOS, but it's probably best to avoid this otherwise you'll end up writing shell scripts that won't work properly without them.
 
 ### Advanced Windows environment
 [Advanced Windows environment]: #Advanced-Windows-environment
 
-Now that you have [installed Git][Install CMake and Git], you also have access to [Git Bash]. This is a full Bash shell plus a core set of familiar Unix tools (`ls`, `find`, `grep`, `sed`, etc.) compiled to work natively on Windows. Unless stated otherwise, Git Bash can be used instead of PowerShell and CMD for all subsequent commands in this guide.
+Now that you've [installed Git][Install CMake and Git], you also have access to [Git Bash]. This is a full Bash shell plus a standard Unix utilities like `ls`, `find`, `grep`, `sed`, etc., all compiled to work natively on Windows. Unless stated otherwise, Git Bash can be used instead of PowerShell and CMD for all subsequent commands in this guide.
 
 [Git Bash]: https://gitforwindows.org/#bash
 
-You can access Git Bash via the Start Menu and it will launch inside [MinTTY], but we recommend using it inside [Windows Terminal] instead. Windows Terminal is installed by default in Windows 11. Windows 10 users can install for free it from the Microsoft Store.
+You can access Git Bash via the Start Menu and it will launch inside [MinTTY]. However, we recommend using it inside [Windows Terminal] instead. Windows Terminal is installed by default in Windows 11. Windows 10 users can install it for free from the Microsoft Store.
 
 [MinTTY]: https://github.com/mintty/mintty
 [Windows Terminal]: https://github.com/Microsoft/Terminal#installing-and-running-windows-terminal
@@ -311,7 +327,8 @@ function man()
 )
 ```
 
-*Hint:* Use the `cygpath` command to convert between Windows-style (`C:\`) and Unix-style (`/c/`) file paths when you need to. Normally Git Bash does this automatically so you don't need to think about it, but sometimes you have to do it yourself, for example when using environment variables like `${LOCALAPPDATA}` that were set by Windows.
+> [!TIP]
+> Use the `cygpath` command to convert file paths between Windows-style (`C:\`) and Unix-style (`/c/`) when you need to. Normally Git Bash does this automatically so you don't need to think about it, but sometimes you have to do it yourself, for example when using environment variables like `${LocalAppData}` that were set by Windows.
 
 ---
 
