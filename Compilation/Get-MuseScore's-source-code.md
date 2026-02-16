@@ -5,6 +5,7 @@
 3. [Clone the repository]
     - [Working directory]
 4. [Set the remotes]
+5. [Create multiple worktrees (optional)]
 
 You must have Git installed on your computer. See [[Set up Developer Environment]].
 
@@ -176,6 +177,117 @@ git remote -v
 ```
 > [!TIP]
 > You can add more with `git remote add [name] [url]`. This can be useful to fetch code from another user's fork.
+
+
+## Create multiple worktrees (optional)
+[Create multiple worktrees (optional)]: #Create-multiple-worktrees-optional
+
+> [!TIP]
+> If you're new or you're only an occassional contributor, skip this section and go straight to [[Install dependencies]]. You can come back here and complete this section at any time.
+
+[Git worktree]: https://git-scm.com/docs/git-worktree
+[Git cherry-pick]: https://git-scm.com/docs/git-cherry-pick
+
+[Git worktree] provides an efficient way to have multiple copies of the code on your machine. You should consider using this feature if any of the following are true:
+
+* You have multiple PRs open at the same time.
+* You're reviewing or rebasing someone else's PR.
+* You're porting PRs (or [cherry-picking commits][Git cherry-pick]) between branches.
+* You need to inspect code on an older branch (e.g. `3.x`).
+
+By performing these actions on a secondary worktree, you can avoid modifying files on your main worktree, thereby avoiding the need to recompile lots of files unnecessarily.
+
+If you want to proceed, instead of storing the code directly in the 'MuseScore' folder, we'll now store it in subfolders:
+
+```Bash
+# OLD STRUCTURE:
+src/                # Your src folder.
+└── MuseScore*      # LOCAL REPO: Used for everything!
+
+# NEW STRUCTURE:
+src/                # Your src folder.
+└── MuseScore/      # Ordinary folder called 'MuseScore'.
+    ├── master*     # LOCAL REPO: Main worktree for editing & compiling C++ and CMake files.
+    ├── release?    # Worktree for porting PRs to the current release branch.
+    ├── rebase      # Worktree for rebasing PRs. (Once rebased, check them out on the main worktree to compile.)
+    ├── scripts     # Worktree for editing non-C++ and non-CMake files.
+    └── old?        # Worktree for inspecting old branches (e.g. 3.x).
+
+# KEY:
+* # You would compile this worktree.
+? # You might compile this worktree if the need arises.
+  # Other worktrees would not be compiled.
+```
+
+You don't have to create all of these worktrees. At a minimum, all you need is `master` and one other worktree.
+
+If you have yet to [clone the repository], the steps would now be:
+
+```Bash
+# Change to your src folder. For example:
+cd ~/src            # Linux and macOS
+cd C:\src           # Windows - PowerShell or CMD
+cd /c/src           # Windows - Git Bash
+
+# Clone your fork to 'MuseScore/master' instead of the usual 'MuseScore':
+mkdir MuseScore
+cd MuseScore
+git clone https://github.com/USERNAME/MuseScore master  # Replace USERNAME with your GitHub username.
+cd master
+```
+
+If you already cloned at the normal location, you can adjust your existing setup like this:
+
+```Bash
+cd ..                            # Go outside the 'MuseScore' folder.
+mv MuseScore master              # Rename the 'MuseScore' folder to 'master'.
+mkdir MuseScore                  # Create an empty folder called 'MuseScore'.
+mv master MuseScore              # Move the 'master' folder inside the 'MuseScore' folder.
+cd MuseScore/master              # Change to the 'master' folder.
+```
+
+Either way, now you can go ahead and create the worktrees:
+
+```Bash
+git switch master                # Default branch for worktrees that don't specify an alternative.
+
+git worktree add ../release 4.7  # Create 'release' worktree based on '4.7' branch.
+git worktree add ../rebase       # Create 'rebase' worktree based on default branch (master).
+git worktree add ../scripts
+git worktree add ../old 3.x
+```
+
+To show how you would use the worktrees, let's say:
+
+* Your main worktree (`master`) points to the `master` branch, and you've successfully compiled it.
+* You have a stale PR that's 2 commits ahead and 50 commits behind the `master` branch.
+* You want to rebase the PR so it's 2 commits ahead and zero commits behind `master`.
+* Optionally, you may also want to compile the PR and test it.
+
+If you perform the rebase on the main worktree, you'll have to recompile 52 commit's worth of files. But if you perform the rebase on a different worktree, at worst you'll only have to recompile 2 commit's worth of files!
+
+You would proceed as follows:
+
+```Bash
+cd ../rebase                     # 1. Go to the 'rebase' worktree.
+git switch your-pr-branch        # 2. Checkout the stale PR branch.
+git rebase master                # 3. Rebase it on master.
+
+# Done! Unless you want to compile the PR, in which case...
+
+git switch rebase                # 4. Checkout any other branch (see NOTE below).
+cd ../master                     # 5. Go back to the main worktree.
+git switch your-pr-branch        # 6. Checkout the newly rebased PR branch.
+                                 # 7. Recompile...
+
+# NOTE: The same branch cannot be checked out on multiple worktrees simultaneously,
+# hence the 'rebase' worktree must switch away from the PR branch in step 4 in order
+# to make that branch available for the 'master' worktree to switch to in step 6.
+```
+
+By rebasing on a separate worktree, we avoided undoing and replaying 50 commits on the main worktree, so only the 2 new commits have to be compiled.
+
+Remember, the objective of using worktrees is to reduce the need to switch branches on your compiled worktrees, and to minimize the changes that are introduced when you do switch branches.
 
 ---
 
