@@ -1,13 +1,13 @@
 ## Summary
 
 - [GitHub search]
-- [Ripgrep]
+- [ripgrep]
 - [IDEs]
     - [Qt Creator]
 
 Once you have successfully [[compiled MuseScore|Compile-on-the-command-line]] and found a [task](https://github.com/orgs/musescore/projects/30/views/2) or [issue](https://github.com/musescore/MuseScore/issues) you want to tackle, the next step is to find the relevant part of the code.
 
-It's a good idea to search the source code for terms related to the issue. If the issue has screenshots with any UI text visible, try searching for that text; there's a good chance it's defined near the code you need to edit.
+It's a good idea to search the source code for terms related to the issue. If the issue has screenshots that show UI text, try searching for that text; there's a good chance it's defined near the code you need to edit.
 
 ## GitHub search
 [GitHub search]: #GitHub-search
@@ -36,25 +36,25 @@ GitHub only searches the default branch (i.e. [`master`]). If you want to search
 [`4.2.0`]: https://github.com/musescore/MuseScore/tree/4.2.0
 [`3.x`]: https://github.com/musescore/MuseScore/tree/3.x
 
-## Ripgrep
-[Ripgrep]: #Ripgrep
+## ripgrep
+[ripgrep]: #ripgrep
 
 [rg]: https://github.com/BurntSushi/ripgrep#installation
 [.gitignore]: https://github.com/musescore/MuseScore/blob/master/.gitignore
 
-The command line utility [ripgrep][rg] (`rg`) is like Unix `grep` but faster and more powerful. It enables you to search for strings and regular expressions in lots of files very quickly. By default, ripgrep ignores binary files and files that are [ignored by Git][.gitignore], such as those in the `builds` directory created by `build.cmake`.
+The command line utility [ripgrep][rg] (`rg`) is like Unix `grep` but faster and more powerful. It enables you to search for strings and regular expressions in lots of files very quickly. By default, ripgrep ignores binary files and files that are [ignored by Git][.gitignore], such as those in the build folder.
 
-Here's an example of how to use ripgrep:
+Use your package manager to [install ripgrep][rg]. Once installed, here's an example of how to use it:
 
 ```Bash
 rg -i "note.?input"
 ```
 
-This performs a case-insensitive search for the [regular expression] `note.?input` in all files in the repository.
+This performs a _case-insensitive_ search for the [regular expression] `note.?input` across all files in the repository.
 
 [regular expression]: https://docs.rs/regex/1.10.3/regex/#syntax
 
-This would match all occurrences of:
+It would match occurrences of:
 
 - `note input`
 - `Note Input`
@@ -63,20 +63,19 @@ This would match all occurrences of:
 - `note-input`
 - etc.
 
-Useful options for ripgrep:
+Here are some useful arguments for ripgrep. See `rg --help` or `man rg` for more.
 
 Argument | Action
 :---|:---
-`-F`, `--fixed-strings` | Search for a **fixed string** instead of a regular expression (e.g. `-F "Note input"`).
-`-i`, `--ignore-case` | Perform a **case-insensitive** search.
-`-C[num]`, `--context=[num]` | Show this many lines of **context** _before_ (`-B[num]`) and _after_ (`-A[num]`) the matching line.
-`-l`, `--files-with-matches` | **List** names of **matching files** but don't show the matching lines.
-`-v`, `--invert-match` | Show lines/files that **do not match** the given pattern.
-`[path]` | Restrict the search to a single file or directory tree (e.g. [`src/`][src]).
+`-F`,&nbsp;`--fixed-strings` | Search for a **fixed string** instead of a regular expression (e.g. `-F "Note input"`).
+`-i`,&nbsp;`--ignore-case` | Perform a **case-insensitive** search. (Without this, searches are _case-sensitive_ by default.)
+`-C[num]`,&nbsp;`--context=[num]` | Show this many lines of **context** _before_ (`-B[num]`), _after_ (`-A[num]`) or _both_ (`-C[num]`) the matching line.
+`-l`,&nbsp;`--files-with-matches` | Just **list** the names of **matching files**; don't show the matching lines.
+`-v`,&nbsp;`--invert-match` | Show lines/files that **do not match** the given pattern instead of the ones that do.
+`-t[type]`,&nbsp;`--type=[type]` | Only search files of this **type** (e.g. `-tcpp` includes all `.cpp`, `.cxx`, `.h`, `.hpp` and `.hxx` files).
+`[path...]` | Only search the specified **file(s)** or **directory tree(s)** (e.g. [`src/`][src]).
 
 [src]: https://github.com/musescore/MuseScore/tree/master/src
-
-Install ripgrep using the [command][rg] for your package manager. See `rg --help` for more options.
 
 ## IDEs
 [IDEs]: #IDEs
@@ -96,4 +95,4 @@ Click on the name of any symbol (variable, function, class, etc.) and press <kbd
 
 #### Find references to symbol under cursor
 
-Right-click on the name of any symbol and choose this option to see a list of other places the symbol occurs (basically an intelligent search facility).
+Right-click on the name of any symbol and choose this option to see a list of other places the symbol occurs (it's basically an intelligent search facility).
