@@ -288,9 +288,9 @@ git switch your-pr-branch        # 6. Checkout the newly rebased PR branch.
 # to make that branch available for the 'master' worktree to switch to in step 6.
 ```
 
-By rebasing on a separate worktree, we avoided undoing and replaying 50 commits on the main worktree, so only the 2 new commits have to be compiled rather than all 52 commits.
+By rebasing on a separate worktree, we avoided undoing and replaying 50 commits on the main worktree, so only the files touched by the 2 new commits have to be compiled, rather than files touched by all 52 commits.
 
-Remember, the goal of using worktrees is to reduce the need to switch branches on your compiled worktrees, and to minimize the number of files that are modified (and hence must be recompiled) when you do need to switch branches.
+In general, the goal of using worktrees is to reduce the need to switch branches on your _compiled_ worktrees, and to minimize the number of files that are modified (and hence must be recompiled) when you do need to switch branches.
 
 ---
 
