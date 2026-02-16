@@ -197,6 +197,9 @@ git remote -v
 
 By performing these actions on a secondary worktree, you can avoid modifying files on your main worktree, thereby avoiding the need to recompile lots of files unnecessarily.
 
+> [!NOTE]
+> You could achieve this by cloning the repository multiple times, but the advantage of using worktrees is that they all share the same hidden `.git` folder (i.e. the same history of commits, branches, and tags). The files are still duplicated but the history isn't. This saves space on your machine and makes it easy for you to transfer code between worktrees simply by switching branches locally; no need to push anything to a temporary branch on a remote repository.
+
 If you want to proceed, instead of storing the code directly in the 'MuseScore' folder, we'll now store it in subfolders:
 
 ```Bash
@@ -257,7 +260,7 @@ git worktree add ../scripts
 git worktree add ../old 3.x
 ```
 
-To show how you would use the worktrees, let's say:
+To demonstrate how you would use the worktrees, let's pretend:
 
 * Your main worktree (`master`) points to the `master` branch, and you've successfully compiled it.
 * You have a stale PR that's 2 commits ahead and 50 commits behind the `master` branch.
@@ -285,9 +288,9 @@ git switch your-pr-branch        # 6. Checkout the newly rebased PR branch.
 # to make that branch available for the 'master' worktree to switch to in step 6.
 ```
 
-By rebasing on a separate worktree, we avoided undoing and replaying 50 commits on the main worktree, so only the 2 new commits have to be compiled.
+By rebasing on a separate worktree, we avoided undoing and replaying 50 commits on the main worktree, so only the 2 new commits have to be compiled rather than all 52 commits.
 
-Remember, the objective of using worktrees is to reduce the need to switch branches on your compiled worktrees, and to minimize the changes that are introduced when you do switch branches.
+Remember, the goal of using worktrees is to reduce the need to switch branches on your compiled worktrees, and to minimize the number of files that are modified (and hence must be recompiled) when you do need to switch branches.
 
 ---
 
