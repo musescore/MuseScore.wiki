@@ -65,14 +65,16 @@ It would match occurrences of:
 
 Here are some useful arguments for ripgrep. See `rg --help` or `man rg` for more.
 
-Argument | Action
+<!-- NOTE: Add &emsp; to table header to prevent line breaks in long options on narrow screens. -->
+
+Argument&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; | Action
 :---|:---
-`-F`,&nbsp;`--fixed-strings` | Search for a **fixed string** instead of a regular expression (e.g. `-F "Note input"`).
-`-i`,&nbsp;`--ignore-case` | Perform a **case-insensitive** search. (Without this, searches are _case-sensitive_ by default.)
-`-C[num]`,&nbsp;`--context=[num]` | Show this many lines of **context** _before_ (`-B[num]`), _after_ (`-A[num]`) or _both_ (`-C[num]`) the matching line.
-`-l`,&nbsp;`--files-with-matches` | Just **list** the names of **matching files**; don't show the matching lines.
-`-v`,&nbsp;`--invert-match` | Show lines/files that **do not match** the given pattern instead of the ones that do.
-`-t[type]`,&nbsp;`--type=[type]` | Only search files of this **type** (e.g. `-tcpp` includes all `.cpp`, `.cxx`, `.h`, `.hpp` and `.hxx` files).
+`-F`,<br>`--fixed-strings` | Search for a **fixed string** instead of a regular expression (e.g. `-F "Note input"`).
+`-i`,<br>`--ignore-case` | Perform a **case-insensitive** search. (Without `-i`, searches are _case-sensitive_ by default.)
+`-C[num]`,<br>`--context=[num]` | Show this many lines of **context** _before_ (`-B[num]`), _after_ (`-A[num]`), or _both before and after_ (`-C[num]`) each matching line.
+`-l`,<br>`--files-with-matches` | Just **list** the names of **matching files**; don't show the matching lines.
+`-v`,<br>`--invert-match` | Show lines/files that **do not match** the given pattern instead of the ones that do.
+`-t[type]`,<br>`--type=[type]` | Only search files of this **type** (e.g. `-tcpp` includes all `.cpp`, `.cxx`, `.h`, `.hpp` and `.hxx` files).
 `[path...]` | Only search the specified **file(s)** or **directory tree(s)** (e.g. [`src/`][src]).
 
 [src]: https://github.com/musescore/MuseScore/tree/master/src
@@ -80,7 +82,7 @@ Argument | Action
 ## IDEs
 [IDEs]: #IDEs
 
-IDEs often have useful shortcuts to make it easier to navigate code.
+IDEs provide shortcuts to navigate code and find references to symbols (variables, functions, classes, etc.).
 
 ### Qt Creator
 [Qt Creator]: #Qt-Creator
@@ -91,8 +93,8 @@ Press <kbd>F4</kbd> in any `.cpp` file to be taken to the corresponding `.h` fil
 
 #### Follow symbol under cursor
 
-Click on the name of any symbol (variable, function, class, etc.) and press <kbd>F2</kbd> to be taken to where the symbol is declared/defined.
+Click on the name of any symbol and press <kbd>F2</kbd> to be taken to where the symbol is declared/defined.
 
 #### Find references to symbol under cursor
 
-Right-click on the name of any symbol and choose this option to see a list of other places the symbol occurs (it's basically an intelligent search facility).
+Right-click on the name of any symbol and choose this option to see a list of other places the symbol is used.
