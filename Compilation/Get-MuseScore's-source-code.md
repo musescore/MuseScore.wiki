@@ -188,19 +188,19 @@ git remote -v
 [Git worktree]: https://git-scm.com/docs/git-worktree
 [Git cherry-pick]: https://git-scm.com/docs/git-cherry-pick
 
-[Git worktree] provides an efficient way to have multiple copies of the code on your machine. You should consider using this feature if any of the following are true:
+[Git worktree] provides an efficient way to have multiple copies of the code on your machine. You should consider using this feature if you have to switch branches regularly, for example because:
 
 * You have multiple PRs open at the same time.
 * You're reviewing or rebasing someone else's PR.
 * You're porting PRs (or [cherry-picking commits][Git cherry-pick]) between branches.
 * You need to inspect code on an older branch (e.g. `3.x`).
 
-By performing these actions on a secondary worktree, you can avoid modifying files on your main worktree, thereby avoiding the need to recompile lots of files unnecessarily.
+By performing these actions on a secondary worktree, you can avoid switching branches on your main worktree, and thereby avoid having to recompile lots of files unnecessarily.
 
 > [!NOTE]
-> You could achieve this by cloning the repository multiple times, but the advantage of using worktrees is that they all share the same hidden `.git` folder (i.e. the same history of commits, branches, and tags). The files are still duplicated but the history isn't. This saves space on your machine and makes it easy for you to transfer code between worktrees simply by switching branches locally; no need to push anything to a temporary branch on a remote repository.
+> You could also achieve this by cloning the repository multiple times, but the advantage of using worktrees is that they all share the same hidden `.git` folder (i.e. the same history of commits, branches, and tags). The source files are duplicated but the history isn't. This saves space on your machine and makes it easy for you to transfer code between worktrees simply by switching branches locally; no need to push anything to a temporary branch on a remote repository.
 
-If you want to proceed, instead of storing the code directly in the 'MuseScore' folder, we'll now store it in subfolders:
+If you want to proceed, instead of storing the code directly in the `MuseScore` folder, we'll now store it in subfolders:
 
 ```Bash
 # OLD STRUCTURE:
@@ -222,7 +222,7 @@ src/                # Your src folder.
   # Other worktrees would not be compiled.
 ```
 
-You don't have to create all of these worktrees. At a minimum, all you need is `master` and one other worktree.
+You **don't** have to create all of these worktrees. At a minimum, all you need is `master` and one other worktree.
 
 If you have yet to [clone the repository], the steps would now be:
 
@@ -288,9 +288,9 @@ git switch your-pr-branch        # 6. Checkout the newly rebased PR branch.
 # to make that branch available for the 'master' worktree to switch to in step 6.
 ```
 
-By rebasing on a separate worktree, we avoided undoing and replaying 50 commits on the main worktree, so only the files touched by the 2 new commits have to be compiled, rather than files touched by all 52 commits.
+By rebasing on a separate worktree, we avoided undoing and replaying 50 commits on the main worktree, so only files touched by the 2 new commits have to be compiled, rather than files touched by all 52 commits.
 
-In general, the goal of using worktrees is to reduce the need to switch branches on your _compiled_ worktrees, and to minimize the number of files that are modified (and hence must be recompiled) when you do need to switch branches.
+In general, the goal of using worktrees is to reduce the need to switch branches on your _compiled_ worktrees, and to minimize the number of files that are modified (and hence must be recompiled) when you _do_ need to switch branches.
 
 ---
 
