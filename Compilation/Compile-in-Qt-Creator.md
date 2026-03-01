@@ -15,7 +15,8 @@
     1. [Compile]
     2. [Debug]
 7. [Common issues]
-    1. [macOS asks "MuseScore would like to access files in your Desktop folder" too often]
+    1. [Qt Creator crashes when you try to launch MuseScore]
+    2. [macOS asks "MuseScore would like to access files in your Desktop folder" too often]
 
 Qt Creator is a cross-platform IDE (integrated development environment) that comes with Qt and is specifically designed for building Qt software.
 
@@ -268,6 +269,7 @@ CMake&nbsp;variable | Recommended&nbsp;value
 `MUSE_ENABLE_UNIT_TESTS` | `OFF` on Windows because the tests are broken there anyway. `ON` on Linux and macOS so you can [[run unit tests locally\|Fix the CI checks#Building-the-unit-tests-locally]]. Set to `OFF` for a faster initial build, but if the tests fail (or fail to compile) on GitHub Actions, it's hard to debug them remotely.
 `MUSE_MODULE_MUSESAMPLER` | `OFF` unless you need to test with MuseSounds specifically. If so, keep this `ON` and read the ⚠️ warning in the [Debug] section.
 `MUSE_COMPILE_USE_UNITY` | Keep this `ON` or the build will likely fail simply because nobody compiles with it `OFF`, so it rarely gets tested. <details><summary><strong>About unity builds</strong></summary>[Unity builds] are faster for the initial build but can be slower for subsequent, incremental builds. Also, IDEs sometimes struggle to understand the code layout of unity builds, although this may be due to configuration problems (i.e. user error). In Qt Creator, if you open a file and see a yellow warning _"This file is not part of any project"_, it may be because of this.</details>
+`DMUE_BUILD_MACOS_INTEGRATION` | `OFF` on macOS to avoid having to install extra dependencies. The purpose of integration is to build a QuickLook plugin that displays a preview of a score files when you press <kbd>Space</kbd> in the Finder on macOS. This option is not used on other platforms.
 
 [unity builds]: https://en.wikipedia.org/wiki/Unity_build
 
@@ -509,6 +511,18 @@ Press **⏸️ Continue** to unpause the app. If the breakpoint is inside a `whi
 
 ## Common issues
 [Common issues]: #common-issues
+
+### Qt Creator crashes when you try to launch MuseScore
+[Qt Creator crashes when you try to launch MuseScore]: #Qt-Creator-crashes-when-you-try-to-launch-MuseScore
+
+This crash happens when QML debugging is enabled. You can pick any of these options to disable it and avoid the crash:
+
+1. Disable _"QML debugging and profiling"_ on the [Build Settings] tab.
+    * You'll have to recompile if you do this.
+2. Disable _"QML debugger"_ on the [Run Settings] tab.
+    * You'll have to enable C++ debugging because Qt Creator forces you to have at least one debugger enabled.
+3. Enter `#` (hash) as MuseScore's final command line argument on the [Run Settings] tab.
+    * It's not really an argument. Rather, hash comments out (i.e. forces the shell to ignore) any subsequent arguments that Qt Creator appends internally, such as `-qmljsdebugger=...`. Hence this option effectively disables QML debugging even though Qt Creator thinks it's still enabled.
 
 ### macOS asks "MuseScore would like to access files in your Desktop folder" too often
 [macOS asks "MuseScore would like to access files in your Desktop folder" too often]: #macos-asks-musescore-would-like-to-access-files-in-your-desktop-folder-too-often
