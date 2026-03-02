@@ -107,8 +107,9 @@ To change the default installation directory in Qt Creator:
     Before it passes this definition to CMake, Qt Creator automatically expands the `%{buildDir}` parameter into the actual build folder path, which makes CMake install to folders like `builds/Qt_6_10_1_for_macOS-Debug/install/`.
 5. Optionally add more lines for other CMake variables you want to define in this dialog:
     ```Bash
-    -DMUSE_ENABLE_UNIT_TESTS:BOOL=OFF   # Linux & macOS: Keep this ON. Tests are only broken on Windows.
-    -DMUSE_MODULE_MUSESAMPLER:BOOL=OFF  # Debugging RelWithDebInfo builds isn't possible with this ON.
+    -DMUSE_ENABLE_UNIT_TESTS:BOOL=OFF # Linux & macOS: Keep this ON. Tests are only broken on Windows.
+    -DMUSE_MODULE_MUSESAMPLER:BOOL=OFF # Debugging RelWithDebInfo builds isn't possible with this ON.
+    -DMUE_BUILD_MACOS_INTEGRATION:BOOL=OFF # If you get errors about the Swift compiler on macOS.
     ```
     Variables defined here are preserved even if you delete your build directory and start again. Technically, these variables are defined for all projects, not just MuseScore, but the `MUSE` prefix is there to prevent conflicts.
 5. Repeat steps 2–5 for your other kits, if you have any.
@@ -117,12 +118,20 @@ To change the default installation directory in Qt Creator:
 [Qt's Maintenance Tool]: https://github.com/musescore/MuseScore/wiki/Install-Qt-and-Qt-Creator#Qt-Maintenance-Tool
 
 > [!NOTE]
-> If you've already [configured a project][Configure the project] in Qt Creator, you should go to its **[Build Settings] > CMake > Initial Configuration** and filter for any variables that you just changed in the kit, such as `CMAKE_INSTALL_PREFIX`. If all the values are correct, click **Re-configure with Initial Parameters**. If some are incorrect, manually edit them to the correct value, then click **Re-configure with Initial Parameters**. Now check the **Current Configuration** subtab to make sure they are correct there, and parameters like `${buildDir}` have been expanded to the values you expect.
+> If you've already [configured a project][Configure the project] in Qt Creator, you'll probably need to edit some of the project's CMake variables to make them match the new values you just specified in the kit.
 >
-> <details>
-> <summary><strong>Alternative method</strong></summary>
+> <details><summary><strong>How to do this</strong></summary>
 >
-> Under **Initial Configuration**, instead of manually editing the incorrect variables, select them and click **Unset**, then **Re-configure with Initial Parameters**. This may leave the variables missing or incorrect on the **Current Configuration** subtab, which is not what we want. If so, return to the **Initial Configuration** subtab and click **Batch edit**. Delete the contents of the resulting dialog, then click **Re-configure with Initial Parameters** again. Now the values should be correct on both subtabs.
+> In the project's [Build Settings]:
+>
+> 1. Go to the **Initial Configuration** subtab.
+> 2. Filter for CMake variables you just changed in the kit, such as `CMAKE_INSTALL_PREFIX`.
+> 3. Check the values of those variables.
+>     * If all values are correct, click **Re-configure with Initial Parameters**.
+>     * If some values are incorrect, one option is to manually **Edit** them to the correct values, then click **Re-configure with Initial Parameters**.
+>     * Alternatively, you can **Unset** the incorrect values, then click **Re-configure with Initial Parameters**. This may leave those variables missing or incorrect on the **Current Configuration** subtab, which is not what you want. If so, return to the **Initial Configuration** subtab and click **Batch edit**. Delete the contents of the resulting dialog, then click **Re-configure with Initial Parameters** a second time.
+> 3. Switch to the **Current Configuration** subtab.
+> 4. Make sure all values are correct here, and parameters like `${buildDir}` have been properly expanded.
 >
 > </details>
 
@@ -269,7 +278,7 @@ CMake&nbsp;variable | Recommended&nbsp;value
 `MUSE_ENABLE_UNIT_TESTS` | `OFF` on Windows because the tests are broken there anyway. `ON` on Linux and macOS so you can [[run unit tests locally\|Fix the CI checks#Building-the-unit-tests-locally]]. Set to `OFF` for a faster initial build, but if the tests fail (or fail to compile) on GitHub Actions, it's hard to debug them remotely.
 `MUSE_MODULE_MUSESAMPLER` | `OFF` unless you need to test with MuseSounds specifically. If so, keep this `ON` and read the ⚠️ warning in the [Debug] section.
 `MUSE_COMPILE_USE_UNITY` | Keep this `ON` or the build will likely fail simply because nobody compiles with it `OFF`, so it rarely gets tested. <details><summary><strong>About unity builds</strong></summary>[Unity builds] are faster for the initial build but can be slower for subsequent, incremental builds. Also, IDEs sometimes struggle to understand the code layout of unity builds, although this may be due to configuration problems (i.e. user error). In Qt Creator, if you open a file and see a yellow warning _"This file is not part of any project"_, it may be because of this.</details>
-`DMUE_BUILD_MACOS_INTEGRATION` | `OFF` on macOS to avoid having to install extra dependencies. The purpose of integration is to build a QuickLook plugin that displays a preview of a score files when you press <kbd>Space</kbd> in the Finder on macOS. This option is not used on other platforms.
+`MUE_BUILD_MACOS_INTEGRATION` | `OFF` if you're on macOS and you get [errors about the Swift compiler](https://github.com/musescore/MuseScore/pull/29452#issuecomment-3981099496). The purpose of integration is to build a QuickLook plugin that displays a score preview when you press <kbd>Space</kbd> on a score file in the Finder. It's not used outside the Finder, hence this option has no impact on the behavior of MuseScore.
 
 [unity builds]: https://en.wikipedia.org/wiki/Unity_build
 
@@ -515,14 +524,16 @@ Press **⏸️ Continue** to unpause the app. If the breakpoint is inside a `whi
 ### Qt Creator crashes when you try to launch MuseScore
 [Qt Creator crashes when you try to launch MuseScore]: #Qt-Creator-crashes-when-you-try-to-launch-MuseScore
 
-This crash happens when QML debugging is enabled. You can pick any of these options to disable it and avoid the crash:
+On macOS (and other platforms?), this crash is related to QML debugging. You can pick any of these options to avoid it:
 
 1. Disable _"QML debugging and profiling"_ on the [Build Settings] tab.
-    * You'll have to recompile if you do this.
+    * You'll have to recompile if you choose this option.
 2. Disable _"QML debugger"_ on the [Run Settings] tab.
     * You'll have to enable C++ debugging because Qt Creator forces you to have at least one debugger enabled.
 3. Enter `#` (hash) as MuseScore's final command line argument on the [Run Settings] tab.
-    * It's not really an argument. Rather, hash comments out (i.e. forces the shell to ignore) any subsequent arguments that Qt Creator appends internally, such as `-qmljsdebugger=...`. Hence this option effectively disables QML debugging even though Qt Creator thinks it's still enabled.
+    * Only do this if you're forced to keep QML debugging enabled for some reason (e.g. because you want to disable C++ debugging, and Qt Creator forces you to have at least one debugger enabled).
+    * With QML debugging enabled, Qt Creator launches MuseScore via a shell. Adding `#` comments out subsequent arguments that Qt Creator appends internally, such as `-qmljsdebugger=...`, hence this option makes QML debugging ineffective even though it's enabled in Qt Creator.
+    * However, if QML debugging is _properly disabled_ via option 1 or 2, Qt Creator launches MuseScore directly rather than via a shell, so in this case `#` becomes an actual argument that's passed to MuseScore on the command line. This will likely result in MuseScore trying to open a file called `#` and showing an error when no such file is found, hence `#` should only be specified as an argument when QML debugging is _enabled_ in Qt Creator.
 
 ### macOS asks "MuseScore would like to access files in your Desktop folder" too often
 [macOS asks "MuseScore would like to access files in your Desktop folder" too often]: #macos-asks-musescore-would-like-to-access-files-in-your-desktop-folder-too-often
