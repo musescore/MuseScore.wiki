@@ -1,24 +1,31 @@
-- [Introduction]
-- [Check your Python command and version]
-- [Install Python]
-- [Try to run a script]
-- [Diagnose an error]
-- [Install modules with PDM]
-    - [Install pipx]
-    - [Install PDM]
-    - [Install modules]
-    - [Add new dependencies]
+## Summary
+
+* [Introduction]
+* [Initial setup]
+    1. [Check your Python command]
+    2. [Install Python]
+* [Run a script]
+    1. [Try to run a script]
+    2. [Diagnose an error]
+* [Install modules with PDM]
+    1. [Install pipx]
+    2. [Install PDM]
+    3. [Install modules]
+    4. [Add new dependencies]
 
 ## Introduction
 [Introduction]: #Introduction
 
-Use [GitHub search](https://github.com/search?q=repo:musescore/MuseScore+language:Python&type=code) or this terminal command to list all first-party Python scripts in MuseScore's repository:
+> [!TIP]
+> This command lists all first-party Python scripts in MuseScore's repository:
+>
+> ```Bash
+> git ls-files "*.py" ":^*thirdparty/*"
+> ```
+>
+> Alternatively, you can use [GitHub search](https://github.com/search?q=repo:musescore/MuseScore+language:Python&type=code).
 
-```Bash
-git ls-files "*.py" ":^*thirdparty/*"
-```
-
-We use these scripts locally and in [[CI jobs|Fix the CI checks#About-the-CI-checks]] to:
+We use Python scripts locally and in [[CI jobs|Fix the CI checks#About-the-CI-checks]] to:
 
 - Upload/download files
 - Manipulate data (e.g. convert to different formats)
@@ -27,8 +34,12 @@ We use these scripts locally and in [[CI jobs|Fix the CI checks#About-the-CI-che
 
 Some scripts produce output that's used in the build process of MuseScore Studio. However, this output is usually checked into the repository as JSON, XML, or C++ files, which means *most developers never need to run the Python scripts*.
 
-## Check your Python command and version
-[Check your Python command and version]: #Check-your-Python-command-and-version
+
+## Initial setup
+[Initial setup]: #Initial-setup
+
+### Check your Python command
+[Check your Python command]: #Check-your-Python-command
 
 If you want to run one of our Python scripts, you'll need a recent version of Python.
 
@@ -44,7 +55,7 @@ If one of these commands reports **Python version 3.9 or higher**, that's the co
 
 If they all report lower versions, or give `command not found` errors, then you need to install a more recent version.
 
-## Install Python
+### Install Python
 [Install Python]: #Install-Python
 
 If you need to install Python, use the commands for your [[package manager|Set up developer environment#Install-a-package-manager]].
@@ -74,7 +85,7 @@ If your distribution's version of Python is too old, you could:
 __Windows__
 
 ```Bash
-choco install python # Admin prompt or sudo required
+choco install python  # Admin prompt or sudo required
 scoop install python
 ```
 
@@ -91,7 +102,10 @@ To enable Python's UTF-8 mode:
     3. Click **OK** twice to dismiss both dialogs.
 3. Close your prompt/terminal and re-open it to load the new environment.
 
-## Try to run a script
+## Run a script
+[Run a script]: #Run-a-script
+
+### Try to run a script
 [Try to run a script]: #Try-to-run-a-script
 
 Once Python is installed and you know [which command to use][Check your Python command and version], you can try running a script.
@@ -114,7 +128,7 @@ python3 share/instruments/update_instruments_xml.py
 
 This may work, or you may get an error.
 
-## Diagnose an error
+### Diagnose an error
 [Diagnose an error]: #Diagnose-an-error
 
 If you get an error running one of our Python scripts:
@@ -133,13 +147,13 @@ If you're still stuck, ask for help in the [[Discord server|Contact#MuseScores-D
 ## Install modules with PDM
 [Install modules with PDM]: #Install-modules-with-PDM
 
-When running a Python script, you may encounter a `ModuleNotFoundError`, such as:
+When running a Python script, you may encounter `ModuleNotFoundError`. For example:
 
 ```
 ModuleNotFoundError: No module named 'requests'
 ```
 
-This happens when a script tries to `import` a module that's not in the [Python standard library] (i.e. modules that come included with Python). It means the module needs to be installed separately.
+This happens when a script tries to `import` a module that's not included in the [Python standard library]. It means the module must be installed separately.
 
 [Python standard library]: https://docs.python.org/3/library/index.html
 
@@ -224,13 +238,26 @@ py -3 -m pip install --user pipx
 ### Install PDM
 [Install PDM]: #Install-PDM
 
-By design, `pipx` only installs Python _programs_, not modules. To install modules, we recommend [PDM].
+By design, `pipx` installs Python _programs_, not individual modules. To install modules, we recommend [PDM].
 
 Use `pipx` to install PDM safely inside its own isolated environment:
 
 ```Bash
 pipx install pdm
 ```
+
+> [!WARNING]
+> Apps installed via `pipx` are linked to a specific version of the Python interpreter. If you upgrade Python later (e.g. via `brew upgrade python` or whatever), it can break those apps. Use this command to check:
+>
+> ```Bash
+> pipx list  # Shows installed apps & warns if any have an invalid (or missing) Python interpreter.
+> ```
+>
+> If it reports problems with an app, you can fix it with `pipx reinstall [app]`. For example:
+>
+> ```Bash
+> pipx reinstall pdm
+> ```
 
 ### Install modules
 [Install modules]: #Install-modules
@@ -241,7 +268,16 @@ Run this command in MuseScore's source directory:
 pdm install
 ```
 
-This creates a virtual environment (`.venv` folder) and installs the dependencies mentioned in MuseScore's [`pyproject.toml`] file.
+> [!WARNING]
+> If you see an error like:
+>
+> ```
+> ~/.local/pipx/venvs/pdm/bin/python: bad interpreter: No such file or directory
+> ```
+>
+> You should run `pipx list` possibly followed by `pipx reinstall pdm`. See [Install PDM].
+
+If PDM is successful, it creates a virtual environment (`.venv` folder) into which it installs the dependencies mentioned in MuseScore's [`pyproject.toml`] file.
 
 [`pyproject.toml`]: https://github.com/musescore/MuseScore/blob/master/pyproject.toml
 
@@ -250,7 +286,7 @@ Now you can [try to run a script] again. You shouldn't get `ModuleNotFoundError`
 > [!NOTE]
 > Our scripts contain [boilerplate code] to ensure the virtual environment gets loaded.
 >
-> If a script lacks the boilerplate, you can load the venv manually with `pdm run`, like this:
+> If a script lacks the boilerplate, you can load the venv manually like this:
 >
 > ```Bash
 > pdm run path/to/script.py
