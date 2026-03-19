@@ -22,48 +22,58 @@ You can save time by running Uncrustify on your local machine before you push co
 ### Download Uncrustify
 [Download Uncrustify]: #Download-Uncrustify
 
-Make sure you get Uncrustify **version 0.74**, as this is the version used by the codestyle check.
+Make sure you get Uncrustify **version 0.74**, as this is the [version used by the codestyle check](https://github.com/musescore/framework_tmp/tree/main/buildscripts/ci/checkcodestyle/tools/linux).
 
 [uncrustify-0.74.0 tag]: https://github.com/uncrustify/uncrustify/tree/uncrustify-0.74.0
 
 - **Windows:** Download the [official binary](https://sourceforge.net/projects/uncrustify/files/uncrustify-0.74.0/).
 - **MacOS & Linux:** Compile the [uncrustify-0.74.0 tag](https://github.com/uncrustify/uncrustify/tree/uncrustify-0.74.0) yourself (it's quite easy).
 
-Don't try to install Uncrustify from a package manager as this will give you the wrong version.
+> [!WARNING]
+> If you use the wrong version of Uncrustify (such as one installed via a package manager), your PR may fail the codestyle check, and your commits may show changes to areas of code that you weren't trying to edit.
+>
+> **Note:** This can also happen if we update our version of Uncrustify and you're still using the old version.
 
 ### Add Uncrustify to PATH
 [Add Uncrustify to PATH]: #Add-Uncrustify-to-PATH
 
-Once extracted/compiled, you'll need to add the location of the `uncrustify` binary to your `PATH` environment variable, or move it to a location that's already in `PATH`.
+Once extracted/compiled, you need to add the directory of the `uncrustify` binary to your `PATH` environment variable, or move it to a directory that's already in `PATH`, or create a symlink in `PATH` that points to the binary's current location.
 
 ### Run Uncrustify manually
 [Run Uncrustify manually]: #Run-Uncrustify-manually
 
-You could use the scripts in [`tools/codestyle`](https://github.com/musescore/MuseScore/tree/master/tools/codestyle) to run Uncrustify on a single file, a directory of files, or the entire repository.
-
-You'd need to do this every time you change the code, so it's probably better to use the automatic methods given below.
+You could use the scripts in [`tools/codestyle`](https://github.com/musescore/MuseScore/tree/master/tools/codestyle) to run Uncrustify on a single file, a directory of files, or the entire repository. However, you'd have to repeat this each time you edit the code, so you're better off using the automatic methods given below.
 
 ### Run Uncrustify on every commit
 [Run Uncrustify on every commit]: #Run-Uncrustify-on-every-commit
+[pre-commit hook]: #Run-Uncrustify-on-every-commit
+[our pre-commit hook]: https://github.com/musescore/MuseScore/blob/master/hooks/pre-commit
 
-This method uses a pre-commit hook to ensure that code is formatted with Uncrustify before it gets committed. This works regardless of how you edit the code, but you won't see the benefit in your IDE until you create a commit, and the files that Uncrustify modifies will have to be recompiled on the next build. For best results, use this method in combination with running Uncrustify [in your IDE][Run Uncrustify in your IDE].
+This method uses a [Git hook] to automatically run Uncrustify whenever you create a commit. This works regardless of how you edit the files, but you won't see the benefit in your IDE until you create a commit, and the files that were reformatted have to be recompiled on the next build. For best results, use this method in combination with running Uncrustify [in your IDE][Run Uncrustify in your IDE].
 
-Run this command once in MuseScore's source folder to enable our pre-commit hook:
+[Git hook]: https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks
+
+Run this command once in MuseScore's source folder to enable [our pre-commit hook]:
 
 ```Bash
-# Linux and macOS
+# LINUX AND MACOS: SYMBOLIC LINK
 ln -s ../../hooks/pre-commit .git/hooks/pre-commit
 
-# Git Bash with sudo (creates a real symbolic link)
-MSYS=winsymlinks:nativestrict sudo ln -s ../../hooks/pre-commit .git/hooks/pre-commit
-
-# Git Bash without sudo (creates a Windows .lnk shortcut that simulates a symlink)
+# WINDOWS: FAKE SYMBOLIC LINK
+# Creates a Windows .lnk shortcut that simulates a symlink. It MUST be created by
+# the `ln` command in Git Bash or MSYS. Other methods of creating a .lnk won't work.
 MSYS=winsymlinks:lnk ln -s ../../hooks/pre-commit .git/hooks/pre-commit
 
-# CMD (Administrator prompt or sudo required)
+# WINDOWS: REAL SYMBOLIC LINK
+# These commands require Administrator privileges unless Developer mode is enabled.
+
+# Git Bash with gsudo (or use plain sudo or Admin prompt)
+MSYS=winsymlinks:nativestrict gsudo ln -s ../../hooks/pre-commit .git/hooks/pre-commit
+
+# CMD (use Admin prompt or gsudo, not plain sudo)
 mklink .git\hooks\pre-commit ..\..\hooks\pre-commit
 
-# PowerShell (Administrator prompt or sudo required)
+# PowerShell (use Admin prompt or gsudo, not plain sudo)
 cmd /c mklink .git\hooks\pre-commit ..\..\hooks\pre-commit
 ```
 
@@ -75,7 +85,7 @@ If you need to disable the pre-commit hook later on, run this command:
 # CMD and PowerShell
 del .git\hooks\pre-commit
 
-# All other shells (also works in PowerShell)
+# Everything else (also works in PowerShell)
 rm .git/hooks/pre-commit
 ```
 
@@ -84,7 +94,7 @@ Or you can disable the hook temporarily by passing the `-n`/`--no-verify` [optio
 ### Run Uncrustify in your IDE
 [Run Uncrustify in your IDE]: #Run-Uncrustify-in-your-IDE
 
-Many IDEs provide an option to format code every time you save a file. This means you don't have to create a commit to see the improvements, and no files are modified unnecessarily (so . However, this method won't format files edited outside the IDE, so for best results you should use this method in combination with the [pre-commit hook][Run Uncrustify on every commit].
+Most IDEs provide an option to automatically format code each time you save a file. This means you don't have to create a commit to see the improvements, and since you're saving the file anyway, nothing has to be recompiled purely because of formatting changes. However, this method won't format files edited _outside_ the IDE, so for best results you should use this method in combination with the [pre-commit hook].
 
 #### Run Uncrustify in Qt Creator
 [Run Uncrustify in Qt Creator]: #Run-Uncrustify-in-Qt-Creator
@@ -152,9 +162,9 @@ Alternatively, you can allow your IDE to reformat the file, then you can filter 
 ## Third-party code
 [Third-party code]: #Third-party-code
 
-Ideally we wouldn't change third-party code at all, but it is sometimes necessary to make small changes in order to integrate it with MuseScore Studio. If this happens, we need to be able to compare our version to the original to see what we changed. Also, when pulling in new upstream code, we want to see what changed upstream, and whether our own patches are still required.
+Ideally we wouldn't change third-party code at all, but sometimes it's necessary to make small changes in order to integrate it with MuseScore Studio. When we do this, it's important that we're able to compare our version to the original to see what we changed. This matters when it's time to update the third-party code to a newer version released by the upstream project.
 
-To make this comparison straightforward, code borrowed from other open source projects **must** be added verbatim. Any semantic changes **must** be made in separate commits after the initial import. **No style changes are allowed.**
+To make this comparison straightforward, code borrowed from other open source projects **must** be committed verbatim. Any semantic changes **must** be made in separate commits after the initial import. **No style changes are allowed.**
 
 To prevent our Uncrustify scripts from modifying these files, add an empty file called `.untidy` to the directory of the third-party library/module (which should be named after the library/module) or to the parent directory (which should be named `thirdparty`).
 
