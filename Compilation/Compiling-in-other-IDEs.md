@@ -5,6 +5,7 @@
     - [Qt Creator (recommended)]
     - [CLion]
     - [Visual Studio]
+    - [Visual Studio Code] _(aka [VS Code])_
     - [Xcode]
 
 ## Prerequisites
@@ -76,7 +77,7 @@ With the new run configuration, debugging should work as normal with CLion.
 ---
 
 ## Visual Studio
-[Visual Studio]: #visual-studio
+[Visual Studio]: #Visual-Studio
 
 This guide shows how to build MuseScore on Windows using Visual Studio 2022:
 
@@ -113,6 +114,18 @@ This guide shows how to build MuseScore on Windows using Visual Studio 2022:
    - Set breakpoints in C++ or QML and step through as needed.
 
 Older instructions are [here](https://musescore.org/en/node/272167) in the old Developer's Handbook. Feel free to transfer them to this page (omit anything covered in [Prerequisites]).
+
+---
+
+## Visual Studio Code
+[Visual Studio Code]: #Visual-Studio-Code
+[VS Code]: #Visual-Studio-Code
+
+_**TODO:** How to compile and debug MuseScore Studio in Visual Studio Code (aka VS Code)._
+
+1. Within VS Code, go to **File > Open Folder** and select the [MuseScore source folder](https://github.com/musescore/MuseScore/wiki/Get-MuseScore%27s-source-code) on your machine.
+1. Install extensions for VS Code:
+    * ...
 
 ---
 
