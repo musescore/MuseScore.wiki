@@ -38,6 +38,11 @@ cmake --build my_build_dir            # build (every build)
 cmake --install my_build_dir          # install (every successful build)
 ```
 
+If you do not want to install MuseScore to your system, you can specify an installation prefix, and run it from there:
+```Bash
+cmake --install my_build_dir --prefix build/installDir
+```
+
 We don't recommend this because it requires effort to get working, and you have to remember all the options you passed to CMake in case you need to configure again at a later date. Instead, we provide the script [`build.cmake`] to do all of this for you.
 
 [multi-boot]: https://en.wikipedia.org/wiki/Multi-booting
@@ -212,6 +217,7 @@ If you managed to compile the program but it won't launch, or if it launches but
 
 - All necessary shared libraries are installed and in the right location.
 - Qt Plugins are installed and in the right location.
+- You are running the binary in the install directory, not the build directory.
 
 #### Empty transparent window
 
