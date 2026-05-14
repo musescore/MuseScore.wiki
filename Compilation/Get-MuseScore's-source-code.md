@@ -179,6 +179,14 @@ git remote -v
 > You can add more with `git remote add [name] [url]`. This can be useful to fetch code from another user's fork.
 
 
+## Clone Muse shared framework
+
+MuseScore shares some audio-related code with [Audacity](https://github.com/audacity/audacity).  To ensure this code is present in your working copy, run the following in the top-level `MuseScore` directory:
+
+```Bash
+git submodule update --init --recursive
+```
+
 ## Create multiple worktrees (optional)
 [Create multiple worktrees (optional)]: #Create-multiple-worktrees-optional
 
