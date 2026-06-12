@@ -42,7 +42,7 @@ Once extracted/compiled, you need to add the directory of the `uncrustify` binar
 ### Run Uncrustify manually
 [Run Uncrustify manually]: #Run-Uncrustify-manually
 
-You could use the scripts in [`tools/codestyle`](https://github.com/musescore/MuseScore/tree/master/tools/codestyle) to run Uncrustify on a single file, a directory of files, or the entire repository. However, you'd have to repeat this each time you edit the code, so you're better off using the automatic methods given below.
+You could use the scripts in [`tools/codestyle`](https://github.com/musescore/MuseScore/tree/main/tools/codestyle) to run Uncrustify on a single file, a directory of files, or the entire repository. However, you'd have to repeat this each time you edit the code, so you're better off using the automatic methods given below.
 
 ### Run Uncrustify on every commit
 [Run Uncrustify on every commit]: #Run-Uncrustify-on-every-commit
