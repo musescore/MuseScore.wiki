@@ -24,7 +24,7 @@ To report the issue if necessary, go to https://github.com/musescore/MuseScore/i
 - In case of a bug, please provide clear steps to reproduce it. If we can't reproduce it, we can't fix it.
 - If possible, please add screenshots and videos.
     - On macOS, you can make a screenshot or recording using the built-in tools. Press <kbd>Command</kbd><kbd>Shift</kbd><kbd>5</kbd> to activate them.
-    - On Windows, a tool like Greenshot can help; there are plenty of distinct tools available online.
+    - On Windows, you can make a screenshot or recording via the built-in "Snipping Tool". If your keyboard has a `PrtSc` button or similar this will open it, or you can find it by pressing the Windows key and searching. A tool like Greenshot can also help; there are plenty of distinct tools available online.
 - When attaching a video, please make sure there is an empty line above and below the link to the video. This way, GitHub will render the video inline instead of requiring the reader to click the link (which may not work well in the Safari browser).
 - It is often helpful for developers to see full information about which version of MuseScore you are using; go to **Help** > **About MuseScore Studio...** (macOS: **MuseScore Studio** > **About MuseScore Studio...**) to open the "About MuseScore Studio" dialog, and click the clipboard icon next to "Revision" to copy all information we might need. Paste this into the description of the issue.
 - If the issue occurs in a specific score, please upload the score itself, not just a PDF or image.
