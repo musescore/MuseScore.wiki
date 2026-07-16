@@ -35,4 +35,96 @@ some_name.drawio.png
 
 ## Markdown Cheatsheet
 
-//! TODO need to write like [this](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
+This file provides a quick tour to start writing markdown.
+
+For further details, please reference [here](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
+
+### Headers
+
+```text
+# H1
+## H2
+### H3
+
+or
+
+Alt-H1
+======
+
+or
+
+Alt-H2
+------
+```
+
+### Emphasis
+
+```text
+You can emphatize a portion of text in different ways. You can use *italics* enclosing one or _more words_ within * or _. You can also make it **bold** with double * or _. You can combine them enclosing more _ or * into ** or __, for example **_This is both bold and italic_**. 
+```
+
+### Lists
+
+```text
+1. I'm the first item of an ordered list
+2. And I'm the second one
+
+* I'm an unordered list, you can define that using * (asterisk), + (plus) or - (minus)
+* (Watch out, the second item must be attached to first one if you use * to define the list)
+```
+
+### Links
+
+```text
+[I'm a link to google](https://www.google.com)
+[I'm a relative reference to a repository file](../blob/master/LICENSE)
+```
+
+### Images
+
+```text
+![alt text](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 1")
+
+or 
+
+![alt text][logo]
+[logo]: https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 2"
+```
+
+### Code and syntax highlighting
+
+```text
+Inline `code` has `back-ticks around` it.
+
+You can also define blocks of code using three backticks
+
+```python
+s = "Python syntax highlighting"
+print s
+```
+```
+
+### Footnotes
+
+```text
+Here is a simple footnote[^1].
+
+[^1]: My reference.
+```
+
+### Tables
+
+```text
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
+```
+
+### Blockquote
+
+```text
+> Blockquotes are very handy in email to emulate reply text.
+> This line is part of the same quote.
+```
