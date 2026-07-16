@@ -95,9 +95,11 @@ or
 
 ```text
 Inline `code` has `back-ticks around` it.
+```
 
 You can also define blocks of code using three backticks
 
+```text
 ```python
 s = "Python syntax highlighting"
 print s
