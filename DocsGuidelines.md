@@ -60,7 +60,13 @@ Alt-H2
 ### Emphasis
 
 ```text
-You can emphatize a portion of text in different ways. You can use *italics* enclosing one or _more words_ within * or _. You can also make it **bold** with double * or _. You can combine them enclosing more _ or * into ** or __, for example **_This is both bold and italic_**. 
+You can emphatize a portion of text in different ways. 
+
+You can use *italics* enclosing one or _more words_ within * or _. 
+You can also make it **bold** with double * or _. 
+
+You can combine them enclosing more _ or * into ** or __, for example 
+**_This is both bold and italic_**. 
 ```
 
 ### Lists
@@ -104,6 +110,7 @@ You can also define blocks of code using three backticks
 s = "Python syntax highlighting"
 print s
 ```
+
 ```
 
 ### Footnotes
