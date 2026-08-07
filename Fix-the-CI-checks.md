@@ -279,6 +279,13 @@ ctest -j CPUS --output-on-failure  # CPUS: number of logical processor cores on 
 ```
 See `ctest --help` for details and other available options.
 
+> **Note for Windows:**
+> On Windows, executable binaries cannot automatically resolve Qt plugins and installed DLL dependencies. Before running `ctest` or test executables in PowerShell, add Qt's `bin` directory and your build's `install/bin` directory to your `PATH`:
+> ```powershell
+> $env:PATH += ";C:\Qt\6.10.2\msvc2022_64\bin;$((Resolve-Path install/bin).Path)"
+> ```
+> *(Adjust the Qt path to match your installed Qt version and compiler)*
+
 ## Debugging the tests
 [Debugging the tests]: #Debugging-the-tests
 
