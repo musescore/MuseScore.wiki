@@ -6,7 +6,7 @@ Firstly, you must have followed all the steps in [[Get MuseScore's source code]]
 
 ### Create a local branch
 
-Changes should not be made on the `master` branch, so create a new one with an appropriate name relating to the change (e.g. `play-panel`, `note-input`, `transposition`, etc.).
+Changes should not be made on the `main` branch, so create a new one with an appropriate name relating to the change (e.g. `play-panel`, `note-input`, `transposition`, etc.).
 
 ```Bash
 git checkout -b branch-name
@@ -38,7 +38,7 @@ You might have to "force push" (use `-f` option to `git push`) if you changed an
 ### Rebase on latest upstream code
 
 ```Bash
-git pull --rebase upstream master
+git pull --rebase upstream main
 ```
 
 If you are rebasing to run the CI tests again, follow this with a force push
