@@ -144,8 +144,8 @@ Run these commands to set the remotes for your local repository:
 # If you cloned your fork earlier:
 git remote add upstream https://github.com/musescore/MuseScore.git
 git remote set-url upstream --push disabled  # Prevent accidental push to official repo (team members only).
-git pull upstream master                     # Get latest commits from official repo.
-git branch -u upstream/master                # Track the official master branch instead of your fork's master branch.
+git pull upstream main                       # Get latest commits from official repo.
+git branch -u upstream/main                  # Track the official main branch instead of your fork's main branch.
 
 # Optional: Use SSH instead of HTTPS for pushes (Linux & macOS only):
 git remote set-url origin --push git@github.com:USERNAME/MuseScore.git  # Replace USERNAME with your GitHub username.
@@ -162,7 +162,7 @@ When `origin` is a fork, the convention is to create another remote called `upst
 
 We `pull` from the official repo but we never `push` to it. (Instead, we `push` to our forks, create PRs, and merge them via the GitHub interface.) Therefore, `push` should be disabled on whichever remote represents the official repo. But if you're not a team member, you don't need to worry about this because GitHub won't allow you to push to the official repo anyway.
 
-Tracking the upstream master branch means that `git status` will show how many commits your local master branch is ahead or behind the upstream master branch.
+Tracking the upstream main branch means that `git status` will show how many commits your local main branch is ahead or behind the upstream main branch.
 
 If you're on Linux or macOS, using SSH saves having to reenter your password every time you push local commits to your fork on GitHub. However, SSH requires [additional setup][GitHub SSH setup], and it's often blocked by firewalls on public WiFi networks, so it's only worth it for tasks that require authentication. _Pulling_ from a **public** repo doesn't require authentication, but pushing does, hence we only recommend using SSH for pushes. If you're on Windows, it's better to stick with HTTPS for pushes if you want your password to be remembered.
 
@@ -218,7 +218,7 @@ src/                # Your src folder.
 # NEW STRUCTURE:
 src/                # Your src folder.
 └── MuseScore/      # Ordinary folder called 'MuseScore'.
-    ├── master*     # LOCAL REPO: Main worktree for editing & compiling C++ and CMake files.
+    ├── main*       # LOCAL REPO: Main worktree for editing & compiling C++ and CMake files.
     ├── release?    # Worktree for porting PRs to the current release branch.
     ├── rebase      # Worktree for rebasing PRs. (Once rebased, check them out on the main worktree to compile.)
     ├── scripts     # Worktree for editing non-C++ and non-CMake files.
@@ -230,7 +230,7 @@ src/                # Your src folder.
   # Other worktrees would not be compiled.
 ```
 
-You **don't** have to create all of these worktrees. At a minimum, all you need is `master` and one other worktree.
+You **don't** have to create all of these worktrees. At a minimum, all you need is `main` and one other worktree.
 
 If you have yet to [clone the repository], the steps would now be:
 
@@ -240,39 +240,39 @@ cd ~/src            # Linux and macOS
 cd C:\src           # Windows - PowerShell or CMD
 cd /c/src           # Windows - Git Bash
 
-# Clone your fork to 'MuseScore/master' instead of the usual 'MuseScore':
+# Clone your fork to 'MuseScore/main' instead of the usual 'MuseScore':
 mkdir MuseScore
 cd MuseScore
-git clone https://github.com/USERNAME/MuseScore master  # Replace USERNAME with your GitHub username.
-cd master
+git clone https://github.com/USERNAME/MuseScore main  # Replace USERNAME with your GitHub username.
+cd main
 ```
 
 If you already cloned at the normal location, you can adjust your existing setup like this:
 
 ```Bash
 cd ..                            # Go outside the 'MuseScore' folder.
-mv MuseScore master              # Rename the 'MuseScore' folder to 'master'.
+mv MuseScore main                # Rename the 'MuseScore' folder to 'main'.
 mkdir MuseScore                  # Create an empty folder called 'MuseScore'.
-mv master MuseScore              # Move the 'master' folder inside the 'MuseScore' folder.
-cd MuseScore/master              # Change to the 'master' folder.
+mv main MuseScore                # Move the 'main' folder inside the 'MuseScore' folder.
+cd MuseScore/main                # Change to the 'main' folder.
 ```
 
 Either way, now you can go ahead and create the worktrees:
 
 ```Bash
-git switch master                # Default branch for worktrees that don't specify an alternative.
+git switch main                  # Default branch for worktrees that don't specify an alternative.
 
 git worktree add ../release 4.7  # Create 'release' worktree based on '4.7' branch.
-git worktree add ../rebase       # Create 'rebase' worktree based on default branch (master).
+git worktree add ../rebase       # Create 'rebase' worktree based on default branch (main).
 git worktree add ../scripts
 git worktree add ../old 3.x
 ```
 
 To demonstrate how you would use the worktrees, let's pretend:
 
-* Your main worktree (`master`) points to the `master` branch, and you've successfully compiled it.
-* You have a stale PR that's 2 commits ahead and 50 commits behind the `master` branch.
-* You want to rebase the PR so it's 2 commits ahead and zero commits behind `master`.
+* Your main worktree (`main`) points to the `main` branch, and you've successfully compiled it.
+* You have a stale PR that's 2 commits ahead and 50 commits behind the `main` branch.
+* You want to rebase the PR so it's 2 commits ahead and zero commits behind `main`.
 * Optionally, you may also want to compile the PR and test it.
 
 If you perform the rebase on the main worktree, you'll have to recompile 52 commit's worth of files. But if you perform the rebase on a different worktree, at worst you'll only have to recompile 2 commit's worth of files!
@@ -282,18 +282,18 @@ You would proceed as follows:
 ```Bash
 cd ../rebase                     # 1. Go to the 'rebase' worktree.
 git switch your-pr-branch        # 2. Checkout the stale PR branch.
-git rebase master                # 3. Rebase it on master.
+git rebase main                  # 3. Rebase it on main.
 
 # Done! Unless you want to compile the PR, in which case...
 
 git switch rebase                # 4. Checkout any other branch (see NOTE below).
-cd ../master                     # 5. Go back to the main worktree.
+cd ../main                       # 5. Go back to the main worktree.
 git switch your-pr-branch        # 6. Checkout the newly rebased PR branch.
                                  # 7. Recompile...
 
 # NOTE: The same branch cannot be checked out on multiple worktrees simultaneously,
 # hence the 'rebase' worktree must switch away from the PR branch in step 4 in order
-# to make that branch available for the 'master' worktree to switch to in step 6.
+# to make that branch available for the 'main' worktree to switch to in step 6.
 ```
 
 By rebasing on a separate worktree, we avoided undoing and replaying 50 commits on the main worktree, so only files touched by the 2 new commits have to be compiled, rather than files touched by all 52 commits.
