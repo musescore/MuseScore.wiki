@@ -14,7 +14,7 @@ At this point, you _could_ proceed straight to [[Compile on the command line]]. 
 
 To save time, we've listed the dependencies below. After installing them, if you still get errors compiling, our [CI build scripts] may provide clues about more dependencies, or steps that we forgot to mention elsewhere in this guide. (If so, feel free to add them yourself!)
 
-[CI build scripts]: https://github.com/musescore/MuseScore/blob/master/buildscripts/ci
+[CI build scripts]: https://github.com/musescore/MuseScore/blob/main/buildscripts/ci
 
 
 ## macOS
@@ -22,7 +22,7 @@ To save time, we've listed the dependencies below. After installing them, if you
 
 See [buildscripts/ci/macos/download_dependencies.sh] for more clues.
 
-[buildscripts/ci/macos/download_dependencies.sh]: https://github.com/musescore/MuseScore/blob/master/buildscripts/ci/macos/download_dependencies.sh
+[buildscripts/ci/macos/download_dependencies.sh]: https://github.com/musescore/MuseScore/blob/main/buildscripts/ci/macos/download_dependencies.sh
 
 ```Bash
 # Homebrew
@@ -39,7 +39,7 @@ brew install libsndfile pkg-config
 
 See [buildscripts/ci/linux/setup.sh] for more clues.
 
-[buildscripts/ci/linux/setup.sh]: https://github.com/musescore/MuseScore/blob/master/buildscripts/ci/linux/setup.sh
+[buildscripts/ci/linux/setup.sh]: https://github.com/musescore/MuseScore/blob/main/buildscripts/ci/linux/setup.sh
 
 ### DEB
 [DEB]: #deb
@@ -106,7 +106,7 @@ sudo yum install "${rpm_packages[@]}"
 
 See [buildscripts/ci/windows/setup.bat] for more clues.
 
-[buildscripts/ci/windows/setup.bat]: https://github.com/musescore/MuseScore/blob/master/buildscripts/ci/windows/setup.bat
+[buildscripts/ci/windows/setup.bat]: https://github.com/musescore/MuseScore/blob/main/buildscripts/ci/windows/setup.bat
 
 ### Dependencies archive
 [Dependencies archive]: #Dependencies-archive
