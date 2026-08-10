@@ -102,9 +102,9 @@ set(ENV{QTDIR} "C:/Qt/6.2.4/msvc2019_64") # or wherever Qt is located
 
 We use forward slashes (`/`) in the path because backward slash (`\`) is an escape character in CMake. You can use it if you double it though (`\\`).
 
-#### Windows - MinGW
+#### ~~Windows - MinGW~~
 
-You must add MinGW's binary directory to your PATH environment variable. Doing this via Windows Settings can cause conflicts with other compiler toolchains, so we recommend adding it to `build_overrides.cmake` instead.
+~~You must add MinGW's binary directory to your PATH environment variable. Doing this via Windows Settings can cause conflicts with other compiler toolchains, so we recommend adding it to `build_overrides.cmake` instead.~~
 
 ```CMake
 # build_overrides.cmake
