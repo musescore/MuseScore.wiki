@@ -2,7 +2,7 @@
 
 If you have a Mac with Apple Silicon, you have several options for compiling MuseScore. You can compile either in ARM64 mode ("native mode") or x86_64 mode ("Intel mode"; will use Rosetta 2 when running on Apple Silicon Mac). Soon, it will also be possible to create a Universal build, combining both architectures in one executable.
 
-**Update:** Since we switched to Qt 6 for the master branch, compiling on ARM64 Macs _just works_, exactly the same as on Intel Macs. So you can basically ignore this page. We will still keep it though, in case anyone ever needs it.
+**Update:** Since we switched to Qt 6 for the main branch, compiling on ARM64 Macs _just works_, exactly the same as on Intel Macs. So you can basically ignore this page. We will still keep it though, in case anyone ever needs it.
 
 If you already have Qt installed, you should choose the method that matches your Qt installation:
 - If you have installed Qt 6, you should compile in ARM64 mode.
@@ -40,7 +40,7 @@ If you have not yet installed Qt, we recommend building natively (ARM64 mode) as
 [Compiling in ARM64 mode]: #compiling-in-arm64-mode
 Experimental support for arm64 mode has been added for Apple Silicon Macs.
 1.  Install Qt:
-    - When building the latest master branch, install Qt 6 as described in https://github.com/musescore/MuseScore/wiki/Install-Qt-and-Qt-Creator
+    - When building the latest main branch, install Qt 6 as described in https://github.com/musescore/MuseScore/wiki/Install-Qt-and-Qt-Creator
     - When building MuseScore 4.3.x or older, install Qt 5 via HomeBrew using the command `brew install qt@5`.
 2.  Install libsndfile: `brew install libsndfile`
 3.  Install pkg-config: `brew install pkg-config`
