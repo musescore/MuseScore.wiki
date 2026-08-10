@@ -136,7 +136,7 @@ Once the check is working again on other PRs, use these commands to re-run the c
 
 ```Bash
 # Rebase your local branch to incorporate any fixes.
-git pull --rebase upstream master
+git pull --rebase upstream main
 
 # Force push to update your PR and re-run the checks.
 git push -f origin [your-branch-name]
@@ -146,8 +146,8 @@ Or in [GitHub Desktop](https://desktop.github.com/):
 
 1. **Repository > Fetch**.
     - Downloads latest code from GitHub, but doesn't do anything with that code yet.
-2. **Branch > Rebase current branch** and pick **master**.
-    - _"This will update **[your-branch-name]** by applying its **N commits** on top of **master**."_
+2. **Branch > Rebase current branch** and pick **main**.
+    - _"This will update **[your-branch-name]** by applying its **N commits** on top of **main**."_
     - Click **Rebase** (and **Begin rebase** if it warns about force-push).
 3. **Repository > Force push**.
     - Updates the PR branch on GitHub.
@@ -165,7 +165,7 @@ Just because the check only fails for your PR doesn't necessarily mean it's your
 
 If you think it might be one of these things then you could try running the test again immediately (i.e. without editing the code).
 
-To re-run the build, use the commands above to rebase and force-push. If there isn't any new code in master to rebase on, use these commands instead:
+To re-run the build, use the commands above to rebase and force-push. If there isn't any new code in main to rebase on, use these commands instead:
 
 ```Bash
 # Reset timestamp on last commit to current time (causes SHA to change)
