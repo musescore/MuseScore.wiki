@@ -52,7 +52,7 @@ __Important information for [multi-boot] users:__ CMake and the native build too
 ## Using build.cmake (recommended)
 [Using build.cmake (recommended)]: #Using-buildcmake-recommended
 
-[`build.cmake`]: https://github.com/musescore/MuseScore/blob/master/build.cmake
+[`build.cmake`]: https://github.com/musescore/MuseScore/blob/main/build.cmake
 
 We provide a script [`build.cmake`] to do the compilation for you. Call it like this on any platform:
 
