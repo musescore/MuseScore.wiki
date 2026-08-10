@@ -157,7 +157,7 @@ Note: Qt 6.2.9 (or 6.2.11) is not available prebuilt from Qt directly, only the 
     1. __Qt Creator__
     2. *Windows only:* Depending on the prebuilt component chosen in 5a:
         - *MSVC only:* __Qt Creator CDB Debugger Support__ and __Debugging tools for Windows__.
-        - *MinGW only:* __MinGW__ itself (version must match that chosen in 5a).
+        - ~~*MinGW only:* __MinGW__ itself (version must match that chosen in 5a).~~
 
 #### Choosing the prebuilt component
 [Choosing the prebuilt component]: #choosing-the-prebuilt-component
@@ -170,7 +170,7 @@ Linux | GNU Compiler Collection (gcc) | Desktop gcc 64-bit
 macOS | Clang | macOS
 Windows | Microsoft Visual C++ (MSVC) | MSVC 2019 64-bit, MSVC 2022 64-bit
 
-Other compilers (e.g. MinGW, WebAssembly) are not recommended for compiling MuseScore. They may work but we don't have CI builds for them, so compilation is liable to break from time to time. If it does break and you manage to fix it, feel free to send us your fix in a pull request.
+Other compilers (e.g. ~~MinGW~~, WebAssembly) are not recommended for compiling MuseScore. They may work but we don't have CI builds for them, so compilation is liable to break from time to time. If it does break and you manage to fix it, feel free to send us your fix in a pull request.
 
 MinGW is known to not build 4.0 and later anymore, due to the new WASAPI sound system, even with `MUE_BUILD_CRASHPAD_CLIENT`, `MUE_BUILD_MUSESAMPLES_MODULE` set to `OFF` (those don't build with MinGW either), see [comment](https://github.com/musescore/MuseScore/pull/19349#issuecomment-1717220670).
 
