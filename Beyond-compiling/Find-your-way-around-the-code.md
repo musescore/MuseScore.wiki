@@ -13,9 +13,9 @@ It's a good idea to search the source code for terms related to the issue. If th
 [GitHub search]: #GitHub-search
 
 > [!NOTE]
-> GitHub only searches the default branch: [`master`]. To search other branches (e.g. [`3.x`]) use [offline search][ripgrep] instead.
+> GitHub only searches the default branch: [`main`]. To search other branches (e.g. [`3.x`]) use [offline search][ripgrep] instead.
 
-[`master`]: https://github.com/musescore/MuseScore/tree/master
+[`main`]: https://github.com/musescore/MuseScore/tree/main
 [`3.x`]: https://github.com/musescore/MuseScore/tree/3.x
 
 The search feature here on GitHub is a good place to start.
@@ -40,7 +40,7 @@ See [GitHub search syntax] for more details, or use [advanced search]. Remember 
 [ripgrep]: #ripgrep
 
 [rg]: https://github.com/BurntSushi/ripgrep#installation
-[.gitignore]: https://github.com/musescore/MuseScore/blob/master/.gitignore
+[.gitignore]: https://github.com/musescore/MuseScore/blob/main/.gitignore
 
 The command line utility [ripgrep][rg] (`rg`) is like Unix `grep` but faster and more powerful. It enables you to search for strings and regular expressions in lots of files very quickly. By default, ripgrep ignores binary files and files that are [ignored by Git][.gitignore], such as those in the build folder.
 
@@ -78,7 +78,7 @@ Argument&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; | Action
 `-t[type]`,<br>`--type=[type]` | Only search files of this _type_ (e.g. `-tcpp` includes all `.cpp`, `.cxx`, `.h`, `.hpp` and `.hxx` files).
 `[path...]` | Only search the specified file(s) or directory tree(s) (e.g. [`src/`][src]).
 
-[src]: https://github.com/musescore/MuseScore/tree/master/src
+[src]: https://github.com/musescore/MuseScore/tree/main/src
 
 ## IDEs
 [IDEs]: #IDEs
