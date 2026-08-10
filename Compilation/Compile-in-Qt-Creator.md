@@ -76,7 +76,7 @@ This creates build directories like `builds/Qt_6_10_1_for_macOS-Debug/` to hold 
 > [!TIP]
 > If you compile other projects in Qt Creator, consider adding `/builds` to their [`.gitignore`] or your personal ignore file at `.git/info/exclude`. This will stop the files inside being tracked by Git or searched by [ripgrep].
 
-[`.gitignore`]: https://github.com/musescore/MuseScore/blob/master/.gitignore
+[`.gitignore`]: https://github.com/musescore/MuseScore/blob/main/.gitignore
 [ripgrep]: https://github.com/musescore/MuseScore/wiki/Find-your-way-around-the-code#ripgrep
 
 ### Install folder
@@ -140,7 +140,7 @@ To change the default installation directory in Qt Creator:
 
 Inside Qt Creator's **🏠 Welcome** screen or **File** menu, use the option to *open an existing project*. (Don't use the option to create a new project.)
 
-[CMakeLists.txt]: https://github.com/musescore/MuseScore/blob/master/CMakeLists.txt
+[CMakeLists.txt]: https://github.com/musescore/MuseScore/blob/main/CMakeLists.txt
 
 Open the [CMakeLists.txt] file in the root of MuseScore's code directory.
 
