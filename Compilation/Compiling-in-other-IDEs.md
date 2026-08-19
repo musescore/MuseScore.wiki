@@ -87,6 +87,7 @@ This guide shows how to build MuseScore on Windows using Visual Studio 2022/2026
    - Install Visual Studio 2022/2026 with the **Desktop development with C++** workload.
    - Install CMake version ≥ 3.21 for VS 2022 and ≥ 4.2 for VS 2026.
    - Install Git.
+   - Add Qt's `bin` folder (e.g. `C:\Tools\Qt\6.11.0\msvc2022_64\bin` depending on where and which version of Qt you have) to your PATH environment variable.
 
 2. **Clone the repo**
 
