@@ -111,7 +111,7 @@ This guide shows how to build MuseScore on Windows using Visual Studio 2022/2026
 
 5. **Open & Build**
    1. Double-click `MuseScore.sln` (`MuseScore.slnx` for VS 2026) in the `build` folder to open the solution in Visual Studio.
-   2. Select the **RelWithDebInfo** configuration from the toolbar (or **Debug** if you went with `Debug` above)
+   2. Select the **RelWithDebInfo** configuration from the toolbar (or **Debug** if you went with `Debug` above).
    3. Choose **Build → Build Solution** (or press Ctrl+Shift+B).
 
 6. **Run & Debug**
