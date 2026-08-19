@@ -34,7 +34,7 @@ If you're a new developer, you should [[compile on the command line]] before you
 
 Qt Creator is a cross-platform IDE that comes with Qt and is specifically designed for building Qt software. For instructions, see [[Compile in Qt Creator]].
 
-The internal team uses Qt Creator, so you'll find it's better supported than the other options. Nevertheless, if you prefer to use a different IDE, feel free to add instructions for it below.
+The internal team uses Qt Creator, so you'll find it's better supported than the other options. Nevertheless, if you prefer to use a different IDE, feel free to add instructions for it below. Many contributors successfully and easily compile, run, and debug MuseScore Studio in Visual Studio (support is available on Discord).
 
 ---
 
@@ -79,11 +79,13 @@ With the new run configuration, debugging should work as normal with CLion.
 ## Visual Studio
 [Visual Studio]: #Visual-Studio
 
-This guide shows how to build MuseScore on Windows using Visual Studio 2022:
+This guide shows how to build MuseScore on Windows using Visual Studio 2022/2026:
+
+**WARNING:** There are known issues where one or more projects may fail to build on Windows due to some paths exceeding 255 characters even if you have long paths enabled. Usually these failures are in the test projects and the MuseScoreStudio project builds fine which means you can ignore the failures. To avoid this, it is recommended to choose a folder for MuseScoreStudio as short as possible.
 
 1. **Prerequisites**
-   - Install Visual Studio 2022 with the **Desktop development with C++** workload.
-   - Install CMake (version ≥ 3.21).
+   - Install Visual Studio 2022/2026 with the **Desktop development with C++** workload.
+   - Install CMake version ≥ 3.21 for VS 2022 and ≥ 4.2 for VS 2026.
    - Install Git.
 
 2. **Clone the repo**
@@ -103,10 +105,13 @@ This guide shows how to build MuseScore on Windows using Visual Studio 2022:
    cmake .. -G "Visual Studio 17 2022" -A x64 `
      -DCMAKE_BUILD_TYPE=RelWithDebInfo
    ```
+   1. You can use any name you want for the build folder but don't make it long due to the possible long paths issue mentioned above.
+   2. For VS 2026 use **"Visual Studio 18 2026"**.
+   3. Replace `RelWithDebInfo` with another configuration (e.g. `Debug`) if you prefer. Keep in mind that `Debug` runs really slowly.
 
 5. **Open & Build**
-   1. Double-click `MuseScore.sln` in the `build` folder to open the solution in Visual Studio.
-   2. Select the **Debug** configuration from the toolbar.
+   1. Double-click `MuseScore.sln` (`MuseScore.slnx` for VS 2026) in the `build` folder to open the solution in Visual Studio.
+   2. Select the **RelWithDebInfo** configuration from the toolbar (or **Debug** if you went with `Debug` above)
    3. Choose **Build → Build Solution** (or press Ctrl+Shift+B).
 
 6. **Run & Debug**
