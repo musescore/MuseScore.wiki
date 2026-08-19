@@ -81,7 +81,7 @@ With the new run configuration, debugging should work as normal with CLion.
 
 This guide shows how to build MuseScore on Windows using Visual Studio 2022/2026:
 
-**WARNING:** There are known issues where one or more projects may fail to build on Windows due to some paths exceeding 255 characters even if you have long paths enabled. Usually these failures are in the test projects and the MuseScoreStudio project builds fine which means you can ignore the failures. To avoid this, it is recommended to choose a folder for MuseScoreStudio as short as possible.
+**WARNING:** There are known issues where one or more projects may fail to build on Windows due to some paths exceeding 255 characters even if you have long paths enabled. Usually these failures are in the tests projects and the MuseScoreStudio project builds fine which means you can ignore the failures. To avoid this, it is recommended to choose a folder for MuseScoreStudio as short as possible, e.g. `C:\MuseScore` rather than `C:\<your_name>\development\MuseScoreStudio`.
 
 1. **Prerequisites**
    - Install Visual Studio 2022/2026 with the **Desktop development with C++** workload.
