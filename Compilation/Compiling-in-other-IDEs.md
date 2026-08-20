@@ -103,8 +103,7 @@ This guide shows how to build MuseScore on Windows using Visual Studio 2022/2026
    ```powershell
    mkdir build
    cd build
-   cmake .. -G "Visual Studio 17 2022" -A x64 `
-     -DCMAKE_BUILD_TYPE=RelWithDebInfo
+   cmake .. -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=RelWithDebInfo
    ```
    1. You can use any name you want for the build folder but don't make it long due to the possible long paths issue mentioned above.
    2. For VS 2026 use **"Visual Studio 18 2026"**.
