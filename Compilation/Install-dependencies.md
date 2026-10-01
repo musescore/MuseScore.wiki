@@ -88,6 +88,7 @@ rpm_packages=(
     freetype-devel
     g++
     libsndfile-devel
+    libstdc++-static
     libxkbcommon-devel
     mesa-libGL-devel
     openssl-devel
