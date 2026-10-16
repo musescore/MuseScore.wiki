@@ -126,11 +126,107 @@ Older instructions are [here](https://musescore.org/en/node/272167) in the old D
 [Visual Studio Code]: #Visual-Studio-Code
 [VS Code]: #Visual-Studio-Code
 
-_**TODO:** How to compile and debug MuseScore Studio in Visual Studio Code (aka VS Code)._
+Within VS Code:
 
-1. Within VS Code, go to **File > Open Folder** and select the [MuseScore source folder](https://github.com/musescore/MuseScore/wiki/Get-MuseScore%27s-source-code) on your machine.
-1. Install extensions for VS Code:
-    * ...
+1. Install VS Code extensions:
+    * [**CMake Tools** _by Microsoft_](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools) (for compilation & language support, e.g. syntax highlighting).
+        * **Tip:** Uninstall or disable any other CMake extensions, such as [**CMake** _by twxs_](https://marketplace.visualstudio.com/items?itemName=twxs.cmake).
+        * See YouTube video: [Getting started with CMake Tools in Visual Studio Code](https://www.youtube.com/watch?v=0mDHVtfuL1I).
+    * [**CodeLLDB** _by Vadim Chugunov_](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb) (for debugging on macOS; maybe on other platforms too?)
+2. Go to **File > Open Folder** and select the [MuseScore repo folder](https://github.com/musescore/MuseScore/wiki/Get-MuseScore%27s-source-code) on your machine.
+    * **Note:** This folder is now the [_workspace_](https://code.visualstudio.com/docs/editing/workspaces/workspaces?referrer=vsc-search) in VS Code.
+3. Adapt these files and add them in a `.vscode` folder at the root of the workspace folder:
+    * If you're unsure, ask an AI assistant to help adapt these files.
+
+<details>
+<summary><strong>settings.json</strong></summary>
+
+```JSONC
+{
+  "cmake.sourceDirectory": "${workspaceFolder}",
+  "cmake.buildDirectory": "${workspaceFolder}/builds/Qt_6_10_2_for_macOS-Debug",
+  "cmake.generator": "Ninja",
+  "cmake.configureOnOpen": false,
+  "cmake.buildTask": true, // True makes the Build button run the default task from tasks.json instead of the selected target.
+  "cmake.copyCompileCommands": null,
+  "cmake.useCMakePresets": "never",
+  "cmake.buildEnvironment": { "PATH": "${env:HOME}/Qt/Tools/Ninja:${env:PATH}" },
+  "cmake.configureEnvironment": { "PATH": "${env:HOME}/Qt/Tools/Ninja:${env:PATH}" },
+  // These repeat the values already in Qt Creator's CMakeCache.txt, so no reconfigure is forced.
+  "cmake.configureSettings": {
+    "CMAKE_PREFIX_PATH": "${env:HOME}/Qt/6.10.2/macos",
+    "CMAKE_MAKE_PROGRAM": "${env:HOME}/Qt/Tools/Ninja/ninja",
+    "CMAKE_INSTALL_PREFIX": "${workspaceFolder}/builds/Qt_6_10_2_for_macOS-Debug/install",
+    // "MUE_BUILD_MACOS_INTEGRATION": "OFF" // Uncomment if building on macOS without a full Xcode installation.
+  },
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/builds/Qt_6_10_2_for_macOS-Debug/compile_commands.json"
+}
+```
+</details>
+
+<details>
+<summary><strong>tasks.json</strong></summary>
+
+```JSONC
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "cmake",
+      "label": "CMake: build and install",
+      "command": "build",
+      "targets": ["install"],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "install",
+      "type": "shell",
+      "command": "cmake --install .",
+      "options": {
+        "cwd": "${command:cmake.buildDirectory}",
+        "env": { "PATH": "${env:HOME}/Qt/Tools/Ninja:${env:PATH}" }
+      },
+      "group": "build"
+    }
+  ]
+}
+```
+</details>
+
+<details>
+<summary><strong>launch.json</strong></summary>
+
+```JSONC
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MuseScore Studio (installed)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${command:cmake.buildDirectory}/install/mscore.app/Contents/MacOS/mscore",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "-F",
+      ],
+      "preLaunchTask": "install"
+    }
+  ]
+}
+```
+</details>
+
+**Note:** The above files provide a similar configuration to [[Compile in Qt Creator]]. If you keep the configurations identical, you can switch between the two IDEs, using the same build folder in each (just don't try to compile them simultaneously!). Or you can build to a different location if you prefer.
+
+4. The C**Make Tools** extension added a **CMake** icon (🔼) in the left sidebar of VS Code. Click this icon to switch to the **CMake** view.
+
+5. The left panel should show a **Project Status** tree. Expand the **Configure** section and select the first item inside it.
+
+6. Click the pencil icon that appears next to this item to choose a suitable build kit (e.g. `Apple clang, Qt 6.10.2`).
+
+7. Click **Build** in the status bar at the bottom of the screen. The app should start to compile.
+
+8. When it's done, click the **Run and Debug** icon (🪲▶️) in the left sidebar, then start debugging the **MuseScore Studio (installed)** target.
 
 ---
 
