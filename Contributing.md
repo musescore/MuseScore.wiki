@@ -6,13 +6,17 @@ If you have found a bug or issue, please let us know! You can find the preferred
 
 ## Development: fixing bugs or building features
 
-If you would like to offer patches yourself, please fork and make pull requests! Some tips:
+We see contributing to development as a process of building a working relationship between the contributor and maintainers. The best way of doing this is for contributors to start small (typically with issues tagged “[good first issue](https://github.com/musescore/MuseScore/issues?q=is%3Aopen+label%3A%22good+first+issue%22)”, “[good second issue](https://github.com/musescore/MuseScore/issues?q=is%3Aopen+label%3A%22good+second+issue%22)”, and "[community](https://github.com/musescore/MuseScore/issues?q=is%3Aopen+label%3Acommunity)") demonstrating solid project knowledge as they build up to larger tasks. Generally speaking, large PRs from newer contributors are not accepted as it is hard for maintainers to verify that the changes have been given the proper care and attention.
+
+It is always recommended to comment asking whether a given issue is free before jumping in with an implementation. This gives the maintainers an opportunity to advise the contributor on implementation/design details, and avoids the possibility of multiple people working on an issue at once.
+
+If you would like to offer patches, please fork and make pull requests! Some tips:
 - Check out the [suggested Git workflow](https://musescore.org/handbook/developers-handbook/finding-your-way-around/git-workflow) if you're new to the process of opening and amending pull requests
 - Find compilation instructions starting at [[Set up developer environment]]
 - Find some basic documentation about the code base starting at [Architecture bricks](https://github.com/musescore/muse_framework/wiki/Architecture-bricks)
 - Please follow the [code guidelines](https://github.com/musescore/muse_framework/wiki/CodeGuidelines)
 - Don't forget to sign the [Contributor License Agreement](https://musescore.org/cla) if you want to submit code.
-- Suitable issues and projects to work on can be found in the list of [Community projects](https://github.com/orgs/musescore/projects/30), but feel also free to take [another issue](https://github.com/musescore/MuseScore/issues), as long as you let us know as soon as you start working on it for real.
+- When opening a PR via the GitHub interface, the PR description template features a "[contributor checklist](https://github.com/musescore/MuseScore/blob/main/.github/pull_request_template.md)". This must be filled out accurately - failure to do so may result in your PR being closed.
 
 ## Translation
 For information about helping to translate and localise MuseScore, please refer to [[Help translate MuseScore Studio]].
