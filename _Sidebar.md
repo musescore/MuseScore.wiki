@@ -1,6 +1,6 @@
 - [[Home]]
-- [[Contributing]]
-- [CodeGuidelines](https://github.com/musescore/muse_framework/wiki/CodeGuidelines)
+- [Contributing](https://github.com/musescore/MuseScore/blob/main/CONTRIBUTING.md)
+- [CodeGuidelines](https://github.com/musescore/dev-docs/blob/main/CodeGuidelines.md)
 - [[CodeStructure]]
 - [[DocsGuidelines]]
 - [[Contact]]
