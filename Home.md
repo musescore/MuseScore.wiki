@@ -8,7 +8,7 @@ This Wiki is the place to be if you want to compile MuseScore or assist with its
 - **On mobile the *sidebar* is displayed at the bottom of the page ↓**
 <!-- For offline editors, the sidebar is viewable in the file _Sidebar.md or at https://github.com/musescore/MuseScore/wiki -->
 
-Newcomers should start by reading our [[Contributing]] page.
+Newcomers should start by reading our [Contribution Guidelines](https://github.com/musescore/MuseScore/blob/main/CONTRIBUTING.md).
 
 ## Legacy documentation on MuseScore.org
 
