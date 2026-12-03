@@ -51,23 +51,30 @@ These changes will affect all software projects you build in Qt Creator, not jus
 <details>
 <summary><strong>Why change this?</strong></summary>
 
-By default, Qt Creator creates build folders outside the source folder, which isn't very tidy. Instead, we'll ask it to create builds inside the source folder, under a new subdirectory called `builds`.
+By default, Qt Creator creates build folders outside the source folder, which isn't very tidy. Instead, we'll ask it to create builds inside the source folder, under a new subdirectory called `builds`. We'll also reduce the length of the folder name on Windows to avoid encountering the [`MAX_PATH`] limit.
 
 </details>
 
 To change the default build directory in Qt Creator:
 
+[`MAX_PATH`]: https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation
+
 1. Go to __Preferences > 🔨Build & Run__.
 2. Open the __Default Build Properties__ tab.
-3. Go to the __Default build directory__ field. It will contain a value like:
+3. Go to the __Default build directory__ field.
+4. The field contains a value like:
     ```
     ../build-%{JS:Util.asciify("%{Kit:FileSystemName}-%{BuildConfig:Name}")}
     ```
-4. Edit the value to be more like:
+    On Windows, replace it with this to avoid exceeding the 260 character [`MAX_PATH`] limit during compilation:
+    ```
+    builds/%{JS:Util.asciify("Qt%{Qt:Version}-%{BuildConfig:Name}")}
+    ```
+    On other platforms, replace it with:
     ```
     builds/%{JS:Util.asciify("%{Kit:FileSystemName}-%{BuildConfig:Name}")}
     ```
-    The exact changes are:
+    The important changes are:
     1. Remove `../` from the beginning.
     2. Change `build-` to `builds/` (i.e. replace the first `-` with `s/`).
 
@@ -390,15 +397,14 @@ Next to the **run configuration** dropdown:
     - __Working directory:__
         - `%{sourceDir}` or any valid path.
 
-Futher down, under **Environment**:
+Also, if you're building with Qt 6.9+ on Windows, MuseScore won't launch unless you:
 
-1. Click the **Details** button to the right to see environment variables and their values.
+1. Scroll down to **Environment** and expand its **Details**.
 2. For the **Base Environment**, choose **Build Environment**.
-3. If MuseScore compiles successfully but fails to run afterwards, try adding this in the empty box to the right of the variables:
+3. Add this in the empty box to the right of the variables:
     ```Shell
     PATH=+${QTDIR}/bin
     ```
-    This appears to be necessary if you're building with Qt 6.9+ on Windows.
 
 ## Start debugging
 [Start debugging]: #Start-debugging
