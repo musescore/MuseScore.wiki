@@ -53,10 +53,10 @@ For convenience, we've created a way to run the VTests in Qt Creator. It's a bit
 3. View the results by opening `comparison/vtest_compare.html` in your browser. (The location of this `comparison` dir depends on the working directory where Qt Creator runs the tests; you'll probably find it either in `vtest` or somewhere in the build directory.)
 
 ## The VTests failed on GitHub on my Pull Request, but the differences seem unrelated to my changes
-In that case, make sure you have rebased your PR on top of the latest master branch. GitHub determines the reference and current commit as follows:
-- The reference commit is the commit from the master branch onto which you rebased your PR the last time
-- The current commit is what you would get if your PR would be merged into the latest master
+GitHub determines the reference and current commit as follows:
+- The current commit is what you would get if your PR were merged into main. GitHub creates this merge commit when you push, and re-running the workflow reuses it.
+- The reference commit is the latest commit on main at the time the "Build reference" job runs.
 
-So if your branch is behind the master branch, your changes merged with the latest master branch might be compared to an old version of the master branch, and thus the vtests will detect changes that were not made by your PR. 
+Normally both are based on the same main commit. However, if main has changed since you last pushed (for example, when you re-run the workflow on an older push), the reference build contains newer main commits that your merge commit doesn't, and the vtests will show those changes as differences.
 
-Again, to solve this, just rebase your PR. (`git pull --rebase upstream master; git push -f`)
+To solve this, push again so that GitHub creates a fresh merge commit with the latest main, for example by rebasing your PR (`git pull --rebase upstream main; git push -f`).
