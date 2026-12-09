@@ -1,5 +1,12 @@
 MuseScore runs a suite of Visual Tests (VTests) to detect regressions in the score layout/drawing engine. The input data for this test suite is the collection of scores found in the `vtest/scores` folder. These scores are converted to PNG images, once using a "reference build" (usually from the `master` branch) and once using the build to be tested (often referred to as "current build"). The resulting PNG images are then compared using the tools from ImageMagick, and a HTML report is generated.
 
+## Adding a test
+If you are making changes to the engraving output, include a score in `scores/`. 
+- The page size should be adjusted to fit whatever is in the score. No unnecessary whitespace please
+- Margins should be 2mm
+- Remove the title frame
+- "Enable indentation on the first system" should be disabled.
+
 ## Running VTests locally
 
 The VTests are always run on CI whenever you create or edit a pull request, so normally you don't need to worry about running them. However, when experimenting during development, it might be convenient to be able to run them locally. Here are instructions for how to do so.
