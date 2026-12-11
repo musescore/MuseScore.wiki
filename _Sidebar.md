@@ -16,7 +16,7 @@ Testing
     - [[Reporting bugs and issues]]
 - Automatic testing
     - [[Unit Tests]]
-    - [[Visual Tests (VTests)]]  
+    - [Visual Tests (VTests)](https://github.com/musescore/MuseScore/blob/main/vtest/README.md)
 
 Translation
 - [[Help translate MuseScore Studio]]
